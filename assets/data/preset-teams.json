@@ -3984,7 +3984,9 @@
         "element": "火",
         "style": "技伤流",
         "power": "环境优解，对策使用",
-        "scene": []
+        "scene": [
+          "单体环境"
+        ]
       },
       "chars": [
         "maoyan",
@@ -4043,8 +4045,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796457989924
+      "updatedAt": 1796457991147
     }
   ],
-  "updatedAt": "2026-12-05T08:06:38.059Z"
+  "updatedAt": "2026-12-05T08:06:41.543Z"
 }
