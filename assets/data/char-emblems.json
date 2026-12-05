@@ -1631,6 +1631,57 @@
             }
           ]
         }
+      },
+      {
+        "name": "主控技伤流（刚需枫）",
+        "desc": "不要小瞧花令旅团的羁绊啊！！！",
+        "levels": {
+          "lv70": [
+            {
+              "id": "crit-rate",
+              "tier": 4
+            },
+            {
+              "id": "elemental-pen",
+              "tier": 4
+            },
+            {
+              "id": "skill-dmg",
+              "tier": 4
+            }
+          ],
+          "lv80": [
+            {
+              "id": "crit-rate",
+              "tier": 3
+            },
+            {
+              "id": "elemental-pen",
+              "tier": 4
+            },
+            {
+              "id": "main-skill",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "终结打击",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "爆裂追击",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "快拳连打",
+              "lv": 2
+            }
+          ]
+        }
       }
     ],
     "maoyan": [
@@ -2044,5 +2095,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-05T07:45:02.698Z"
+  "updatedAt": "2026-12-05T07:53:45.759Z"
 }
