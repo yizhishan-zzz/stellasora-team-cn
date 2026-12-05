@@ -3978,7 +3978,7 @@
       "id": "t_mxa4bq257ktk",
       "name": "猫眼技伤高配队（站主自研）",
       "date": "2026/12/05",
-      "presetCode": "AAAAcgAAAJ4AAAB5MAbA7ADCABgMBs2wAwAA",
+      "presetCode": "AAAAcgAAAJ4AAAB5MAbA7ALCABgMBs2wAwAA",
       "description": "这个还挺难抓的",
       "tags": {
         "element": "火",
@@ -4046,8 +4046,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796458013220
+      "updatedAt": 1796458015119
     }
   ],
-  "updatedAt": "2026-12-05T08:06:53.221Z"
+  "updatedAt": "2026-12-05T08:06:58.343Z"
 }
