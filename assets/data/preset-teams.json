@@ -3979,7 +3979,7 @@
       "name": "猫眼技伤高配队（站主自研）",
       "date": "2026/12/05",
       "presetCode": "AAAAcgAAAJ4AAAB5MAbA7ADCABgMBs2wAwAA",
-      "description": "",
+      "description": "这个还挺难抓的",
       "tags": {
         "element": "火",
         "style": "技伤流",
@@ -4045,8 +4045,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796457991147
+      "updatedAt": 1796458008645
     }
   ],
-  "updatedAt": "2026-12-05T08:06:41.543Z"
+  "updatedAt": "2026-12-05T08:06:48.645Z"
 }
