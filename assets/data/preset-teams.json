@@ -3981,7 +3981,7 @@
       "presetCode": "AAAAcgAAAJ4AAAB5MAbA7ADCABgMBs2wAwAA",
       "description": "",
       "tags": {
-        "element": "",
+        "element": "火",
         "style": "",
         "power": "",
         "scene": []
@@ -4043,8 +4043,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796457979462
+      "updatedAt": 1796457987420
     }
   ],
-  "updatedAt": "2026-12-05T08:06:19.463Z"
+  "updatedAt": "2026-12-05T08:06:27.421Z"
 }
