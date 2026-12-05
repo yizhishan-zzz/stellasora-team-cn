@@ -3905,7 +3905,7 @@
       "name": "猫眼二代技伤（刚需高暴击）",
       "date": "2026/12/05",
       "presetCode": "AAAAcgAAAHkAAAB+MAbDbADNsAMAAMwGGAGB",
-      "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1277941321787506696?spm_id_from=333.1387.0.0\n",
+      "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1277941321787506696?spm_id_from=333.1387.0.0\n最省石头还想玩猫眼的玩法，与一代猫眼相比伤害其实没高多少（20%左右）\n不如看站主自研的配队，上限比这个会高",
       "tags": {
         "element": "火",
         "style": "技伤流",
@@ -3972,8 +3972,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796456903604
+      "updatedAt": 1796457000325
     }
   ],
-  "updatedAt": "2026-12-05T07:48:31.811Z"
+  "updatedAt": "2026-12-05T07:50:00.326Z"
 }
