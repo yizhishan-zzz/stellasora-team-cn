@@ -4058,7 +4058,9 @@
         "element": "火",
         "style": "技伤流",
         "power": "环境优解，对策使用",
-        "scene": []
+        "scene": [
+          "单体环境"
+        ]
       },
       "chars": [
         "dongxiang",
@@ -4117,8 +4119,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796458607579
+      "updatedAt": 1796458608667
     }
   ],
-  "updatedAt": "2026-12-05T08:16:52.414Z"
+  "updatedAt": "2026-12-05T08:16:55.684Z"
 }
