@@ -3902,7 +3902,7 @@
     },
     {
       "id": "t_mxa3y83tor1k",
-      "name": "新配队",
+      "name": "猫眼二代技伤（刚需高暴击）",
       "date": "2026/12/05",
       "presetCode": "AAAAcgAAAHkAAAB+MAbDbADNsAMAAMwGGAGB",
       "description": "",
@@ -3970,8 +3970,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796456768305
+      "updatedAt": 1796456792618
     }
   ],
-  "updatedAt": "2026-12-05T07:46:09.766Z"
+  "updatedAt": "2026-12-05T07:46:32.620Z"
 }
