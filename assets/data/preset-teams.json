@@ -3905,7 +3905,7 @@
       "name": "猫眼二代技伤（刚需高暴击）",
       "date": "2026/12/05",
       "presetCode": "AAAAcgAAAHkAAAB+MAbDbADNsAMAAMwGGAGB",
-      "description": "",
+      "description": "参考了星塔攻略组的预设，网页链接：",
       "tags": {
         "element": "",
         "style": "",
@@ -3970,8 +3970,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796456792618
+      "updatedAt": 1796456819455
     }
   ],
-  "updatedAt": "2026-12-05T07:46:32.620Z"
+  "updatedAt": "2026-12-05T07:46:59.457Z"
 }
