@@ -10197,6 +10197,245 @@
       "maxLevel": 6,
       "gkId": null,
       "sid": 214069
+    },
+    {
+      "id": "p107",
+      "name": "乐在其中",
+      "portrait": "assets/img/hd/outfit/outfit_4070.webp",
+      "rarity": 5,
+      "element": "fire",
+      "funcs": [
+        "元素",
+        "技能",
+        "普攻"
+      ],
+      "melody": {
+        "name": "乐在其中",
+        "tpl": "主控角色获得护盾时，火系均衡角色获得「枫火」：火系伤害提升{1}，持续{2}秒。 附带「枫火」的角色造成技能伤害时，使目标受到火系技能伤害提升{3}，受到火系普攻伤害提升{4}，持续{5}秒。",
+        "params": [
+          "30%,15,15%,10%,6",
+          "36%,15,18%,12%,6",
+          "42%,15,21%,14%,6",
+          "48%,15,24%,16%,6",
+          "54%,15,27%,18%,6",
+          "60%,15,30%,20%,6"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214070.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_DiscBuff_214070_Buff.webp",
+          "assets/img/hd/buff/Icon_CommonBuff_DefenseDown.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "红枫漫舞",
+          "tpl": "全队火系伤害提升{1}。 火系均衡角色造成技能伤害后，队伍内火系角色和花令旅团成员造成的技能暴击伤害提升{2}，持续{3}秒。 火系均衡角色造成普攻伤害后，队伍内火系角色和花令旅团成员造成的普攻暴击伤害提升{4}，持续{5}秒。",
+          "params": [
+            "4%,15%,5,15%,5",
+            "8%,20%,5,20%,5",
+            "12%,25%,5,25%,5",
+            "16%,30%,5,30%,5",
+            "20%,35%,5,35%,5"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_3.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 10,
+              "Melody of Ignis": 10
+            },
+            {
+              "Melody of Pummel": 25,
+              "Melody of Ignis": 25
+            },
+            {
+              "Melody of Pummel": 40,
+              "Melody of Ignis": 40
+            },
+            {
+              "Melody of Pummel": 55,
+              "Melody of Ignis": 55
+            },
+            {
+              "Melody of Pummel": 70,
+              "Melody of Ignis": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "炽焰锦簇",
+          "tpl": "均衡角色获得「枫火」时，队伍内火系角色和花令旅团成员造成的普攻和技能伤害提升{1}，持续{2}秒。",
+          "params": [
+            "9%,15",
+            "18%,15",
+            "27%,15",
+            "36%,15",
+            "45%,15"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_4.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Luck": 15,
+              "Melody of Ignis": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Luck": 30,
+              "Melody of Ignis": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Luck": 45,
+              "Melody of Ignis": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Luck": 60,
+              "Melody of Ignis": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Luck": 75,
+              "Melody of Ignis": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "power",
+        "fire"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214070
+    },
+    {
+      "id": "p108",
+      "name": "欢迎回家",
+      "portrait": "assets/img/hd/outfit/outfit_4071.webp",
+      "rarity": 5,
+      "element": "fire",
+      "funcs": [
+        "攻击",
+        "技能",
+        "普攻"
+      ],
+      "melody": {
+        "name": "欢迎回家",
+        "tpl": "主控角色获得护盾时，火系均衡角色获得「炬火」：攻击力提升{1}，持续{2}秒。 附带「炬火」的角色造成普攻伤害时，火系主控角色造成的技能伤害提升{3}，持续{4}秒。",
+        "params": [
+          "6%,15,7.5%,15",
+          "7.2%,15,9%,15",
+          "8.4%,15,10.5%,15",
+          "9.6%,15,12%,15",
+          "10.8%,15,13.5%,15",
+          "12%,15,15%,15"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214071.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_DiscBuff_214071_Buff.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "聚火成炬",
+          "tpl": "队伍中火系角色和花令旅团成员攻击力提升{1}。 「炬火」获得额外效果：普攻伤害提升{2}。",
+          "params": [
+            "2%,3%",
+            "4%,6%",
+            "6%,9%",
+            "8%,12%",
+            "10%,15%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_4.webp",
+          "levels": [
+            {
+              "Melody of Burst": 10,
+              "Melody of Ignis": 10
+            },
+            {
+              "Melody of Burst": 25,
+              "Melody of Ignis": 25
+            },
+            {
+              "Melody of Burst": 40,
+              "Melody of Ignis": 40
+            },
+            {
+              "Melody of Burst": 55,
+              "Melody of Ignis": 55
+            },
+            {
+              "Melody of Burst": 70,
+              "Melody of Ignis": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "灯火归途",
+          "tpl": "均衡角色获得「炬火」时，队伍内火系角色和花令旅团成员造成的技能伤害提升{1}，持续{2}秒。",
+          "params": [
+            "5%,15",
+            "10%,15",
+            "15%,15",
+            "20%,15",
+            "25%,15"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_1.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Skill": 15,
+              "Melody of Ignis": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Skill": 30,
+              "Melody of Ignis": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Skill": 45,
+              "Melody of Ignis": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Skill": 60,
+              "Melody of Ignis": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Skill": 75,
+              "Melody of Ignis": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "burst",
+        "fire"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214071
     }
   ]
 }

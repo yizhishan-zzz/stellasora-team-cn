@@ -13161,7 +13161,7 @@
           "name": "跃阶绘域",
           "flow": "后排特有",
           "type": "金潜能",
-          "desc": "优叶每施放1次援护技能「区域标绘」，「观测点」进阶2次。「战术制图」造成伤害时，「战术制图」造成的&Param1&提升&Param2&，持续&Param3&秒，可叠加&Param4&层。",
+          "desc": "优叶每施放1次援护技能「区域标绘」，「观测点」在进阶时可进阶2次。「战术制图」造成伤害时，「战术制图」造成的&Param1&提升&Param2&，持续&Param3&秒，可叠加&Param4&层。",
           "icon": "assets/img/hd/potential/16101_Potential_27_A.webp",
           "potId": 516127,
           "rarity": "rare",
@@ -13231,6 +13231,320 @@
       "noteRecs": [],
       "secrets": [],
       "sid": 161
+    },
+    {
+      "id": "kaede",
+      "name": "枫",
+      "gkId": null,
+      "nameEn": "Kaede",
+      "element": "fire",
+      "role": null,
+      "rarity": 5,
+      "attackType": "近战",
+      "affiliation": "花令旅团",
+      "birthday": "October 21th",
+      "cvCn": "Su Ziwu",
+      "cvJp": "Ayaka Murata",
+      "weapon": null,
+      "portrait": "assets/img/hd/head/head_12102_XL.webp",
+      "description": null,
+      "variantOf": null,
+      "skills": null,
+      "potentials": [
+        {
+          "name": "碎红回旋",
+          "flow": "前排核心",
+          "type": "核心潜能",
+          "desc": "主控技「红叶重击」的盾击造成伤害时，会产生1枚可以分裂的子弹，造成攻击力&Param1&的火系技能伤害。 这枚子弹会迅速分裂产生2枚「回旋魔刃」攻击当前目标，造成攻击力&Param2&的火系技能伤害。",
+          "icon": "assets/img/hd/potential/12101_Potential_01_A.webp",
+          "potId": 512101,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "红叶层叠",
+          "flow": "前排核心",
+          "type": "核心潜能",
+          "desc": "主控技「红叶重击」的盾击会额外造成1次攻击力&Param1&的火系技能伤害。 强化主控技「红叶重击·炽红」的盾击会额外造成1次攻击力&Param2&的火系技能伤害。",
+          "icon": "assets/img/hd/potential/12101_Potential_02_A.webp",
+          "potId": 512102,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "红叶纷飞",
+          "flow": "前排核心",
+          "type": "核心潜能",
+          "desc": "「炽红斩」攻击范围提升，造成攻击力&Param1&的范围火系普攻伤害。 「炽红斩」造成伤害时，施加「烈焰之痕」，持续&Param4&秒，可叠加&Param5&层。「炽红斩」对附带「烈焰之痕」的敌人造成伤害时，每层「烈焰之痕」使「炽红斩」的&Param2&提升&Param3&。",
+          "icon": "assets/img/hd/potential/12101_Potential_03_A.webp",
+          "potId": 512103,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "炽红回响",
+          "flow": "前排核心",
+          "type": "核心潜能",
+          "desc": "枫在施放「炽红斩」时，会额外打出1次。 获得@@炽炎@@时，枫的&Param1&提升&Param2&，持续&Param3&秒。",
+          "icon": "assets/img/hd/potential/12101_Potential_04_A.webp",
+          "potId": 512104,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "魔刃淬火",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "「回旋魔刃」造成伤害时，额外造成一次攻击力&Param1&的火系技能伤害。",
+          "icon": "assets/img/hd/potential/12101_Potential_05_A.webp",
+          "potId": 512105,
+          "rarity": "rare",
+          "corner": "Diamond"
+        },
+        {
+          "name": "魔刃共鸣",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "「回旋魔刃」造成伤害时，全队火系角色&Param1&提升&Param2&，持续&Param3&秒。",
+          "icon": "assets/img/hd/potential/12101_Potential_01_A.webp",
+          "potId": 512106,
+          "rarity": "common",
+          "corner": "Triangle"
+        },
+        {
+          "name": "炽热追击",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "@@炽炎@@持续期间，援护角色对敌人造成技能伤害时，枫会对该名敌人造成一次攻击力&Param1&的火系技能伤害，每1秒最多触发1次。 该伤害视为「回旋魔刃」造成的伤害。",
+          "icon": "assets/img/hd/potential/12101_Potential_05_A.webp",
+          "potId": 512107,
+          "rarity": "common",
+          "corner": "Round"
+        },
+        {
+          "name": "炽红变式",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "枫的&Param1&提升&Param2&。 @@炽炎@@持续期间，枫的普攻第三段会被替换为「炽红斩」，且会在普攻第一段后直接打出。 「炽红斩」可触发@@火系印记@@，产生「焰华」：造成攻击力&Param3&的范围火系印记伤害，并附加@@火蕊@@。",
+          "icon": "assets/img/hd/potential/12101_Potential_03_A.webp",
+          "potId": 512108,
+          "rarity": "rare",
+          "corner": "Diamond"
+        },
+        {
+          "name": "炽红气势",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "「炽红斩」对带有@@火系印记@@的敌人造成伤害时，枫的&Param1&提升&Param2&，持续&Param3&秒。",
+          "icon": "assets/img/hd/potential/12101_Potential_03_A.webp",
+          "potId": 512109,
+          "rarity": "common",
+          "corner": "Triangle"
+        },
+        {
+          "name": "层林尽染",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "枫对精英及以上目标造成的&Param1&提升&Param2&。 「炽红斩」的&Param3&提升&Param4&。",
+          "icon": "assets/img/hd/potential/12101_Potential_03_A.webp",
+          "potId": 512110,
+          "rarity": "common",
+          "corner": "Round"
+        },
+        {
+          "name": "姐姐的心愿",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "队伍中每名角色均为火系角色或「花令旅团」角色时，全队角色的&Param1&提升&Param2&，均衡角色的&Param3&额外提升&Param4&。",
+          "icon": "assets/img/hd/potential/Common_Potential_15_A.webp",
+          "potId": 512111,
+          "rarity": "rare",
+          "corner": "Diamond"
+        },
+        {
+          "name": "姐姐的从容",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "闪避时，枫的&Param1&提升&Param2&，持续&Param3&秒。",
+          "icon": "assets/img/hd/potential/Common_Potential_14_A.webp",
+          "potId": 512112,
+          "rarity": "common",
+          "corner": "Triangle"
+        },
+        {
+          "name": "姐姐的守备",
+          "flow": "前排特有",
+          "type": "金潜能",
+          "desc": "枫触发@@火系印记@@时，枫获得基础最大生命&Param1&的护盾，持续&Param2&秒。该效果每12秒最多触发1次。",
+          "icon": "assets/img/hd/potential/Common_Potential_25_A.webp",
+          "potId": 512113,
+          "rarity": "common",
+          "corner": "Round"
+        },
+        {
+          "name": "轮转·全开",
+          "flow": "通用",
+          "type": "金潜能",
+          "desc": "枫施放绝招「轮转燎原」时，枫的&Param1&提升&Param2&，持续&Param3&秒。",
+          "icon": "assets/img/hd/potential/Common_Potential_11_A.webp",
+          "potId": 512141,
+          "rarity": "common",
+          "corner": "Diamond"
+        },
+        {
+          "name": "轮转·平息",
+          "flow": "通用",
+          "type": "金潜能",
+          "desc": "绝招「轮转燎原」造成伤害时，使敌人&Param1&降低&Param2&，持续&Param3&秒。",
+          "icon": "assets/img/hd/potential/Common_Potential_8_A.webp",
+          "potId": 512142,
+          "rarity": "common",
+          "corner": "Triangle"
+        },
+        {
+          "name": "轮转·续刃",
+          "flow": "通用",
+          "type": "金潜能",
+          "desc": "绝招「轮转燎原」持续期间，每2秒发射4枚「轮刃」攻击随机敌人，造成攻击力&Param1&的火系绝招伤害。",
+          "icon": "assets/img/hd/potential/12101_Potential_41_A.webp",
+          "potId": 512143,
+          "rarity": "common",
+          "corner": "Round"
+        },
+        {
+          "name": "轮转不息",
+          "flow": "后排核心",
+          "type": "核心潜能",
+          "desc": "「火花转轮」获得强化，造成攻击力&Param1&x4的火系技能伤害。 @@庇护@@持续期间，「火花转轮」和「回旋魔刃」产生暴击时，枫获得1层@@旋刃@@。 通过这种方式获得的@@旋刃@@，每0.75秒至多获得1层。",
+          "icon": "assets/img/hd/potential/12101_Potential_21_A.webp",
+          "potId": 512121,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "回旋激荡",
+          "flow": "后排核心",
+          "type": "核心潜能",
+          "desc": "施放援护技「飞火庇护」后，枫每1秒获得1层@@旋刃@@，可获得6层。 @@庇护@@持续期间，枫每次获得@@旋刃@@时，会从主控角色身上发射一枚「回旋魔刃」攻击主控目标，造成攻击力&Param1&的火系技能伤害，并附加@@火系印记：圣焰@@。",
+          "icon": "assets/img/hd/potential/12101_Potential_22_A.webp",
+          "potId": 512122,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "飞火连携",
+          "flow": "后排核心",
+          "type": "核心潜能",
+          "desc": "施放援护技「飞火庇护」后一段时间内，枫会协助主控角色进行攻击。 处于协助攻击状态下，枫会交替使用普攻一段和「飞红刺」对敌人发起攻击。 每次施放「飞红刺」时，枫的&Param2&提升&Param3&，持续&Param4&秒，至多叠加&Param5&层。",
+          "icon": "assets/img/hd/potential/12101_Potential_23_A.webp",
+          "potId": 512123,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "绯红交错",
+          "flow": "后排核心",
+          "type": "核心潜能",
+          "desc": "枫在施放「飞红刺」时，会额外打出一道「飞红刺」，造成攻击力&Param1&的火系普攻伤害。 「飞红刺」的&Param2&提升&Param3&。",
+          "icon": "assets/img/hd/potential/12101_Potential_24_A.webp",
+          "potId": 512124,
+          "rarity": "core",
+          "corner": null
+        },
+        {
+          "name": "魔刃溢出",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "@@旋刃@@层数上限提升至&Param1&层。 当@@旋刃@@叠加至10层后，每次发射「回旋魔刃」时会额外发射1枚。 「回旋魔刃」造成伤害时使敌人&Param2&提升&Param3&，持续&Param4&秒，可叠加&Param5&层。",
+          "icon": "assets/img/hd/potential/12101_Potential_22_A.webp",
+          "potId": 512125,
+          "rarity": "rare",
+          "corner": "Diamond"
+        },
+        {
+          "name": "转幅提升",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "获得@@旋刃@@后，「火花转轮」和「回旋魔刃」的&Param1&提升&Param2&。 当@@旋刃@@叠加至10层后，「回旋魔刃」造成伤害时使敌人&Param3&提升&Param4&，持续&Param5&秒，可叠加&Param6&层。",
+          "icon": "assets/img/hd/potential/12101_Potential_22_A.webp",
+          "potId": 512126,
+          "rarity": "common",
+          "corner": "Triangle"
+        },
+        {
+          "name": "回旋共振",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "当@@旋刃@@叠加至10层后，枫的&Param1&提升&Param2&，持续&Param3&秒。 枫不在场时，主控角色触发@@火系印记@@并产生@@灼炎@@后，全队角色的&Param4&提升&Param5&，持续&Param6&秒。",
+          "icon": "assets/img/hd/potential/Common_Potential_14_A.webp",
+          "potId": 512127,
+          "rarity": "common",
+          "corner": "Round"
+        },
+        {
+          "name": "飞红回刺",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "主控角色触发@@火系印记@@后的15秒内，枫下一次施放「飞红刺」时，会连续施放两次。 枫造成「飞红刺」的&Param1&提升&Param2&。「飞红刺」造成伤害时使敌人&Param3&提升&Param4&，持续&Param5&秒，可叠加&Param6&层。",
+          "icon": "assets/img/hd/potential/12101_Potential_24_A.webp",
+          "potId": 512128,
+          "rarity": "rare",
+          "corner": "Diamond"
+        },
+        {
+          "name": "光芒四射",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "如果队伍中存在火系先锋角色或其他「花令旅团」角色，枫施放「飞红刺」时，全队角色的&Param1&提升&Param2&，持续&Param3&秒，可叠加&Param4&层。",
+          "icon": "assets/img/hd/potential/Common_Potential_15_A.webp",
+          "potId": 512129,
+          "rarity": "common",
+          "corner": "Triangle"
+        },
+        {
+          "name": "先头鼓舞",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "枫在场时，主控角色的普攻伤害产生暴击时，枫的&Param1&提升&Param2&，持续&Param3&秒，可叠加&Param4&层。 此后&Param3&秒内，枫的普攻伤害使敌人&Param5&提升&Param6&，持续&Param7&秒，可叠加&Param8&层。",
+          "icon": "assets/img/hd/potential/Common_Potential_8_A.webp",
+          "potId": 512130,
+          "rarity": "common",
+          "corner": "Round"
+        },
+        {
+          "name": "姐姐的鼓励",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "队伍中每名角色均为火系角色或「花令旅团」角色时，全队角色的&Param1&提升&Param2&，均衡和辅助角色的&Param3&额外提升&Param4&。",
+          "icon": "assets/img/hd/potential/Common_Potential_15_A.webp",
+          "potId": 512131,
+          "rarity": "rare",
+          "corner": "Diamond"
+        },
+        {
+          "name": "姐姐的庇护",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "主控角色受到伤害时，立即获得一个枫基础最大生命&Param1&的护盾，持续&Param2&秒。该效果每12秒最多触发1次。",
+          "icon": "assets/img/hd/potential/Common_Potential_25_A.webp",
+          "potId": 512132,
+          "rarity": "common",
+          "corner": "Triangle"
+        },
+        {
+          "name": "枫林如火",
+          "flow": "后排特有",
+          "type": "金潜能",
+          "desc": "队伍中任意火系角色触发@@火系印记@@后，枫的&Param1&提升&Param2&，持续&Param3&秒，可叠加&Param4&层。",
+          "icon": "assets/img/hd/potential/Common_Potential_11_A.webp",
+          "potId": 512133,
+          "rarity": "common",
+          "corner": "Round"
+        }
+      ],
+      "noteRecs": [],
+      "secrets": [],
+      "sid": 121
     }
   ]
 }
