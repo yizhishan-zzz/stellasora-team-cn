@@ -733,7 +733,19 @@
           "normal": 1
         }
       }
+    ],
+    "kaede": [
+      {
+        "name": "援护技伤",
+        "desc": "副c兼辅助定位",
+        "skills": {
+          "normal": 1,
+          "main": 1,
+          "support": 10,
+          "ult": 1
+        }
+      }
     ]
   },
-  "updatedAt": "2026-11-14T02:47:44.339Z"
+  "updatedAt": "2026-12-05T07:42:21.628Z"
 }
