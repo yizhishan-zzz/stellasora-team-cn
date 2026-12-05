@@ -3997,10 +3997,10 @@
         "p060"
       ],
       "mainBackup": [
-        null,
-        null,
-        null,
-        null,
+        "p022",
+        "p108",
+        "p046",
+        "p093",
         null
       ],
       "subPatterns": [
@@ -4043,8 +4043,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796457902947
+      "updatedAt": 1796457921952
     }
   ],
-  "updatedAt": "2026-12-05T08:05:08.710Z"
+  "updatedAt": "2026-12-05T08:05:21.953Z"
 }
