@@ -4056,7 +4056,7 @@
       "description": "",
       "tags": {
         "element": "火",
-        "style": "",
+        "style": "技伤流",
         "power": "",
         "scene": []
       },
@@ -4117,8 +4117,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796458604744
+      "updatedAt": 1796458606289
     }
   ],
-  "updatedAt": "2026-12-05T08:16:46.231Z"
+  "updatedAt": "2026-12-05T08:16:49.549Z"
 }
