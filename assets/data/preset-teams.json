@@ -3918,9 +3918,9 @@
         "zijin"
       ],
       "mainPatterns": [
-        null,
-        null,
-        null
+        "p022",
+        "p078",
+        "p107"
       ],
       "mainBackup": [
         null,
@@ -3970,8 +3970,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796456826415
+      "updatedAt": 1796456838594
     }
   ],
-  "updatedAt": "2026-12-05T07:47:06.417Z"
+  "updatedAt": "2026-12-05T07:47:18.596Z"
 }
