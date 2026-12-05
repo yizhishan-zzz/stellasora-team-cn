@@ -3908,7 +3908,7 @@
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1277941321787506696?spm_id_from=333.1387.0.0\n",
       "tags": {
         "element": "火",
-        "style": "",
+        "style": "绝招流",
         "power": "",
         "scene": []
       },
@@ -3970,8 +3970,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796456897799
+      "updatedAt": 1796456899472
     }
   ],
-  "updatedAt": "2026-12-05T07:48:17.800Z"
+  "updatedAt": "2026-12-05T07:48:21.337Z"
 }
