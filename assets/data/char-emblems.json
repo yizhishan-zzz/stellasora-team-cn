@@ -2002,7 +2002,47 @@
           ]
         }
       }
+    ],
+    "kaede": [
+      {
+        "name": "技伤援护",
+        "desc": "仅推荐技伤流，普攻流不推荐；90级纹章刷不出来不要紧，加成并不高",
+        "levels": {
+          "lv70": [
+            {
+              "id": "elemental-pen",
+              "tier": 4
+            },
+            {
+              "id": "crit-rate",
+              "tier": 4
+            }
+          ],
+          "lv80": [
+            {
+              "id": "crit-rate",
+              "tier": 4
+            },
+            {
+              "id": "support-skill",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "转幅提升",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "魔刃溢出",
+              "lv": 3
+            }
+          ]
+        }
+      }
     ]
   },
-  "updatedAt": "2026-11-14T02:50:05.006Z"
+  "updatedAt": "2026-12-05T07:45:02.698Z"
 }
