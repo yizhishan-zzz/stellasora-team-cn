@@ -4047,7 +4047,56 @@
       ],
       "isRecommended": false,
       "updatedAt": 1796458442756
+    },
+    {
+      "id": "t_mxa504s2w5u3",
+      "name": "新配队",
+      "date": "2026/12/05",
+      "presetCode": "",
+      "description": "",
+      "tags": {
+        "element": "",
+        "style": "",
+        "power": "",
+        "scene": []
+      },
+      "chars": [
+        null,
+        null,
+        null
+      ],
+      "mainPatterns": [
+        null,
+        null,
+        null
+      ],
+      "mainBackup": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "subPatterns": [
+        null,
+        null,
+        null
+      ],
+      "subBackup": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pots": [
+        {},
+        {},
+        {}
+      ],
+      "isRecommended": false,
+      "updatedAt": 1796458493234
     }
   ],
-  "updatedAt": "2026-12-05T08:14:02.757Z"
+  "updatedAt": "2026-12-05T08:14:53.234Z"
 }
