@@ -3992,9 +3992,9 @@
         "kaede"
       ],
       "mainPatterns": [
-        null,
-        null,
-        null
+        "p078",
+        "p107",
+        "p060"
       ],
       "mainBackup": [
         null,
@@ -4043,8 +4043,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796457837741
+      "updatedAt": 1796457851953
     }
   ],
-  "updatedAt": "2026-12-05T08:04:01.956Z"
+  "updatedAt": "2026-12-05T08:04:11.954Z"
 }
