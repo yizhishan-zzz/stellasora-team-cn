@@ -3987,7 +3987,7 @@
         "scene": []
       },
       "chars": [
-        null,
+        "maoyan",
         null,
         null
       ],
@@ -4021,8 +4021,8 @@
         {}
       ],
       "isRecommended": false,
-      "updatedAt": 1796457409944
+      "updatedAt": 1796457412942
     }
   ],
-  "updatedAt": "2026-12-05T07:56:49.945Z"
+  "updatedAt": "2026-12-05T07:56:53.752Z"
 }
