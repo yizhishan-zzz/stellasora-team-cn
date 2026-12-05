@@ -4078,9 +4078,9 @@
         null
       ],
       "subPatterns": [
-        null,
-        null,
-        null
+        "p078",
+        "p040",
+        "p044"
       ],
       "subBackup": [
         null,
@@ -4117,8 +4117,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796458587375
+      "updatedAt": 1796458597560
     }
   ],
-  "updatedAt": "2026-12-05T08:16:27.376Z"
+  "updatedAt": "2026-12-05T08:16:37.561Z"
 }
