@@ -1534,9 +1534,39 @@
     ],
     "kaximila": [
       {
-        "name": "不推荐培养纹章",
-        "desc": "",
-        "levels": {}
+        "name": "援护辅助（与枫配队）",
+        "desc": "刚需较高的援护充能，+3纹章为最高配置，可适当降低",
+        "levels": {
+          "lv70": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv80": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "震撼轰炸",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "弱点标定",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "破军之横扫",
+              "lv": 3
+            }
+          ]
+        }
       }
     ],
     "chixia": [
@@ -2129,5 +2159,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-07T07:21:45.864Z"
+  "updatedAt": "2026-12-07T08:12:41.437Z"
 }
