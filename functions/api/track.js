@@ -1,13 +1,13 @@
 /**
- * POST /api/track  —— 埋点收集（Cloudflare Pages Function）
+ * POST /api/track —— 埋点收集（Cloudflare Pages Function）
  *
- * 需要 KV 绑定 STATS（Pages 项目 → 设置 → 函数 → KV 命名空间绑定）。
- * 没绑定也不会报错，直接返回 noop，页面照常工作。
+ * 存储方式：每个请求写一个独立 KV key（追加式），不做读-改-写。
+ * 这样并发上报也不会互相覆盖（之前用计数器会丢数据）。
  *
- * 存储结构（KV key）：
- *   day:YYYY-MM-DD  → { pv, clk, page:{}, items:{} }
- *   tot            → { pv, clk, page:{}, items:{} }
- * 说明：item 以 'k:id' 形式累计，例如 character:hualing。
+ *   e:<时间戳>-<随机>  → [ {t,k,id,p}, ... ]   单次上报的事件数组
+ *   expirationTtl 400 天自动过期，避免无限增长
+ *
+ * 需要 KV 绑定 STATS；没绑定就返回 noop，页面照常工作。
  */
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -18,28 +18,17 @@ export async function onRequestPost(context) {
   const events = (body && Array.isArray(body.events)) ? body.events.slice(0, 200) : [];
   if (!events.length) return json({ ok: true, mode: 'kv', count: 0 });
 
-  const d = new Date();
-  const day = d.toISOString().slice(0, 10);
+  const clean = events.filter(e => e && e.t && e.k).map(e => ({
+    t: e.t === 'pv' ? 'pv' : 'clk',
+    k: String(e.k).slice(0, 24),
+    id: String(e.id == null ? '' : e.id).slice(0, 80),
+    p: String(e.p || '').slice(0, 24)
+  }));
 
-  const readKey = async (key) => {
-    try { const v = await env.STATS.get(key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
-  };
-  const blank = () => ({ pv: 0, clk: 0, page: {}, items: {} });
-
-  const dayObj = (await readKey('day:' + day)) || blank();
-  const totObj = (await readKey('tot')) || blank();
-
-  const bump = (o, ev) => {
-    if (ev.t === 'pv') { o.pv++; } else { o.clk++; }
-    const key = ev.k + ':' + String(ev.id || '').slice(0, 64);
-    if (ev.t === 'pv') { o.page[String(ev.id || '')] = (o.page[String(ev.id || '')] || 0) + 1; }
-    else { o.items[key] = (o.items[key] || 0) + 1; }
-  };
-  events.forEach((ev) => { if (ev && ev.t && ev.k) { bump(dayObj, ev); bump(totObj, ev); } });
-
-  await env.STATS.put('day:' + day, JSON.stringify(dayObj));
-  await env.STATS.put('tot', JSON.stringify(totObj));
-  return json({ ok: true, mode: 'kv', count: events.length });
+  const ts = Date.now();
+  const rand = Math.random().toString(36).slice(2, 8);
+  await env.STATS.put('e:' + ts + '-' + rand, JSON.stringify(clean), { expirationTtl: 400 * 86400 });
+  return json({ ok: true, mode: 'kv', count: clean.length });
 }
 
 export async function onRequestGet() { return json({ ok: false, error: '请用 POST' }, 405); }

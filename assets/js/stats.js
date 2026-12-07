@@ -1,14 +1,29 @@
 /**
  * stats.js —— 后台统计页（仅管理员可见）
  *
- * 数据来源有两种：
- *  1) 线上：GET /api/stats?key=<STATS_KEY>（Cloudflare Pages Function + KV）
- *  2) 本机：localStorage 里的 ss_stats_local（没配置后端时也能看自己的记录）
+ *  数据源：1) 线上 /api/stats?key=STATS_KEY   2) 本机 localStorage 镜像
+ *  功能：指标卡 / 热力图（可切 4 周 - 52 周）/ 点击排行（可点进详情）/ 导出 CSV
  */
 const STATS_KEY_LS = 'ss_stats_key';
 const STATS_LOCAL = 'ss_stats_local';
+const STATS_RANGE_LS = 'ss_stats_range';
+
+// 热力图可选范围（周）
+const HEAT_RANGES = [
+  { key: 'w4', label: '近 4 周', weeks: 4 },
+  { key: 'w13', label: '近 3 月', weeks: 13 },
+  { key: 'w26', label: '近半年', weeks: 26 },
+  { key: 'w52', label: '近一年', weeks: 52 }
+];
+
+// 页面内状态（切换范围时不重新请求接口）
+let STATS_STATE = { data: null, range: 'w26' };
 
 function statsKey() { try { return localStorage.getItem(STATS_KEY_LS) || ''; } catch (e) { return ''; } }
+function statsRange() {
+  try { const v = localStorage.getItem(STATS_RANGE_LS); return HEAT_RANGES.some(r => r.key === v) ? v : 'w26'; }
+  catch (e) { return 'w26'; }
+}
 function statsLocal() {
   try {
     const raw = localStorage.getItem(STATS_LOCAL);
@@ -17,15 +32,31 @@ function statsLocal() {
   } catch (e) { return { days: {}, items: {}, page: {} }; }
 }
 
-// 把 id 换成中文名
+const STATS_PAGE_NAMES = {
+  home: '首页', characters: '旅人图鉴', patterns: '秘纹图鉴', teams: '配队方案',
+  updates: '更新日志', stats: '数据统计', character: '旅人详情', pattern: '秘纹详情', team: '配队详情'
+};
+const STATS_CAT_NAMES = { character: '旅人', pattern: '秘纹', team: '配队', section: '板块', nav: '导航', page: '页面' };
+
 function statsName(cat, id) {
   try {
     if (cat === 'character') { const c = (DATA.characters || []).find(x => String(x.id) === String(id)); return c ? c.name : id; }
     if (cat === 'pattern') { const p = (DATA.patterns || []).find(x => String(x.id) === String(id)); return p ? p.name : id; }
     if (cat === 'team') { const t = (DATA.presetTeams || []).find(x => String(x.id) === String(id)); return t ? t.name : id; }
   } catch (e) {}
-  const map = { home: '首页', characters: '旅人图鉴', patterns: '秘纹图鉴', teams: '配队方案', updates: '更新日志', stats: '数据统计', character: '旅人详情', pattern: '秘纹详情', team: '配队详情' };
-  return map[id] || id;
+  return STATS_PAGE_NAMES[id] || id;
+}
+
+// 排行榜条目点进去的地址
+function statsHref(cat, id) {
+  if (cat === 'character') return 'character.html?id=' + encodeURIComponent(id);
+  if (cat === 'pattern') return 'pattern.html?id=' + encodeURIComponent(id);
+  if (cat === 'team') return 'team.html?id=' + encodeURIComponent(id);
+  if (cat === 'page' || cat === 'nav') {
+    const map = { home: 'index.html', characters: 'characters.html', patterns: 'patterns.html', teams: 'teams.html', updates: 'updates.html', stats: 'stats.html' };
+    return map[id] || '';
+  }
+  return '';
 }
 
 function heatLevel(n, max) {
@@ -37,13 +68,13 @@ function heatLevel(n, max) {
   return 1;
 }
 
-function renderHeatmap(series) {
-  // 补齐最近 182 天
+function renderHeatmap(series, weeks) {
+  const days = Math.max(7, (weeks || 26) * 7);
   const map = {};
   (series || []).forEach(d => { map[d.date] = d.pv || 0; });
   const today = new Date();
   const cells = [];
-  for (let i = 181; i >= 0; i--) {
+  for (let i = days - 1; i >= 0; i--) {
     const d = new Date(today.getTime() - i * 86400000);
     const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     cells.push({ date: key, n: map[key] || 0 });
@@ -55,18 +86,60 @@ function renderHeatmap(series) {
     cols.map(col => '<div class="heat-col">' + col.map(c =>
       '<i class="heat-cell lv' + heatLevel(c.n, max) + '" title="' + c.date + '：' + c.n + ' 次访问"></i>'
     ).join('') + '</div>').join('') +
-    '</div><div class="heat-legend">少 <i class="heat-cell lv0"></i><i class="heat-cell lv1"></i><i class="heat-cell lv2"></i><i class="heat-cell lv3"></i><i class="heat-cell lv4"></i> 多</div></div>';
+    '</div><div class="heat-legend">少 <i class="heat-cell lv0"></i><i class="heat-cell lv1"></i><i class="heat-cell lv2"></i><i class="heat-cell lv3"></i><i class="heat-cell lv4"></i> 多（最高 ' + max + ' 次/天）</div></div>';
 }
 
-function statsTable(title, rows, total) {
+// 排行榜：条目可点进详情
+function statsTable(title, cat, rows, total) {
   if (!rows.length) return '<div class="stat-box"><h3>' + title + '</h3><p class="hint">还没有数据</p></div>';
   return '<div class="stat-box"><h3>' + title + '</h3><table class="stat-table"><tbody>' +
     rows.map(r => {
       const pct = total ? Math.round(r.n / total * 100) : 0;
-      return '<tr><td class="st-name">' + escapeHtml(r.name) + '</td>' +
+      const href = statsHref(cat, r.id);
+      const label = escapeHtml(r.name);
+      const cell = href
+        ? '<a class="st-link" href="' + href + '" title="打开详情">' + label + '<i class="st-go">›</i></a>'
+        : '<span>' + label + '</span>';
+      return '<tr><td class="st-name">' + cell + '</td>' +
         '<td class="st-bar"><span style="width:' + Math.min(100, pct) + '%"></span></td>' +
         '<td class="st-num">' + r.n + '</td></tr>';
     }).join('') + '</tbody></table></div>';
+}
+
+// ===== CSV 导出 =====
+function statsCsv(totals, series) {
+  const lines = [['类别', 'ID', '名称', '次数']];
+  Object.keys(totals.page || {}).forEach(k => lines.push(['页面访问', k, statsName('page', k), totals.page[k]]));
+  Object.keys(totals.items || {}).forEach(k => {
+    const i = k.indexOf(':');
+    const cat = i > 0 ? k.slice(0, i) : 'other';
+    const id = i > 0 ? k.slice(i + 1) : k;
+    lines.push([STATS_CAT_NAMES[cat] || cat, id, statsName(cat, id), totals.items[k]]);
+  });
+  lines.push([]);
+  lines.push(['日期', '访问', '点击']);
+  (series || []).forEach(s => lines.push([s.date, s.pv, s.clk]));
+  return lines.map(r => r.map(v => {
+    const s = String(v == null ? '' : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }).join(',')).join('\r\n');
+}
+
+function statsDownload() {
+  const st = STATS_STATE.data;
+  if (!st) { showToast('还没有数据可以导出', 'err'); return; }
+  const csv = '\ufeff' + statsCsv(st.totals, st.series);
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = url;
+  a.download = '星塔旅人统计_' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  showToast('已导出 CSV', 'ok');
 }
 
 async function renderStats() {
@@ -76,20 +149,24 @@ async function renderStats() {
     box.innerHTML = '<h1 class="page-title">数据统计</h1><div class="empty"><div class="empty-text">仅管理员可见，请先登录管理员账号。</div></div>';
     return;
   }
+  STATS_STATE.range = statsRange();
+  await statsLoad();
+  statsPaint();
+}
 
+async function statsLoad() {
   const local = statsLocal();
   let remote = null;
   let remoteErr = '';
   const key = statsKey();
   if (key) {
     try {
-      const resp = await fetch('/api/stats?key=' + encodeURIComponent(key) + '&days=182', { cache: 'no-store' });
+      const resp = await fetch('/api/stats?key=' + encodeURIComponent(key) + '&days=400', { cache: 'no-store' });
       const j = await resp.json();
       if (j && j.ok) remote = j; else remoteErr = (j && j.error) || ('HTTP ' + resp.status);
     } catch (e) { remoteErr = e.message || '请求失败'; }
   }
 
-  // 合并数据源：有线上就用线上，没有就用本机
   let series = [], totals = { pv: 0, clk: 0, page: {}, items: {} };
   if (remote) {
     series = remote.series || [];
@@ -102,51 +179,75 @@ async function renderStats() {
     totals = { pv: pv, clk: clk, page: local.page || {}, items: local.items || {} };
   }
 
-  const todayStr = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+  const todayStr = (remote && remote.today) ? remote.today : (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+  STATS_STATE.data = { remote: remote, remoteErr: remoteErr, series: series, totals: totals, todayStr: todayStr };
+}
+
+function statsPaint() {
+  const box = document.getElementById('content');
+  const st = STATS_STATE.data;
+  if (!st) return;
+  const { remote, remoteErr, series, totals, todayStr } = st;
   const todayRow = series.filter(s => s.date === todayStr)[0] || { pv: 0, clk: 0 };
 
-  // 分类汇总
   const byCat = {};
   Object.keys(totals.items || {}).forEach(k => {
     const i = k.indexOf(':');
     const cat = i > 0 ? k.slice(0, i) : 'other';
     const id = i > 0 ? k.slice(i + 1) : k;
-    (byCat[cat] = byCat[cat] || []).push({ id: id, n: totals.items[k] });
+    (byCat[cat] = byCat[cat] || []).push({ id: id, name: statsName(cat, id), n: totals.items[k] });
   });
   Object.keys(byCat).forEach(c => byCat[c].sort((a, b) => b.n - a.n));
   const sum = arr => (arr || []).reduce((s, x) => s + x.n, 0);
-  const top = (cat, n) => (byCat[cat] || []).slice(0, n).map(x => ({ name: statsName(cat, x.id), n: x.n }));
+  const top = (cat, n) => (byCat[cat] || []).slice(0, n);
+  const pageRows = Object.keys(totals.page || {}).map(k => ({ id: k, name: statsName('page', k), n: totals.page[k] })).sort((a, b) => b.n - a.n);
 
-  const pageRows = Object.keys(totals.page || {}).map(k => ({ name: statsName('page', k), n: totals.page[k] })).sort((a, b) => b.n - a.n);
+  const rangeDef = HEAT_RANGES.filter(r => r.key === STATS_STATE.range)[0] || HEAT_RANGES[2];
+  const rangeBtns = HEAT_RANGES.map(r =>
+    '<button type="button" class="range-btn' + (r.key === STATS_STATE.range ? ' on' : '') + '" data-range="' + r.key + '">' + r.label + '</button>'
+  ).join('');
 
   box.innerHTML = [
+    '<div class="stats-head">',
     '<h1 class="page-title">数据统计</h1>',
+    '<button type="button" class="btn-secondary stats-export" id="statsExport">导出 CSV</button>',
+    '</div>',
     '<p class="stats-sub">数据源：' + (remote ? '线上 KV' : '本机记录（未连接线上统计）') +
-      (remoteErr ? ' · 线上取数失败：' + escapeHtml(remoteErr) : '') + '</p>',
+      (remoteErr ? ' · 线上取数失败：' + escapeHtml(remoteErr) : '') +
+      (remote && remote.truncated ? ' · 数据量较大，仅统计了最近一部分' : '') + '</p>',
     '<div class="stats-cards">',
     '<div class="stat-card"><span>今日访问</span><b>' + todayRow.pv + '</b></div>',
     '<div class="stat-card"><span>今日点击</span><b>' + todayRow.clk + '</b></div>',
     '<div class="stat-card"><span>累计访问</span><b>' + totals.pv + '</b></div>',
     '<div class="stat-card"><span>累计点击</span><b>' + totals.clk + '</b></div>',
     '</div>',
-    '<div class="stat-box"><h3>最近 26 周访问热力图</h3>' + renderHeatmap(series) + '</div>',
+    '<div class="stat-box"><div class="stat-box-head"><h3>访问热力图</h3><div class="range-switch">' + rangeBtns + '</div></div>',
+    renderHeatmap(series, rangeDef.weeks), '</div>',
     '<div class="stats-cols">',
-    statsTable('页面访问', pageRows, totals.pv),
-    statsTable('板块点击', top('section', 12).concat(top('nav', 12)).slice(0, 12), sum(top('section', 99)) + sum(top('nav', 99))),
-    statsTable('旅人点击 Top 20', top('character', 20), sum(top('character', 999))),
-    statsTable('秘纹点击 Top 20', top('pattern', 20), sum(top('pattern', 999))),
-    statsTable('配队点击 Top 20', top('team', 20), sum(top('team', 999))),
+    statsTable('页面访问', 'page', pageRows, totals.pv),
+    statsTable('板块点击', 'section', top('section', 12).concat(top('nav', 12)).slice(0, 12), sum(byCat['section']) + sum(byCat['nav'])),
+    statsTable('旅人点击 Top 20', 'character', top('character', 20), sum(byCat['character'])),
+    statsTable('秘纹点击 Top 20', 'pattern', top('pattern', 20), sum(byCat['pattern'])),
+    statsTable('配队点击 Top 20', 'team', top('team', 20), sum(byCat['team'])),
     '</div>',
     '<div class="stat-box"><h3>查看线上数据</h3>',
     '<p class="hint">填入 Pages 项目里设置的 STATS_KEY 才能读取线上汇总（只存在本机浏览器）</p>',
-    '<div class="stats-key-row"><input class="admin-input" id="statsKey" placeholder="STATS_KEY" value="' + escapeHtml(key) + '">',
+    '<div class="stats-key-row"><input class="admin-input" id="statsKey" placeholder="STATS_KEY" value="' + escapeHtml(statsKey()) + '">',
     '<button type="button" class="btn" id="statsKeySave">保存并刷新</button></div></div>'
   ].join('');
 
   const saveBtn = document.getElementById('statsKeySave');
-  if (saveBtn) saveBtn.addEventListener('click', () => {
+  if (saveBtn) saveBtn.addEventListener('click', async () => {
     const v = (document.getElementById('statsKey').value || '').trim();
     try { localStorage.setItem(STATS_KEY_LS, v); } catch (e) {}
-    renderStats();
+    await statsLoad();
+    statsPaint();
   });
+  const expBtn = document.getElementById('statsExport');
+  if (expBtn) expBtn.addEventListener('click', statsDownload);
+  box.querySelectorAll('.range-btn').forEach(btn => btn.addEventListener('click', () => {
+    STATS_STATE.range = btn.dataset.range;
+    try { localStorage.setItem(STATS_RANGE_LS, STATS_STATE.range); } catch (e) {}
+    statsPaint();
+  }));
 }
