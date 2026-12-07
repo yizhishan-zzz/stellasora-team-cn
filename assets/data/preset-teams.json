@@ -4127,7 +4127,7 @@
       "name": "三均衡高配枫单c",
       "date": "2026/12/07",
       "presetCode": "AAAAjQAAAHkAAACeMDbAnADNsAMMAMIAIAwG",
-      "description": "高配置三均衡，强度能赶上冬香技伤，这个配队要求枫的纹章必须要非常好（怎么感觉跟苍兰一样）\n菈露要最好有40%及以上的彩充能和玩具军团+3，赤霞",
+      "description": "高配置三均衡，强度能赶上冬香技伤，这个配队要求枫的纹章必须要非常好（怎么感觉跟苍兰一样）\n菈露要最好有40%及以上的彩充能和玩具军团+3，赤霞的炽焰墨印",
       "tags": {
         "element": "火",
         "style": "技伤流",
@@ -4195,8 +4195,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796627818520
+      "updatedAt": 1796627842565
     }
   ],
-  "updatedAt": "2026-12-07T07:16:58.521Z"
+  "updatedAt": "2026-12-07T07:17:22.566Z"
 }
