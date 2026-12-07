@@ -298,6 +298,16 @@
           "support": 1,
           "ult": 1
         }
+      },
+      {
+        "name": "主控（配合枫）",
+        "desc": "这个也不打伤害，主要是辅助枫来的",
+        "skills": {
+          "normal": 1,
+          "main": 1,
+          "support": 1,
+          "ult": 1
+        }
       }
     ],
     "sipakela": [
@@ -387,6 +397,16 @@
           "main": 7,
           "support": 1,
           "ult": 10
+        }
+      },
+      {
+        "name": "主控技伤流",
+        "desc": "枫版本更新后主控技伤成了不错的选择，玩这个流派不开绝招",
+        "skills": {
+          "normal": 7,
+          "main": 10,
+          "support": 1,
+          "ult": 1
         }
       }
     ],
@@ -733,7 +753,19 @@
           "normal": 1
         }
       }
+    ],
+    "kaede": [
+      {
+        "name": "援护技伤",
+        "desc": "副c兼辅助定位",
+        "skills": {
+          "normal": 1,
+          "main": 1,
+          "support": 10,
+          "ult": 1
+        }
+      }
     ]
   },
-  "updatedAt": "2026-11-14T02:47:44.339Z"
+  "updatedAt": "2026-12-07T07:19:06.279Z"
 }
