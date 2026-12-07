@@ -4206,7 +4206,7 @@
       "tags": {
         "element": "火",
         "style": "技伤流",
-        "power": "",
+        "power": "中规中矩，常规配队",
         "scene": []
       },
       "chars": [
@@ -4267,8 +4267,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796630867580
+      "updatedAt": 1796630869163
     }
   ],
-  "updatedAt": "2026-12-07T08:07:51.196Z"
+  "updatedAt": "2026-12-07T08:07:54.561Z"
 }
