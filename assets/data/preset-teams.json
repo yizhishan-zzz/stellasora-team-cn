@@ -4207,7 +4207,9 @@
         "element": "火",
         "style": "技伤流",
         "power": "中规中矩，常规配队",
-        "scene": []
+        "scene": [
+          "单体环境"
+        ]
       },
       "chars": [
         "chixia",
@@ -4267,8 +4269,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796630869163
+      "updatedAt": 1796630871009
     }
   ],
-  "updatedAt": "2026-12-07T08:07:54.561Z"
+  "updatedAt": "2026-12-07T08:07:57.587Z"
 }
