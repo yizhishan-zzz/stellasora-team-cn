@@ -4354,7 +4354,7 @@
       "tags": {
         "element": "火",
         "style": "技伤流",
-        "power": "",
+        "power": "环境优解，对策使用",
         "scene": []
       },
       "chars": [
@@ -4414,8 +4414,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796632521229
+      "updatedAt": 1796632523802
     }
   ],
-  "updatedAt": "2026-12-07T08:35:24.639Z"
+  "updatedAt": "2026-12-07T08:35:27.915Z"
 }
