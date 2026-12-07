@@ -4280,7 +4280,7 @@
       "description": "娱乐向配队，仅供参考\n组一辈子花令旅团！！！",
       "tags": {
         "element": "火",
-        "style": "",
+        "style": "技伤流",
         "power": "",
         "scene": []
       },
@@ -4340,8 +4340,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796631362279
+      "updatedAt": 1796631363471
     }
   ],
-  "updatedAt": "2026-12-07T08:16:02.279Z"
+  "updatedAt": "2026-12-07T08:16:06.414Z"
 }
