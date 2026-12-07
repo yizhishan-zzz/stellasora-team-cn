@@ -4352,7 +4352,7 @@
       "presetCode": "AAAAfgAAAHkAAACeoYbDEYDNsAMAAMIAAAwG",
       "description": "很难想象这个配队比猫眼双均衡还要强（两个队伍均满配强了1.5%）\n能给出全队262.4%的火易伤和75.5%的攻击吗，我的天哪紫槿大人",
       "tags": {
-        "element": "",
+        "element": "火",
         "style": "",
         "power": "",
         "scene": []
@@ -4414,8 +4414,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796632517943
+      "updatedAt": 1796632519923
     }
   ],
-  "updatedAt": "2026-12-07T08:35:17.944Z"
+  "updatedAt": "2026-12-07T08:35:20.707Z"
 }
