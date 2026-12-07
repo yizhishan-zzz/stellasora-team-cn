@@ -4282,7 +4282,9 @@
         "element": "火",
         "style": "技伤流",
         "power": "娱乐配队，仅供参考",
-        "scene": []
+        "scene": [
+          "单体环境"
+        ]
       },
       "chars": [
         "dongxiang",
@@ -4340,8 +4342,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796631368729
+      "updatedAt": 1796631371182
     }
   ],
-  "updatedAt": "2026-12-07T08:16:10.291Z"
+  "updatedAt": "2026-12-07T08:16:14.236Z"
 }
