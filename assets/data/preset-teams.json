@@ -4428,7 +4428,9 @@
         "element": "火",
         "style": "技伤流",
         "power": "中规中矩，常规配队",
-        "scene": []
+        "scene": [
+          "新手向"
+        ]
       },
       "chars": [
         "zijin",
@@ -4488,8 +4490,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796632989045
+      "updatedAt": 1796632990268
     }
   ],
-  "updatedAt": "2026-12-07T08:43:14.310Z"
+  "updatedAt": "2026-12-07T08:43:17.963Z"
 }
