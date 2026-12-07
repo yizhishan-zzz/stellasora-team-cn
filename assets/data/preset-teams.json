@@ -4202,7 +4202,7 @@
       "name": "三均衡低配枫单c",
       "date": "2026/12/07",
       "presetCode": "AAAAjQAAAHkAAABsMDbAnADNsAMAAGGwAA2A",
-      "description": "",
+      "description": "较为新手向的三均衡，赤霞，枫，卡西米拉的对应纹章可看旅人详情页",
       "tags": {
         "element": "火",
         "style": "技伤流",
@@ -4270,8 +4270,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796630871787
+      "updatedAt": 1796630938803
     }
   ],
-  "updatedAt": "2026-12-07T08:08:00.855Z"
+  "updatedAt": "2026-12-07T08:08:58.804Z"
 }
