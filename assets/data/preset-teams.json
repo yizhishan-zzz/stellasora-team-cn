@@ -4290,9 +4290,9 @@
         "xiaohe"
       ],
       "mainPatterns": [
-        null,
-        null,
-        null
+        "p060",
+        "p107",
+        "p022"
       ],
       "mainBackup": [
         null,
@@ -4340,8 +4340,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796631320638
+      "updatedAt": 1796631327448
     }
   ],
-  "updatedAt": "2026-12-07T08:15:20.639Z"
+  "updatedAt": "2026-12-07T08:15:27.450Z"
 }
