@@ -4355,7 +4355,9 @@
         "element": "火",
         "style": "技伤流",
         "power": "力大转飞，跨属执法",
-        "scene": []
+        "scene": [
+          "单体环境"
+        ]
       },
       "chars": [
         "zijin",
@@ -4414,8 +4416,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796632525165
+      "updatedAt": 1796632537204
     }
   ],
-  "updatedAt": "2026-12-07T08:35:31.283Z"
+  "updatedAt": "2026-12-07T08:35:37.205Z"
 }
