@@ -4132,7 +4132,9 @@
         "element": "火",
         "style": "技伤流",
         "power": "环境优解，对策使用",
-        "scene": []
+        "scene": [
+          "单体环境"
+        ]
       },
       "chars": [
         "chixia",
@@ -4192,8 +4194,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796627484510
+      "updatedAt": 1796627486549
     }
   ],
-  "updatedAt": "2026-12-07T07:11:26.664Z"
+  "updatedAt": "2026-12-07T07:11:29.272Z"
 }
