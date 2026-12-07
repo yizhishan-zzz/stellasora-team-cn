@@ -1534,9 +1534,39 @@
     ],
     "kaximila": [
       {
-        "name": "不推荐培养纹章",
-        "desc": "",
-        "levels": {}
+        "name": "援护辅助（与枫配队）",
+        "desc": "刚需较高的援护充能，+3纹章为最高配置，可适当降低",
+        "levels": {
+          "lv70": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv80": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "震撼轰炸",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "弱点标定",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "破军之横扫",
+              "lv": 3
+            }
+          ]
+        }
       }
     ],
     "chixia": [
@@ -1608,6 +1638,31 @@
             {
               "id": "potential",
               "pot": "庆典再启",
+              "lv": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "后排辅助（与枫组队）",
+        "desc": "与冬香或者猫眼的援护充能不需要这么高，可以照着上一个刷；但如果主控是赤霞或者紫槿就要按照以下来刷取",
+        "levels": {
+          "lv70": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv80": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "玩具军团",
               "lv": 3
             }
           ]
@@ -1816,6 +1871,40 @@
             {
               "id": "potential",
               "pot": "伏笔验证",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "绝息热焰",
+              "lv": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "前台辅助（配合枫）",
+        "desc": "纹章能为援护位提供高额的火易伤，主控技+3加成不大",
+        "levels": {
+          "lv70": [
+            {
+              "id": "charge-efficiency-main",
+              "tier": 4
+            }
+          ],
+          "lv80": [
+            {
+              "id": "main-skill",
+              "tier": 1
+            },
+            {
+              "id": "charge-efficiency-main",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "观看心流",
               "lv": 3
             },
             {
@@ -2129,5 +2218,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-07T07:21:45.864Z"
+  "updatedAt": "2026-12-07T08:56:33.205Z"
 }
