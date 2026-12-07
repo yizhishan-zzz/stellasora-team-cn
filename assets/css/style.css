@@ -1656,3 +1656,57 @@ html[data-theme="dark"] .range-btn.on { color: #06121f; }
 .st-go { font-style: normal; color: var(--text-muted); font-size: 13px; }
 .st-link:hover .st-go { color: var(--accent); }
 
+
+/* ===== 统计页：深色模式专用配色（实色，避免半透明看不清） ===== */
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .stat-box {
+  background: #12203a;
+  border-color: rgba(120, 160, 210, 0.28);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .stat-card span { color: #9db4e8; }
+html[data-theme="dark"] .stat-card b { color: #8ec5ff; }
+html[data-theme="dark"] .stat-box h3 { color: #dbe7f7; }
+html[data-theme="dark"] .stats-sub { color: #93a7bd; }
+
+html[data-theme="dark"] .stat-table td { color: #e6eefb; }
+html[data-theme="dark"] .stat-table tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.03); }
+html[data-theme="dark"] .st-num { color: #cfdcea; }
+html[data-theme="dark"] .st-name span { color: #e6eefb; }
+html[data-theme="dark"] .st-link { color: #e6eefb; }
+html[data-theme="dark"] .st-link:hover { color: #8ec5ff; border-bottom-color: #8ec5ff; }
+html[data-theme="dark"] .st-go { color: #7f93ad; }
+html[data-theme="dark"] .st-bar span { background: linear-gradient(90deg, #4a9eff, #39c5bb); }
+html[data-theme="dark"] .stat-table tr:nth-child(odd) .st-bar span { background: linear-gradient(90deg, #5aa8ff, #45d3c8); }
+
+/* 热力图：空格子加深，活跃格更亮 */
+html[data-theme="dark"] .heat-cell { background: #1b2b45; }
+html[data-theme="dark"] .heat-cell.lv1 { background: #0e4429; }
+html[data-theme="dark"] .heat-cell.lv2 { background: #1f7a3a; }
+html[data-theme="dark"] .heat-cell.lv3 { background: #2fa84f; }
+html[data-theme="dark"] .heat-cell.lv4 { background: #4ade80; }
+html[data-theme="dark"] .heat-legend { color: #93a7bd; }
+
+/* 范围切换 / 导出按钮 / 密钥输入 */
+html[data-theme="dark"] .range-switch { background: #0e1c31; border-color: rgba(120, 160, 210, 0.28); }
+html[data-theme="dark"] .range-btn { color: #a9bed8; }
+html[data-theme="dark"] .range-btn:hover { color: #8ec5ff; }
+html[data-theme="dark"] .range-btn.on { background: #4a9eff; color: #04101f; }
+html[data-theme="dark"] .stats-export { background: #1b2b45; border-color: rgba(120, 160, 210, 0.32); color: #cfdcea; }
+html[data-theme="dark"] .stats-export:hover { border-color: #4a9eff; color: #8ec5ff; }
+html[data-theme="dark"] .stats-key-row .admin-input {
+  background: #0e1c31; color: #e6eefb; border-color: rgba(120, 160, 210, 0.28);
+}
+html[data-theme="dark"] .stats-key-row .btn { background: #4a9eff; color: #04101f; }
+html[data-theme="dark"] .stats-head .page-title { color: #eaf2ff; }
+
+/* 浅色模式：表格隔行 + 卡片阴影，读起来更清楚 */
+.stat-table tr:nth-child(odd) td { background: rgba(0, 0, 0, 0.018); }
+.stat-card { box-shadow: var(--shadow); }
+.stat-box { box-shadow: var(--shadow); }
+
+
+/* 让原生控件（输入框 / 下拉 / 滚动条）跟随深色 */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"], :root { color-scheme: light; }
+
