@@ -11,7 +11,8 @@ const routes = {
   team: renderTeam,
   patterns: renderPatterns,
   pattern: renderPattern,
-  updates: renderUpdates
+  updates: renderUpdates,
+  stats: () => { if (typeof renderStats === 'function') renderStats(); }
 };
 
 async function init() {
@@ -133,7 +134,8 @@ const POWER_TIERS = [
   '环境优解，对策使用',
   '中规中矩，常规配队',
   '未来可期，静静等待',
-  '数值过低，时代淘汰'
+  '数值过低，时代淘汰',
+  '娱乐配队，仅供参考'
 ];
 const POWER_ORDER = POWER_TIERS;
 

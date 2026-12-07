@@ -81,7 +81,11 @@ const NAV_LINKS = [
 function initNavbar(active) {
   const links = NAV_LINKS.map(l =>
     '<a class="nav-link' + (l.key === active ? ' active' : '') + '" href="' + l.href + '">' + l.label + '</a>'
-  ).join('');
+  ).join('') +
+  // 统计入口只对管理员显示
+  ((typeof isAdmin === 'function' && isAdmin())
+    ? '<a class="nav-link' + (active === 'stats' ? ' active' : '') + '" href="stats.html">统计</a>'
+    : '');
   const el = document.getElementById('navbar');
   if (el) el.innerHTML = `
     <header class="navbar">

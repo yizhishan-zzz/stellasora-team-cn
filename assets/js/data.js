@@ -86,7 +86,8 @@ const PAGE_DATA = {
   pattern:    ['patterns', 'discSkills'],
   teams:      ['characters', 'patterns', 'presetTeams', 'potentialCfg'],   // 卡片要用（复制/搜索预设码需要配置）
   team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg', 'potentialLevels', 'charSkills'],
-  updates:    ['updates', 'charMeta']                          // 更新日志页
+  updates:    ['updates', 'charMeta'],                         // 更新日志页
+  stats:      ['characters', 'patterns', 'presetTeams']        // 统计页（名称回显用）
 };
 function dataKeysForPage() {
   const pg = (document.body && document.body.dataset && document.body.dataset.page) || 'home';

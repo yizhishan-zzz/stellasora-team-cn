@@ -1297,13 +1297,14 @@
 
 
 
+
   <main class="container">
     <div class="page-head">
       <h1 class="page-title">秘纹图鉴</h1>
       <p class="page-sub">共 <span id="count">0</span> 个秘纹 · 凑齐音符触发协奏效果</p>
     </div>
-    <div class="filter-bar" id="filters"></div>
-    <div class="grid patterns" id="grid"></div>
+    <div class="filter-bar" id="filters" data-analytics="patterns-filters"></div>
+    <div class="grid patterns" id="grid" data-analytics="patterns-grid"></div>
     <div class="empty" id="empty" hidden><div class="empty-icon"><span class="ci ci-search"></span></div><div class="empty-text">没有符合条件的秘纹</div></div>
   </main>
 
@@ -1313,5 +1314,6 @@
   <script src="assets/js/teams-store.js"></script>
   <script src="assets/js/components.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/analytics.js"></script>
 </body>
 </html>
