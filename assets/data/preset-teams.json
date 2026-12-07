@@ -4140,9 +4140,9 @@
         "lalusy"
       ],
       "mainPatterns": [
-        null,
-        null,
-        null
+        "p060",
+        "p107",
+        "p044"
       ],
       "mainBackup": [
         null,
@@ -4192,8 +4192,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796627396691
+      "updatedAt": 1796627422566
     }
   ],
-  "updatedAt": "2026-12-07T07:09:58.899Z"
+  "updatedAt": "2026-12-07T07:10:22.569Z"
 }
