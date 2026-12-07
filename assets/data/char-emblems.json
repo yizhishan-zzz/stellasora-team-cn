@@ -1855,6 +1855,40 @@
             }
           ]
         }
+      },
+      {
+        "name": "前台辅助（配合枫）",
+        "desc": "纹章能为援护位提供高额的火易伤",
+        "levels": {
+          "lv70": [
+            {
+              "id": "charge-efficiency-main",
+              "tier": 4
+            }
+          ],
+          "lv80": [
+            {
+              "id": "main-skill",
+              "tier": 3
+            },
+            {
+              "id": "charge-efficiency-main",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "观看心流",
+              "lv": 3
+            },
+            {
+              "id": "potential",
+              "pot": "绝息热焰",
+              "lv": 3
+            }
+          ]
+        }
       }
     ],
     "yuanwei": [
@@ -2159,5 +2193,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-07T08:12:41.437Z"
+  "updatedAt": "2026-12-07T08:52:39.513Z"
 }
