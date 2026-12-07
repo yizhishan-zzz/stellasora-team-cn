@@ -1642,6 +1642,31 @@
             }
           ]
         }
+      },
+      {
+        "name": "后排辅助（与枫组队）",
+        "desc": "与冬香或者猫眼的援护充能不需要这么高，可以照着上一个刷；但如果主控是赤霞或者紫槿就要按照以下来刷取",
+        "levels": {
+          "lv70": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv80": [
+            {
+              "id": "charge-efficiency-support",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "玩具军团",
+              "lv": 3
+            }
+          ]
+        }
       }
     ],
     "dongxiang": [
@@ -2193,5 +2218,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-07T08:53:32.301Z"
+  "updatedAt": "2026-12-07T08:56:33.205Z"
 }
