@@ -4439,9 +4439,9 @@
         "kaximila"
       ],
       "mainPatterns": [
-        null,
-        null,
-        null
+        "p060",
+        "p107",
+        "p044"
       ],
       "mainBackup": [
         null,
@@ -4491,8 +4491,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796633196438
+      "updatedAt": 1796633235297
     }
   ],
-  "updatedAt": "2026-12-07T08:46:36.439Z"
+  "updatedAt": "2026-12-07T08:47:15.298Z"
 }
