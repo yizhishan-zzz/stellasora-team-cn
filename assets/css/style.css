@@ -1710,3 +1710,10 @@ html[data-theme="dark"] .stats-head .page-title { color: #eaf2ff; }
 html[data-theme="dark"] { color-scheme: dark; }
 html[data-theme="light"], :root { color-scheme: light; }
 
+
+/* 重置按钮：危险操作，红色描边 */
+.stats-head .stats-export#statsReset { border-color: rgba(224, 69, 58, .45); color: #e0453a; }
+.stats-head .stats-export#statsReset:hover { border-color: #e0453a; background: rgba(224, 69, 58, .08); }
+html[data-theme="dark"] .stats-head .stats-export#statsReset { border-color: rgba(255, 120, 110, .45); color: #ff9a92; }
+html[data-theme="dark"] .stats-head .stats-export#statsReset:hover { border-color: #ff9a92; background: rgba(255, 120, 110, .12); }
+

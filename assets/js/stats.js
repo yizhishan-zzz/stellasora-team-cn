@@ -125,6 +125,24 @@ function statsCsv(totals, series) {
   }).join(',')).join('\r\n');
 }
 
+// 清空线上统计（连带清掉本机镜像）
+async function statsReset() {
+  const key = statsKey();
+  if (!key) { showToast('先填入 STATS_KEY 才能重置线上数据', 'err'); return; }
+  if (!confirm('确定清空所有统计数据？\n\n清空后从 0 开始重新累计，且无法恢复。')) return;
+  try {
+    const resp = await fetch('/api/reset?key=' + encodeURIComponent(key), { method: 'POST' });
+    const j = await resp.json();
+    if (!j || !j.ok) { showToast('重置失败：' + ((j && j.error) || ('HTTP ' + resp.status)), 'err'); return; }
+    try { localStorage.removeItem(STATS_LOCAL); } catch (e) {}
+    showToast('已清空 ' + (j.deleted || 0) + ' 条记录，重新开始统计', 'ok');
+    await statsLoad();
+    statsPaint();
+  } catch (e) {
+    showToast('重置失败：' + (e.message || '请求失败'), 'err');
+  }
+}
+
 function statsDownload() {
   const st = STATS_STATE.data;
   if (!st) { showToast('还没有数据可以导出', 'err'); return; }
@@ -210,6 +228,7 @@ function statsPaint() {
   box.innerHTML = [
     '<div class="stats-head">',
     '<h1 class="page-title">数据统计</h1>',
+    '<button type="button" class="btn-secondary stats-export" id="statsReset">重置数据</button>',
     '<button type="button" class="btn-secondary stats-export" id="statsExport">导出 CSV</button>',
     '</div>',
     '<p class="stats-sub">数据源：' + (remote ? '线上 KV' : '本机记录（未连接线上统计）') +
@@ -245,6 +264,8 @@ function statsPaint() {
   });
   const expBtn = document.getElementById('statsExport');
   if (expBtn) expBtn.addEventListener('click', statsDownload);
+  const resetBtn = document.getElementById('statsReset');
+  if (resetBtn) resetBtn.addEventListener('click', statsReset);
   box.querySelectorAll('.range-btn').forEach(btn => btn.addEventListener('click', () => {
     STATS_STATE.range = btn.dataset.range;
     try { localStorage.setItem(STATS_RANGE_LS, STATS_STATE.range); } catch (e) {}
