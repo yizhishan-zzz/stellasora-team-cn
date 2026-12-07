@@ -4279,7 +4279,7 @@
       "presetCode": "AAAAhgAAAHkAAACcMgbDDADNsAMMAMGAAAGA",
       "description": "娱乐向配队，仅供参考\n组一辈子花令旅团！！！",
       "tags": {
-        "element": "",
+        "element": "火",
         "style": "",
         "power": "",
         "scene": []
@@ -4307,10 +4307,10 @@
         "p040"
       ],
       "subBackup": [
-        null,
-        null,
-        null,
-        null,
+        "p071",
+        "p023",
+        "p033",
+        "p086",
         null
       ],
       "pots": [
@@ -4340,8 +4340,8 @@
         }
       ],
       "isRecommended": false,
-      "updatedAt": 1796631347293
+      "updatedAt": 1796631362279
     }
   ],
-  "updatedAt": "2026-12-07T08:15:47.294Z"
+  "updatedAt": "2026-12-07T08:16:02.279Z"
 }
