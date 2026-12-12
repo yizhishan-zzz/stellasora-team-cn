@@ -220,15 +220,25 @@ async function statsLoad() {
     totals = { pv: pv, clk: clk, page: local.page || {}, items: local.items || {} };
   }
 
+  // 查一下还有多少旧数据没导入（只读，不修改）
+  let pending = null;
+  if (key) {
+    try {
+      const pr = await fetch('/api/migrate?dry=1&key=' + encodeURIComponent(key), { method: 'POST' });
+      const pj = await pr.json();
+      if (pj && pj.ok) pending = pj;
+    } catch (e) {}
+  }
+
   const todayStr = (remote && remote.today) ? remote.today : (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
-  STATS_STATE.data = { remote: remote, remoteErr: remoteErr, series: series, totals: totals, todayStr: todayStr };
+  STATS_STATE.data = { remote: remote, remoteErr: remoteErr, series: series, totals: totals, todayStr: todayStr, pending: pending };
 }
 
 function statsPaint() {
   const box = document.getElementById('content');
   const st = STATS_STATE.data;
   if (!st) return;
-  const { remote, remoteErr, series, totals, todayStr } = st;
+  const { remote, remoteErr, series, totals, todayStr, pending } = st;
   const todayRow = series.filter(s => s.date === todayStr)[0] || { pv: 0, clk: 0 };
 
   const byCat = {};
@@ -257,7 +267,11 @@ function statsPaint() {
     '</div>',
     '<p class="stats-sub">数据源：' + (remote ? '线上 KV' : '本机记录（未连接线上统计）') +
       (remoteErr ? ' · 线上取数失败：' + escapeHtml(remoteErr) : '') +
-      (remote && remote.truncated ? ' · 数据量较大，仅统计了最近一部分' : '') + '</p>',
+      (function () {
+        const p = st.pending;
+        if (!p || (p.eventKeys === 0 && p.dayKeys === 0)) return '';
+        return ' · <b class="stats-pending">还有 ' + (p.eventKeys + p.dayKeys) + ' 条旧记录待导入，点「导入历史数据」</b>';
+      })() + '</p>',
     '<div class="stats-cards">',
     '<div class="stat-card"><span>今日访问</span><b>' + todayRow.pv + '</b></div>',
     '<div class="stat-card"><span>今日点击</span><b>' + todayRow.clk + '</b></div>',

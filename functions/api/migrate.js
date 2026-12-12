@@ -14,10 +14,32 @@ export async function onRequestPost(context) {
   const { env, request } = context;
   const url = new URL(request.url);
   const key = url.searchParams.get('key') || '';
-  const batch = Math.min(20, Math.max(4, Number(url.searchParams.get('batch') || 12)));
+  // 每次请求的 KV 操作必须控制在 50 次以内：
+  //   1 读 tot + 1 列表(day) + N*2(读+删) + 1 列表(e) + M*2(读+删) + 1 写 tot
+  //   取 N=4、M=8 → 约 28 次，安全。
+  const evLimit = Math.min(10, Math.max(2, Number(url.searchParams.get('batch') || 8)));
+  const dayLimit = 4;
   if (!env.STATS) return json({ ok: false, error: 'KV STATS 未绑定' }, 503);
   if (!env.STATS_KEY) return json({ ok: false, error: '未设置 STATS_KEY' }, 503);
   if (key !== env.STATS_KEY) return json({ ok: false, error: '密钥不正确' }, 401);
+
+  // ===== 只检查不修改（dry=1）：数一下还剩多少旧数据 =====
+  if (url.searchParams.get('dry') === '1') {
+    const eList = await env.STATS.list({ prefix: 'e:', limit: 1000 });
+    const dList = await env.STATS.list({ prefix: 'day:', limit: 1000 });
+    let totPv = 0, totClk = 0;
+    try { const raw = await env.STATS.get('tot'); const t = raw ? JSON.parse(raw) : null; totPv = (t && t.pv) || 0; totClk = (t && t.clk) || 0; } catch (e) {}
+    return json({
+      ok: true,
+      dry: true,
+      eventKeys: (eList.keys || []).length,
+      eventKeysComplete: !!eList.list_complete,
+      dayKeys: (dList.keys || []).length,
+      dayKeysComplete: !!dList.list_complete,
+      totPv: totPv,
+      totClk: totClk
+    });
+  }
 
   let o = null;
   try { const raw = await env.STATS.get('tot'); o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
@@ -25,21 +47,30 @@ export async function onRequestPost(context) {
   o.pv = o.pv || 0; o.clk = o.clk || 0;
   o.days = o.days || {}; o.items = o.items || {}; o.page = o.page || {};
 
+  // 迁移记账：旧计数器有并发丢失的毛病，所以最后按「较大值」重算
+  //   pv = max(旧 tot, day 累计) + 事件累计
+  if (!o._mig) {
+    o._mig = { basePv: o.pv || 0, baseClk: o.clk || 0, dayPv: 0, dayClk: 0, evPv: 0, evClk: 0 };
+  }
+
   let processed = 0;
 
   // ===== 第一步：旧每日计数器 day:* =====
-  const dayList = await env.STATS.list({ prefix: 'day:', limit: 20 });
+  const dayList = await env.STATS.list({ prefix: 'day:', limit: dayLimit });
   for (const k of (dayList.keys || [])) {
     const raw = await env.STATS.get(k.name);
     if (raw) {
       try {
         const d = JSON.parse(raw);
         const date = k.name.replace('day:', '');
-        // 注意：旧的 tot 计数器里已经包含这些 day 数据，所以只补每日明细，
-        // 不再加到总计/页面/点击明细里，否则会重复计算。
         const cell = o.days[date] || (o.days[date] = { pv: 0, clk: 0 });
         cell.pv += d.pv || 0;
         cell.clk += d.clk || 0;
+        o._mig.dayPv += d.pv || 0;
+        o._mig.dayClk += d.clk || 0;
+        // 页面 / 明细按 key 取较大值：既不重复加，又能补回旧计数器丢失的部分
+        Object.keys(d.page || {}).forEach(x => { o.page[x] = Math.max(o.page[x] || 0, d.page[x] || 0); });
+        Object.keys(d.items || {}).forEach(x => { o.items[x] = Math.max(o.items[x] || 0, d.items[x] || 0); });
       } catch (e) {}
     }
     await env.STATS.delete(k.name);
@@ -48,7 +79,7 @@ export async function onRequestPost(context) {
   const hasMoreDays = !dayList.list_complete;
 
   // ===== 第二步：追加式事件 e:* =====
-  const evList = await env.STATS.list({ prefix: 'e:', limit: batch });
+  const evList = await env.STATS.list({ prefix: 'e:', limit: evLimit });
   for (const k of (evList.keys || [])) {
     const raw = await env.STATS.get(k.name);
     if (raw) {
@@ -59,8 +90,8 @@ export async function onRequestPost(context) {
         JSON.parse(raw).forEach(ev => {
           if (!ev || !ev.t) return;
           const id = String(ev.id == null ? '' : ev.id);
-          if (ev.t === 'pv') { o.pv++; cell.pv++; o.page[id] = (o.page[id] || 0) + 1; }
-          else { o.clk++; cell.clk++; const k2 = String(ev.k || 'other') + ':' + id; o.items[k2] = (o.items[k2] || 0) + 1; }
+          if (ev.t === 'pv') { o.pv++; o._mig.evPv++; cell.pv++; o.page[id] = (o.page[id] || 0) + 1; }
+          else { o.clk++; o._mig.evClk++; cell.clk++; const k2 = String(ev.k || 'other') + ':' + id; o.items[k2] = (o.items[k2] || 0) + 1; }
         });
       } catch (e) {}
     }
@@ -68,6 +99,10 @@ export async function onRequestPost(context) {
     processed++;
   }
   const hasMoreEvents = !evList.list_complete;
+
+  // 重算总计：旧计数器丢失的部分会被 day 累计补回来
+  o.pv = Math.max(o._mig.basePv, o._mig.dayPv) + o._mig.evPv;
+  o.clk = Math.max(o._mig.baseClk, o._mig.dayClk) + o._mig.evClk;
 
   await env.STATS.put('tot', JSON.stringify(o));
 

@@ -1722,3 +1722,7 @@ html[data-theme="dark"] .stats-head .stats-export#statsReset:hover { border-colo
 .stats-head .stats-export#statsMigrate:hover { border-color: #4a9eff; background: rgba(74, 158, 255, .08); }
 html[data-theme="dark"] .stats-head .stats-export#statsMigrate { border-color: rgba(110, 180, 255, .5); color: #8ec5ff; }
 
+
+.stats-pending { color: #e08a00; font-weight: 700; }
+html[data-theme="dark"] .stats-pending { color: #ffb84d; }
+
