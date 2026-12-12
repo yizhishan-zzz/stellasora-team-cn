@@ -125,6 +125,29 @@ function statsCsv(totals, series) {
   }).join(',')).join('\r\n');
 }
 
+// 把旧格式数据（day:* / e:*）搬进新的 tot，不清空任何已有数据
+async function statsMigrate() {
+  const key = statsKey();
+  if (!key) { showToast('先填入 STATS_KEY 才能导入线上历史数据', 'err'); return; }
+  let rounds = 0, total = 0, last = null;
+  try {
+    while (rounds < 40) {
+      rounds++;
+      const resp = await fetch('/api/migrate?key=' + encodeURIComponent(key) + '&batch=12', { method: 'POST' });
+      const j = await resp.json();
+      if (!j || !j.ok) { showToast('导入失败：' + ((j && j.error) || ('HTTP ' + resp.status)), 'err'); return; }
+      total += j.processed || 0;
+      last = j;
+      if (j.done) break;
+    }
+    showToast('已导入 ' + total + ' 条旧记录（累计 ' + (last ? last.pv : '?') + ' 次访问 · ' + (last ? last.days : '?') + ' 天）', 'ok');
+    await statsLoad();
+    statsPaint();
+  } catch (e) {
+    showToast('导入失败：' + (e.message || '请求失败'), 'err');
+  }
+}
+
 // 清空线上统计（连带清掉本机镜像）
 async function statsReset() {
   const key = statsKey();
@@ -228,6 +251,7 @@ function statsPaint() {
   box.innerHTML = [
     '<div class="stats-head">',
     '<h1 class="page-title">数据统计</h1>',
+    '<button type="button" class="btn-secondary stats-export" id="statsMigrate">导入历史数据</button>',
     '<button type="button" class="btn-secondary stats-export" id="statsReset">重置数据</button>',
     '<button type="button" class="btn-secondary stats-export" id="statsExport">导出 CSV</button>',
     '</div>',
@@ -266,6 +290,8 @@ function statsPaint() {
   if (expBtn) expBtn.addEventListener('click', statsDownload);
   const resetBtn = document.getElementById('statsReset');
   if (resetBtn) resetBtn.addEventListener('click', statsReset);
+  const migBtn = document.getElementById('statsMigrate');
+  if (migBtn) migBtn.addEventListener('click', statsMigrate);
   box.querySelectorAll('.range-btn').forEach(btn => btn.addEventListener('click', () => {
     STATS_STATE.range = btn.dataset.range;
     try { localStorage.setItem(STATS_RANGE_LS, STATS_STATE.range); } catch (e) {}

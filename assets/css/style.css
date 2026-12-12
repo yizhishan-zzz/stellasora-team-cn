@@ -1717,3 +1717,8 @@ html[data-theme="light"], :root { color-scheme: light; }
 html[data-theme="dark"] .stats-head .stats-export#statsReset { border-color: rgba(255, 120, 110, .45); color: #ff9a92; }
 html[data-theme="dark"] .stats-head .stats-export#statsReset:hover { border-color: #ff9a92; background: rgba(255, 120, 110, .12); }
 
+
+.stats-head .stats-export#statsMigrate { border-color: rgba(74, 158, 255, .5); color: #2f7fd8; }
+.stats-head .stats-export#statsMigrate:hover { border-color: #4a9eff; background: rgba(74, 158, 255, .08); }
+html[data-theme="dark"] .stats-head .stats-export#statsMigrate { border-color: rgba(110, 180, 255, .5); color: #8ec5ff; }
+

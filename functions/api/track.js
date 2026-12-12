@@ -1,14 +1,17 @@
 /**
  * POST /api/track —— 埋点收集（Cloudflare Pages Function）
  *
- * 存储方式：每个请求写一个独立 KV key（追加式），不做读-改-写。
- * 这样并发上报也不会互相覆盖（之前用计数器会丢数据）。
+ * 存储：单个 KV key「tot」里存全部聚合结果
+ *   { pv, clk, page:{}, items:{}, days:{ 'YYYY-MM-DD': {pv,clk} } }
  *
- *   e:<时间戳>-<随机>  → [ {t,k,id,p}, ... ]   单次上报的事件数组
- *   expirationTtl 400 天自动过期，避免无限增长
+ * 为什么只用一个 key：Pages Functions 每次请求的 KV 子请求有上限
+ * （免费版约 50 次）。之前「一个事件一个 key + 读取时全量扫描」会超限，
+ * 函数抛异常 → 前端拿到 HTML 错误页。单键方案固定 1 读 1 写。
  *
- * 需要 KV 绑定 STATS；没绑定就返回 noop，页面照常工作。
+ * 需要 KV 绑定 STATS；没绑定就返回 noop。
  */
+const KEY = 'tot';
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   if (!env.STATS) return json({ ok: true, mode: 'noop', reason: 'KV STATS 未绑定' });
@@ -18,20 +21,43 @@ export async function onRequestPost(context) {
   const events = (body && Array.isArray(body.events)) ? body.events.slice(0, 200) : [];
   if (!events.length) return json({ ok: true, mode: 'kv', count: 0 });
 
-  const clean = events.filter(e => e && e.t && e.k).map(e => ({
-    t: e.t === 'pv' ? 'pv' : 'clk',
-    k: String(e.k).slice(0, 24),
-    id: String(e.id == null ? '' : e.id).slice(0, 80),
-    p: String(e.p || '').slice(0, 24)
-  }));
+  let o = null;
+  try { const raw = await env.STATS.get(KEY); o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+  if (!o || typeof o !== 'object') o = {};
+  if (!o.days) o.days = {};
+  if (!o.items) o.items = {};
+  if (!o.page) o.page = {};
+  o.pv = o.pv || 0;
+  o.clk = o.clk || 0;
 
-  const ts = Date.now();
-  const rand = Math.random().toString(36).slice(2, 8);
-  await env.STATS.put('e:' + ts + '-' + rand, JSON.stringify(clean), { expirationTtl: 400 * 86400 });
-  return json({ ok: true, mode: 'kv', count: clean.length });
+  const day = bjDay(Date.now());
+  const d = o.days[day] || (o.days[day] = { pv: 0, clk: 0 });
+
+  events.forEach(ev => {
+    if (!ev || !ev.t || !ev.k) return;
+    const id = String(ev.id == null ? '' : ev.id).slice(0, 80);
+    const cat = String(ev.k).slice(0, 24);
+    if (ev.t === 'pv') {
+      o.pv++; d.pv++;
+      o.page[id] = (o.page[id] || 0) + 1;
+    } else {
+      o.clk++; d.clk++;
+      const k2 = cat + ':' + id;
+      o.items[k2] = (o.items[k2] || 0) + 1;
+    }
+  });
+
+  // 不做任何裁剪：每日数据与明细永久保留
+  await env.STATS.put(KEY, JSON.stringify(o));
+  return json({ ok: true, mode: 'kv', count: events.length });
 }
 
 export async function onRequestGet() { return json({ ok: false, error: '请用 POST' }, 405); }
+
+function bjDay(ts) {
+  const bj = new Date(ts + 8 * 3600 * 1000);
+  return bj.getUTCFullYear() + '-' + String(bj.getUTCMonth() + 1).padStart(2, '0') + '-' + String(bj.getUTCDate()).padStart(2, '0');
+}
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
