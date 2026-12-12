@@ -1726,3 +1726,6 @@ html[data-theme="dark"] .stats-head .stats-export#statsMigrate { border-color: r
 .stats-pending { color: #e08a00; font-weight: 700; }
 html[data-theme="dark"] .stats-pending { color: #ffb84d; }
 
+
+.stats-head .stats-export[disabled] { opacity: .6; cursor: progress; }
+

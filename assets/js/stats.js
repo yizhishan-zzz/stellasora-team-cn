@@ -129,22 +129,42 @@ function statsCsv(totals, series) {
 async function statsMigrate() {
   const key = statsKey();
   if (!key) { showToast('先填入 STATS_KEY 才能导入线上历史数据', 'err'); return; }
+  const btn = document.getElementById('statsMigrate');
+  const state = STATS_STATE.data && STATS_STATE.data.pending;
+  const startPending = state ? state.pending : 0;
+  if (startPending === 0) { showToast('没有需要导入的旧数据', 'ok'); return; }
+  if (btn) { btn.disabled = true; btn.textContent = '导入中…'; }
   let rounds = 0, total = 0, last = null;
+  const setStatus = (txt) => { const el = document.getElementById('statsStatus'); if (el) el.innerHTML = txt; };
   try {
-    while (rounds < 40) {
+    while (rounds < 60) {
       rounds++;
-      const resp = await fetch('/api/migrate?key=' + encodeURIComponent(key) + '&batch=12', { method: 'POST' });
-      const j = await resp.json();
-      if (!j || !j.ok) { showToast('导入失败：' + ((j && j.error) || ('HTTP ' + resp.status)), 'err'); return; }
+      setStatus('正在导入旧数据… 第 ' + rounds + ' 批 · 已处理 ' + total + ' 条 · 剩余 ' + Math.max(0, startPending - total) + ' 条');
+      const resp = await fetch('/api/migrate?key=' + encodeURIComponent(key) + '&batch=6', { method: 'POST' });
+      let j = null;
+      try { j = await resp.json(); } catch (e) { j = null; }
+      if (!j) {
+        setStatus('<b class="stats-pending">导入中断：接口返回了非 JSON（可能是 KV 每日额度用完了，明天 8 点后重试）</b>');
+        showToast('导入中断：可能是 KV 额度已用完', 'err');
+        if (btn) { btn.disabled = false; btn.textContent = '导入历史数据'; }
+        return;
+      }
+      if (!j.ok) { setStatus('<b class="stats-pending">导入失败：' + escapeHtml(j.error || '未知错误') + '</b>'); showToast('导入失败：' + (j.error || '未知错误'), 'err'); if (btn) { btn.disabled = false; btn.textContent = '导入历史数据'; } return; }
       total += j.processed || 0;
       last = j;
       if (j.done) break;
     }
-    showToast('已导入 ' + total + ' 条旧记录（累计 ' + (last ? last.pv : '?') + ' 次访问 · ' + (last ? last.days : '?') + ' 天）', 'ok');
+    setStatus('导入完成：共处理 ' + total + ' 条旧记录，正在刷新…');
+    showToast('导入完成：共处理 ' + total + ' 条旧记录', 'ok');
     await statsLoad();
     statsPaint();
+    const p2 = STATS_STATE.data && STATS_STATE.data.pending;
+    const left = p2 ? p2.pending : 0;
+    if (left > 0) showToast('还有 ' + left + ' 条没导完，再点一次继续', 'err');
   } catch (e) {
+    setStatus('<b class="stats-pending">导入出错：' + escapeHtml(e.message || '请求失败') + '</b>');
     showToast('导入失败：' + (e.message || '请求失败'), 'err');
+    if (btn) { btn.disabled = false; btn.textContent = '导入历史数据'; }
   }
 }
 
@@ -152,11 +172,17 @@ async function statsMigrate() {
 async function statsReset() {
   const key = statsKey();
   if (!key) { showToast('先填入 STATS_KEY 才能重置线上数据', 'err'); return; }
-  if (!confirm('确定清空所有统计数据？\n\n清空后从 0 开始重新累计，且无法恢复。')) return;
+  if (!confirm('确定清空所有统计数据？\n\n清空后从 0 开始重新累计，且无法恢复。\n（导入历史数据请用左边的按钮）')) return;
+  const btn = document.getElementById('statsReset');
+  if (btn) { btn.disabled = true; btn.textContent = '重置中…'; }
+  const setStatus = (txt) => { const el = document.getElementById('statsStatus'); if (el) el.innerHTML = txt; };
+  setStatus('正在清空统计数据…');
   try {
     const resp = await fetch('/api/reset?key=' + encodeURIComponent(key), { method: 'POST' });
-    const j = await resp.json();
-    if (!j || !j.ok) { showToast('重置失败：' + ((j && j.error) || ('HTTP ' + resp.status)), 'err'); return; }
+    let j = null;
+    try { j = await resp.json(); } catch (e) { j = null; }
+    if (!j) { setStatus('<b class="stats-pending">重置中断：接口返回非 JSON（可能额度用完了）</b>'); showToast('重置中断：可能是 KV 额度用完', 'err'); if (btn) { btn.disabled = false; btn.textContent = '重置数据'; } return; }
+    if (!j.ok) { showToast('重置失败：' + (j.error || '未知错误'), 'err'); if (btn) { btn.disabled = false; btn.textContent = '重置数据'; } return; }
     try { localStorage.removeItem(STATS_LOCAL); } catch (e) {}
     showToast('已清空 ' + (j.deleted || 0) + ' 条记录，重新开始统计', 'ok');
     await statsLoad();
@@ -261,16 +287,16 @@ function statsPaint() {
   box.innerHTML = [
     '<div class="stats-head">',
     '<h1 class="page-title">数据统计</h1>',
-    '<button type="button" class="btn-secondary stats-export" id="statsMigrate">导入历史数据</button>',
-    '<button type="button" class="btn-secondary stats-export" id="statsReset">重置数据</button>',
+    '<button type="button" class="btn-secondary stats-export" id="statsMigrate" title="把旧格式的统计数据合并进新格式，不删除任何数据">导入历史数据</button>',
+    '<button type="button" class="btn-secondary stats-export" id="statsReset" title="清空全部统计数据，从 0 重新开始（不可恢复）">重置数据</button>',
     '<button type="button" class="btn-secondary stats-export" id="statsExport">导出 CSV</button>',
     '</div>',
-    '<p class="stats-sub">数据源：' + (remote ? '线上 KV' : '本机记录（未连接线上统计）') +
+    '<p class="stats-sub" id="statsStatus">数据源：' + (remote ? '线上 KV' : '本机记录（未连接线上统计）') +
       (remoteErr ? ' · 线上取数失败：' + escapeHtml(remoteErr) : '') +
       (function () {
         const p = st.pending;
         if (!p || (p.eventKeys === 0 && p.dayKeys === 0)) return '';
-        return ' · <b class="stats-pending">还有 ' + (p.eventKeys + p.dayKeys) + ' 条旧记录待导入，点「导入历史数据」</b>';
+        return ' · <b class="stats-pending">还有 ' + p.pending + ' 条旧记录待导入，点「导入历史数据」（不会删除数据）</b>';
       })() + '</p>',
     '<div class="stats-cards">',
     '<div class="stat-card"><span>今日访问</span><b>' + todayRow.pv + '</b></div>',
