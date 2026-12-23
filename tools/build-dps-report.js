@@ -45,4 +45,10 @@ rows,
 '</body></html>'
 ].join('\n');
 fs.writeFileSync(path.join(ROOT, 'dps-report.html'), html, 'utf8');
+const previewSummary = { generatedAt: new Date().toISOString(), teams: {} };
+for (const x of teams) {
+  const cal = (x.r.rows[0] && Number(x.r.rows[0].calibration)) || 1;
+  previewSummary.teams[x.t.id] = { dps: x.r.dps, dmg60: x.r.dmg60, dmg180: x.r.dmg180, calibration: cal };
+}
+fs.writeFileSync(path.join(ROOT, 'assets/data/team-dps-summary.json'), JSON.stringify(previewSummary), 'utf8');
 console.log('dps-report.html written; teams', teams.length, 'top', fmt(teams[0].r.dps), teams[0].t.name);
