@@ -12,10 +12,10 @@
 /assets/css/*
   Cache-Control: no-cache
 
-# ===== 数据文件：完全不缓存（配队改动要立刻反映到所有设备）=====
+# ===== 数据文件：允许浏览器/CDN 用 ETag 协商缓存（304），有改动时仍立即重新校验 =====
 /assets/data/*
-  Cache-Control: no-store, no-cache, must-revalidate
-  CDN-Cache-Control: no-store
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, must-revalidate
 
 # ===== 更新日志配图：随时会新增，不缓存（避免坏图被 immutable 缓存 7 天）=====
 /assets/img/updates/*

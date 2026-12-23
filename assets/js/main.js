@@ -2446,6 +2446,35 @@ function renderTeam() {
   const id = getUrlParam('id');
   const root = document.getElementById('content');
   if (!getTeamAny(id)) { root.innerHTML = notFound('未找到该配队', 'teams.html', '返回配队方案'); return; }
+  let echartsPromise = null;
+  function ensureEchartsLoaded() {
+    if (typeof echarts !== 'undefined') return Promise.resolve();
+    if (!echartsPromise) {
+      echartsPromise = new Promise(function (resolve, reject) {
+        const s = document.createElement('script');
+        s.src = 'assets/js/echarts.min.js';
+        s.onload = resolve;
+        s.onerror = function () { echartsPromise = null; reject(new Error('echarts load failed')); };
+        document.head.appendChild(s);
+      });
+    }
+    return echartsPromise;
+  }
+  function mountTeamDpsLazily() {
+    const box = document.getElementById('teamDps');
+    if (!box) return;
+    if (box.dataset.dpsLoading === '1') return;
+    box.dataset.dpsLoading = '1';
+    box.innerHTML = '<p class="dps-note" style="margin:0">正在后台加载伤害计算数据，配队内容已可正常浏览…</p>';
+    Promise.all([loadDpsData(), ensureEchartsLoaded()]).then(function () {
+      delete box.dataset.dpsLoading;
+      if (!document.body.contains(box)) return;
+      try { DpsCalc.mount(box, id); } catch (e) { box.innerHTML = '<p class="dps-note">DPS 参考数据已加载，但计算器初始化失败；请刷新重试。</p>'; }
+    }).catch(function () {
+      delete box.dataset.dpsLoading;
+      box.innerHTML = '<p class="dps-note">DPS 参考数据加载失败，可能是网络波动；配队详情不受影响，刷新页面即可重试。</p>';
+    });
+  }
 
   function render() {
     const __sy = (typeof window !== 'undefined' && window.scrollY) || 0;   // 重绘前记下滚动位置
@@ -2848,10 +2877,8 @@ function renderTeam() {
       }
     });
 
-    // 伤害期望计算器（打桩 · 理论 DPS，第一版）
-    if (!isEdit && typeof DpsCalc !== 'undefined' && DpsCalc && typeof DpsCalc.mount === 'function') {
-      try { DpsCalc.mount(document.getElementById('teamDps'), id); } catch (e) {}
-    }
+    // 伤害期望计算器：首屏渲染后再懒加载 DPS 数据与 ECharts，避免阻塞配队详情。
+    if (!isEdit && typeof DpsCalc !== 'undefined' && DpsCalc && typeof DpsCalc.mount === 'function') mountTeamDpsLazily();
 
     // 重绘后保持滚动位置（选完旅人/秘纹、换标签后不跳回顶部）
     if (__sy) { try { window.scrollTo(0, __sy); } catch (e) {} }

@@ -96,7 +96,7 @@ const PAGE_DATA = {
   patterns:   ['patterns'],
   pattern:    ['patterns', 'discSkills'],
   teams:      ['characters', 'patterns', 'presetTeams', 'potentialCfg'],   // 卡片要用（复制/搜索预设码需要配置）
-  team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg', 'potentialLevels', 'charSkills', 'charStats', 'charBuilds', 'emblems', 'charEmblems', 'dpsData', 'discSkills', 'potExtra', 'dpsScope', 'talentScope', 'hitSchedule', 'noteEffects'],
+  team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg'],   // DPS 专用大数据在首屏渲染后按需懒加载
   updates:    ['updates', 'charMeta'],                         // 更新日志页
   stats:      ['characters', 'patterns', 'presetTeams', 'updates']   // 统计页（名称回显 + 内容数据统计用）
 };
@@ -110,11 +110,12 @@ function dataKeysForPage() {
 
 // 这些文件缺失时不应该让整页崩掉（比如还没添加过更新日志）
 const OPTIONAL_DATA = ['charMeta', 'charBuilds', 'charEmblems', 'updates'];
+// 仅伤害计算器需要的数据（约 3.4 MB）：不让它们阻塞配队详情首屏。
+const DPS_EXTRA_DATA = ['charBuilds', 'emblems', 'charEmblems', 'potentialLevels', 'charSkills', 'charStats', 'discSkills', 'dpsData', 'potExtra', 'dpsScope', 'talentScope', 'hitSchedule', 'noteEffects'];
+let dpsDataPromise = null;
 
-async function loadData() {
-  // 只加载当前页面需要的数据文件
-  const keys = dataKeysForPage();
-  const entries = await Promise.all(
+async function fetchDataKeys(keys) {
+  return await Promise.all(
     keys.filter(k => DATA_FILES[k]).map(async (key) => {
       const baseUrl = DATA_FILES[key];
       // 走浏览器 / CDN 协商缓存（ETag → 304）：命中时不用重新下载整份 JSON；数据更新后服务器 ETag 变了会自动拿到新版本
@@ -128,6 +129,9 @@ async function loadData() {
       catch (e) { if (OPTIONAL_DATA.indexOf(key) >= 0) return [key, null]; throw e; }
     })
   );
+}
+
+function applyDataEntries(entries) {
   for (const [key, json] of entries) {
     if (json == null) continue;
     if (key === 'potentialCfg') DATA.potentialCfg = json;
@@ -146,6 +150,12 @@ async function loadData() {
     else if (key === 'charSkills' || key === 'charStats' || key === 'potentialLevels' || key === 'discSkills' || key === 'dict') DATA[key] = json;
     else DATA[key] = json[key];
   }
+}
+
+async function loadData() {
+  // 只加载当前页面需要的数据文件
+  const entries = await fetchDataKeys(dataKeysForPage());
+  applyDataEntries(entries);
 
   // ===== 本机改动覆盖：管理员在本机编辑过、但还没提交到仓库的内容不能丢 =====
   // （换页面/刷新都会重新走这里，所以必须把 localStorage 里的版本合并回来）
@@ -153,6 +163,21 @@ async function loadData() {
   DATA.charMeta = preferLocalCopy('ss_char_meta', DATA.charMeta);
   DATA.charBuilds = preferLocalCopy('ss_char_builds', DATA.charBuilds);
   DATA.charEmblems = preferLocalCopy('ss_char_emblems', DATA.charEmblems);
+}
+
+// 配队详情页首屏渲染完成后再调用：懒加载 DPS 专用 JSON，只拉一次。
+async function loadDpsData() {
+  if (!dpsDataPromise) {
+    dpsDataPromise = (async function () {
+      const missing = DPS_EXTRA_DATA.filter(function (k) { return DATA_FILES[k]; });
+      const entries = await fetchDataKeys(missing);
+      applyDataEntries(entries);
+      DATA.charBuilds = preferLocalCopy('ss_char_builds', DATA.charBuilds);
+      DATA.charEmblems = preferLocalCopy('ss_char_emblems', DATA.charEmblems);
+      return DATA;
+    })().catch(function (err) { dpsDataPromise = null; throw err; });
+  }
+  return dpsDataPromise;
 }
 
 function readLocalJson(key) {
