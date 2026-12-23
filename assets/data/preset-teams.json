@@ -4381,83 +4381,6 @@
       "updatedAt": 1797994297274
     },
     {
-      "id": "t_mxz1xr5wjue6",
-      "name": "小禾圣夜技伤（强强）",
-      "date": "2026/12/23",
-      "presetCode": "AAAApgAAAIkAAAB7zbAjAAbDiAMMAKGGwAwA",
-      "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0\n放个技能，技能冷却海油2秒放绝招就可以auto了",
-      "tags": {
-        "element": "风",
-        "style": "技伤流",
-        "power": "力大砖飞，跨属执法",
-        "scene": [
-          "单体环境",
-          "群体环境"
-        ]
-      },
-      "chars": [
-        "snowish-nazuna",
-        "ailinuo",
-        "xingzi"
-      ],
-      "mainPatterns": [
-        "p115",
-        "p026",
-        "p015"
-      ],
-      "mainBackup": [
-        "p014",
-        "p045",
-        "p035",
-        null,
-        null
-      ],
-      "subPatterns": [
-        "p071",
-        "p043",
-        "p059"
-      ],
-      "subBackup": [
-        "p007",
-        "p116",
-        "p047",
-        "p112",
-        "p013"
-      ],
-      "pots": [
-        {
-          "铃声交响": 1,
-          "循铃使者": 1,
-          "飞往天空的心愿": 6,
-          "小鬼当家": 6,
-          "雪愿拍档": 6,
-          "铃音满满": 1,
-          "雪风中的鼓舞": 6,
-          "雪夜庆典": 6
-        },
-        {
-          "连锁引爆": 1,
-          "震源扩张": 1,
-          "力场牵引": 1,
-          "动力增压": 6,
-          "破阵重击": 1,
-          "歼灭余响": 6,
-          "战力增幅": 6
-        },
-        {
-          "坚风壁垒": 1,
-          "禁行逆风": 1,
-          "风门障壁": 6,
-          "流速紊乱": 6,
-          "风蚀坏劫": 6,
-          "森林公主的赐福": 6
-        }
-      ],
-      "isRecommended": false,
-      "updatedAt": 1798021055784,
-      "sourceUrl": "https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0"
-    },
-    {
       "id": "t_mu0qk9bzj8qf",
       "name": "千都世多娜双c",
       "presetCode": "AAAAkAAAAKAAAACCMAbHYAAwBsBsBs2AIGwA",
@@ -4838,6 +4761,83 @@
       ],
       "isRecommended": false,
       "updatedAt": 1798021149220
+    },
+    {
+      "id": "t_mxz1xr5wjue6",
+      "name": "小禾圣夜技伤（强强）",
+      "date": "2026/12/23",
+      "presetCode": "AAAApgAAAIkAAAB7zbAjAAbDiAMMAKGGwAwA",
+      "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0\n放个技能，技能冷却海油2秒放绝招就可以auto了",
+      "tags": {
+        "element": "风",
+        "style": "技伤流",
+        "power": "力大砖飞，跨属执法",
+        "scene": [
+          "单体环境",
+          "群体环境"
+        ]
+      },
+      "chars": [
+        "snowish-nazuna",
+        "ailinuo",
+        "xingzi"
+      ],
+      "mainPatterns": [
+        "p115",
+        "p026",
+        "p015"
+      ],
+      "mainBackup": [
+        "p013",
+        "p014",
+        "p045",
+        "p035",
+        null
+      ],
+      "subPatterns": [
+        "p071",
+        "p043",
+        "p059"
+      ],
+      "subBackup": [
+        "p007",
+        "p116",
+        "p047",
+        "p112",
+        null
+      ],
+      "pots": [
+        {
+          "铃声交响": 1,
+          "循铃使者": 1,
+          "飞往天空的心愿": 6,
+          "小鬼当家": 6,
+          "雪愿拍档": 6,
+          "铃音满满": 1,
+          "雪风中的鼓舞": 6,
+          "雪夜庆典": 6
+        },
+        {
+          "连锁引爆": 1,
+          "震源扩张": 1,
+          "力场牵引": 1,
+          "动力增压": 6,
+          "破阵重击": 1,
+          "歼灭余响": 6,
+          "战力增幅": 6
+        },
+        {
+          "坚风壁垒": 1,
+          "禁行逆风": 1,
+          "风门障壁": 6,
+          "流速紊乱": 6,
+          "风蚀坏劫": 6,
+          "森林公主的赐福": 6
+        }
+      ],
+      "isRecommended": false,
+      "updatedAt": 1798043534974,
+      "sourceUrl": "https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0"
     }
   ]
 }

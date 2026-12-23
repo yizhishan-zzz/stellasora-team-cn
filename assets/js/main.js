@@ -2451,8 +2451,8 @@ function renderTeam() {
   function mountTeamDpsLazily() {
     const box = document.getElementById('teamDps');
     if (!box) return;
-    if (box.dataset.dpsLoading === '1') return;
-    box.dataset.dpsLoading = '1';
+    if (box.dataset.dpsBound === '1') return;
+    box.dataset.dpsBound = '1';
     const preview = (DATA.teamDpsSummary && DATA.teamDpsSummary.teams && DATA.teamDpsSummary.teams[id]) || null;
     const fmtPreview = function (n) {
       n = Number(n) || 0;
@@ -2461,26 +2461,36 @@ function renderTeam() {
       return Math.round(n).toLocaleString('zh-CN');
     };
     if (preview) {
-      box.innerHTML = '<h2 class="section-title">DPS 参考推算<span class="section-hint">先显示默认参数预计算值 · 正在后台加载可交互计算器</span></h2>' +
+      box.innerHTML = '<h2 class="section-title">DPS 参考推算<span class="section-hint">默认参数预计算值 · 需要调整时再加载完整计算器</span></h2>' +
         '<div class="dps-cards"><div class="dps-card dps-main"><span>综合参考 DPS（预估）</span><b>' + fmtPreview(preview.dps) + '</b></div><div class="dps-card"><span>1 分钟参考伤害</span><b>' + fmtPreview(preview.dmg60) + '</b></div><div class="dps-card"><span>3 分钟参考伤害</span><b>' + fmtPreview(preview.dmg180) + '</b></div></div>' +
-        '<p class="dps-note" style="margin:0">以上为默认参数预估值（倍率推算 × 社区评价校准，仅供参考，实际以游戏为准）。可交互参数、分角色明细与图表正在后台加载，不会阻塞配队内容。</p>';
+        '<p class="dps-note" style="margin:0 0 9px">以上为默认参数预估值（倍率推算 × 社区评价校准，仅供参考，实际以游戏为准）。为了不拖慢页面，约 3.4 MB 的完整计算数据与图表库不会在打开页面时自动下载。</p>' +
+        '<button type="button" class="dps-chip" id="dpsLoadFullBtn">加载完整可交互计算器（调参数 / 看明细 / 图表）</button>';
     } else {
-      box.innerHTML = '<p class="dps-note" style="margin:0">正在后台加载伤害计算数据，配队内容已可正常浏览…</p>';
+      box.innerHTML = '<p class="dps-note" style="margin:0 0 9px">暂无预计算摘要；需要时可手动加载完整伤害计算器。</p><button type="button" class="dps-chip" id="dpsLoadFullBtn">加载完整可交互计算器</button>';
     }
-    // 数据与 ECharts 并行下载；DPS 数据先到就先挂载可交互计算器，ECharts 稍后到再补图表，不再让图表库阻塞 DPS 显示。
-    const chartsPromise = ensureEchartsLoaded();
-    loadDpsData().then(function () {
-      delete box.dataset.dpsLoading;
-      if (!document.body.contains(box)) return;
-      try { DpsCalc.mount(box, id); } catch (e) { box.innerHTML = '<p class="dps-note">DPS 参考数据已加载，但计算器初始化失败；请刷新重试。</p>'; }
-      chartsPromise.then(function () {
-        if (!document.body.contains(box) || box.dataset.dpsLoading === '1') return;
-        try { DpsCalc.mount(box, id); } catch (e) {}
-      }).catch(function () {});
-    }).catch(function () {
-      delete box.dataset.dpsLoading;
-      if (preview) box.insertAdjacentHTML('beforeend', '<p class="dps-note" style="margin:8px 0 0">以上预计算参考值仍可查看；完整计算器数据加载失败（网络波动），配队详情不受影响，刷新页面即可重试。</p>');
-      else box.innerHTML = '<p class="dps-note">DPS 参考数据加载失败，可能是网络波动；配队详情不受影响，刷新页面即可重试。</p>';
+    const loadBtn = box.querySelector('#dpsLoadFullBtn');
+    if (!loadBtn) return;
+    loadBtn.addEventListener('click', function () {
+      if (box.dataset.dpsLoading === '1') return;
+      box.dataset.dpsLoading = '1';
+      loadBtn.disabled = true;
+      loadBtn.textContent = '正在加载完整计算器…';
+      const chartsPromise = ensureEchartsLoaded().catch(function () { return null; });
+      loadDpsData().then(function () {
+        delete box.dataset.dpsLoading;
+        delete box.dataset.dpsBound;
+        if (!document.body.contains(box)) return;
+        try { DpsCalc.mount(box, id); } catch (e) { box.innerHTML = '<p class="dps-note">DPS 参考数据已加载，但计算器初始化失败；请刷新重试。</p>'; }
+        chartsPromise.then(function () {
+          if (!document.body.contains(box) || box.dataset.dpsLoading === '1') return;
+          try { DpsCalc.mount(box, id); } catch (e) {}
+        });
+      }).catch(function () {
+        delete box.dataset.dpsLoading;
+        loadBtn.disabled = false;
+        loadBtn.textContent = '加载失败，点击重试';
+        if (!document.getElementById('dpsLoadErrorNote')) box.insertAdjacentHTML('beforeend', '<p id="dpsLoadErrorNote" class="dps-note" style="margin:8px 0 0">完整计算器数据加载失败（网络波动），预计算参考值仍可查看；配队详情不受影响。</p>');
+      });
     });
   }
 
