@@ -55,7 +55,11 @@ const DATA = {
   emblems: { attrs: [] },     // 纹章（Emblem）属性表（中文名 + 数值阶梯）
   charEmblems: { emblems: {} }, // 旅人的纹章推荐：旅人 → 70/80/90 段 → 词条
   updates: { entries: [] },  // 更新日志
-  dpsData: { chars: {} }    // 伤害计算补充数据（技能冷却、基础暴击等，来自原始 ss-data）
+  dpsData: { chars: {} },   // 伤害计算补充数据（技能冷却、基础暴击等，来自原始 ss-data）
+  dpsScope: { chars: {} },  // 潜能静态加成的来源与作用域（自己/全队/主位/元素/敌方）
+  talentScope: { chars: {} }, // 天赋逐条作用域：静态被动去重 + 主动天赋条件/有效值
+  hitSchedule: { chars: {} }, // HitDamage 时间轴：每段命中的每轮次数/证据/缺失行
+  noteEffects: { patterns: {} } // 秘纹主调与协奏的结构化常驻效果（含 scope）
 };
 
 // 数据文件表：每个文件 40~530 KB，按页面按需加载（首屏能省一大半）
@@ -74,7 +78,12 @@ const DATA_FILES = {
   emblems:         'assets/data/emblems.json',
   charEmblems:     'assets/data/char-emblems.json',
   updates:         'assets/data/updates.json',
-  dpsData:         'assets/data/dps-data.json'
+  dpsData:         'assets/data/dps-data.json',
+  potExtra:        'assets/data/pot-extra.json',
+  dpsScope:        'assets/data/dps-scope.json',
+  talentScope:     'assets/data/talent-scope.json',
+  hitSchedule:     'assets/data/hit-schedule.json',
+  noteEffects:     'assets/data/note-effects.json'
 };
 
 // 每个页面真正需要的数据（rest = 基础数据，所有页面都要）
@@ -87,7 +96,7 @@ const PAGE_DATA = {
   patterns:   ['patterns'],
   pattern:    ['patterns', 'discSkills'],
   teams:      ['characters', 'patterns', 'presetTeams', 'potentialCfg'],   // 卡片要用（复制/搜索预设码需要配置）
-  team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg', 'potentialLevels', 'charSkills', 'charStats', 'charBuilds', 'emblems', 'charEmblems', 'dpsData', 'discSkills'],
+  team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg', 'potentialLevels', 'charSkills', 'charStats', 'charBuilds', 'emblems', 'charEmblems', 'dpsData', 'discSkills', 'potExtra', 'dpsScope', 'talentScope', 'hitSchedule', 'noteEffects'],
   updates:    ['updates', 'charMeta'],                         // 更新日志页
   stats:      ['characters', 'patterns', 'presetTeams', 'updates']   // 统计页（名称回显 + 内容数据统计用）
 };
@@ -129,6 +138,11 @@ async function loadData() {
     else if (key === 'charEmblems') DATA.charEmblems = json || { emblems: {} };
     else if (key === 'updates') DATA.updates = json || { entries: [] };
     else if (key === 'dpsData') DATA.dpsData = json || { chars: {} };
+    else if (key === 'potExtra') DATA.potExtra = json || { chars: {} };
+    else if (key === 'dpsScope') DATA.dpsScope = json || { chars: {} };
+    else if (key === 'talentScope') DATA.talentScope = json || { chars: {} };
+    else if (key === 'hitSchedule') DATA.hitSchedule = json || { chars: {} };
+    else if (key === 'noteEffects') DATA.noteEffects = json || { patterns: {} };
     else if (key === 'charSkills' || key === 'charStats' || key === 'potentialLevels' || key === 'discSkills' || key === 'dict') DATA[key] = json;
     else DATA[key] = json[key];
   }

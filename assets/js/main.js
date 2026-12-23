@@ -2061,6 +2061,17 @@ function renderTeams() {
   const empty = document.getElementById('empty');
   const count = document.getElementById('count');
   const btn = document.getElementById('newTeamBtn');
+  // 65 支预设队伍的完整重算快照入口（独立静态页，可按队伍/旅人搜索）
+  if (count && !document.getElementById('allDpsReportLink')) {
+    const reportLink = document.createElement('a');
+    reportLink.id = 'allDpsReportLink';
+    reportLink.href = 'dps-report.html';
+    reportLink.textContent = '查看全部 65 支队伍重算结果 →';
+    reportLink.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin:8px 0 2px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;font-weight:650;color:var(--accent);text-decoration:none;background:var(--card);transition:transform .16s ease,border-color .16s ease';
+    reportLink.addEventListener('mouseenter', function () { reportLink.style.transform = 'translateY(-1px)'; reportLink.style.borderColor = 'var(--accent)'; });
+    reportLink.addEventListener('mouseleave', function () { reportLink.style.transform = ''; reportLink.style.borderColor = 'var(--border)'; });
+    count.insertAdjacentElement('afterend', reportLink);
+  }
 
   // 本机改了但还没发布的配队（手机端看不到的就是这些）
   __pending = (function () {
@@ -3754,4 +3765,3 @@ function fillLatestUpdate() {
   if (t) t.textContent = e.title || '未命名更新';
   if (d) d.textContent = normTeamDate(e.date);
 }
-

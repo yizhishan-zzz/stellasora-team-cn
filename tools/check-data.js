@@ -18,7 +18,8 @@ for (const f of files) {
     let info = '';
     if (j.teams) info = '配队 ' + j.teams.length + ' 个';
     else if (j.characters) info = '旅人 ' + j.characters.length + ' 名';
-    else if (j.patterns) info = '秘纹 ' + j.patterns.length + ' 个';
+    else if (Array.isArray(j.patterns)) info = '秘纹 ' + j.patterns.length + ' 个';
+    else if (j.patterns && typeof j.patterns === 'object') info = '秘纹配置 ' + Object.keys(j.patterns).length + ' 项';
     else if (j.chars) info = '潜能配置 ' + Object.keys(j.chars).length + ' 人';
     else if (j.iterations) info = 'PBKDF2 ' + j.iterations + ' 次';
     if (marks) { console.log('  [X] ' + f + '  —— 有 ' + marks + ' 处合并冲突标记（会令网页打不开）'); bad++; }
