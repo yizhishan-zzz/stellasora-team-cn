@@ -97,6 +97,7 @@ echo.
 echo --- Step 7/7: verify + notify Bing ---
 node tools\verify-push.js
 node --use-system-ca tools\submit-indexnow.js
+if errorlevel 1 node tools\submit-indexnow.js
 echo.
 echo ==================================================
 echo   Site : https://stellasora-team-cn.pages.dev

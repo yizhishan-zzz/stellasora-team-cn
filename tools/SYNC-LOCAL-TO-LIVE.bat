@@ -40,20 +40,29 @@ echo   [OK] committed
 echo.
 
 echo --- Step 4/6: merge remote commits, LOCAL WINS ---
-git merge --no-edit -X ours origin/main >nul 2>&1
+git merge --no-edit -s ours origin/main >nul 2>&1
 if errorlevel 1 goto mergeFail
-echo   [OK] merged ^(local version kept on conflicts^)
+echo   [OK] merged ^(entire local tree kept; remote-only changes are ignored^)
 echo.
 
 echo --- Step 5/6: push ---
 git push origin main
-if errorlevel 1 goto pushFail
+if errorlevel 1 (
+  echo   [!] First push failed. Refreshing remote and retrying once ...
+  git fetch origin main
+  if errorlevel 1 goto pushFail
+  git merge --no-edit -s ours origin/main >nul 2>&1
+  if errorlevel 1 goto mergeFail
+  git push origin main
+  if errorlevel 1 goto pushFail
+)
 echo   [OK] pushed
 echo.
 
 echo --- Step 6/6: verify the live site ---
 node tools\verify-push.js
 node --use-system-ca tools\check-deploy.js 180
+if errorlevel 1 goto deployLate
 echo.
 echo ==================================================
 echo   DONE. Started %T0%  Finished %TIME%
@@ -94,6 +103,16 @@ git merge --abort >nul 2>&1
 echo.
 echo [X] Merge failed. Nothing was pushed.
 echo     Run this file again; if it keeps failing, ask the assistant.
+goto fail
+
+:deployLate
+echo.
+echo ==================================================
+echo   Pushed, but the live site did not pass verification yet.
+echo   1. Cloudflare Pages may still be building - check again shortly.
+echo   2. Open Cloudflare Pages - Deployments and check for a failed build.
+echo   3. Hard refresh the site with Ctrl+Shift+R.
+echo ==================================================
 goto fail
 
 :pushFail

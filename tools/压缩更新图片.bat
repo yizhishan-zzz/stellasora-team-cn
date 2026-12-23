@@ -6,6 +6,12 @@ echo ==================================================
 echo   Compressing dropped images ...
 echo ==================================================
 node compress-updates.js %*
+if errorlevel 1 (
+  echo.
+  echo [X] Image compression failed. Read the message above.
+  pause
+  exit /b 1
+)
 echo.
 pause
 exit /b 0

@@ -48,16 +48,34 @@ echo --- [4.6/8] build DPS calculator data ^(optional^) ---
 node build-dps-data.js
 if errorlevel 1 echo     [!] DPS data not updated - keeping the old one. Not fatal.
 echo.
+echo --- [4.7/8] rebuild DPS scopes / hit schedule / extra damage / report ---
+node build-note-effects.js
+if errorlevel 1 goto fail
+node build-dps-scope.js
+if errorlevel 1 goto fail
+node build-talent-scope.js
+if errorlevel 1 goto fail
+node build-hit-schedule.js --check
+if errorlevel 1 goto fail
+node build-pot-extra.js
+if errorlevel 1 goto fail
+node build-dps-report.js
+if errorlevel 1 goto fail
+echo.
 echo --- [5/8] download icons ---
 node --use-system-ca download-icons.js
 if errorlevel 1 node download-icons.js
+if errorlevel 1 goto fail
 echo.
 echo --- [6/8] download images ---
 node --use-system-ca download-hd.js
 if errorlevel 1 node download-hd.js
+if errorlevel 1 goto fail
 echo.
 echo --- [7/8] compress images ^(skips already done^) ---
 node --use-system-ca compress-images.js
+if errorlevel 1 node compress-images.js
+if errorlevel 1 goto fail
 echo.
 echo --- [8/8] check data + prerender ---
 node check-data.js
