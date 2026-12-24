@@ -40,7 +40,7 @@ if errorlevel 1 goto failPush
 echo.
 
 echo --- Step 4/4: check the live site really updated ---
-node --use-system-ca tools\check-deploy.js 180
+node --use-system-ca tools\check-deploy.js 45
 if errorlevel 1 goto deployLate
 echo.
 echo ==================================================
