@@ -116,21 +116,61 @@ const OPTIONAL_DATA = ['charMeta', 'charBuilds', 'charEmblems', 'updates'];
 const DPS_EXTRA_DATA = ['charBuilds', 'emblems', 'charEmblems', 'potentialLevels', 'charSkills', 'charStats', 'discSkills', 'dpsData', 'potExtra', 'dpsScope', 'talentScope', 'hitSchedule', 'noteEffects'];
 let dpsDataPromise = null;
 
+// ===== 数据缓存（Cache Storage，stale-while-revalidate）=====
+// 线上慢的主因：每次打开页面都要对每个 JSON 做一次网络协商（移动端 RTT 高、pages.dev 偶尔抖动）。
+// 现在：命中本地 Cache Storage 就直接用缓存（毫秒级），过期后在后台静默刷新，下次访问就是新数据；
+// 管理员会话 / 本机服务器不走旧缓存，保证后台编辑立刻看到自己的改动。
+const DATA_CACHE_NAME = 'ss-data-v3';
+const DATA_CACHE_TTL = 6 * 3600 * 1000;   // 6 小时内视为新鲜；过期后先用缓存渲染再后台更新
+function isAdminCacheBypass() {
+  try { if (sessionStorage && sessionStorage.getItem('ss_admin_session') === '1') return true; } catch (e) {}
+  try { if (typeof isLocalServer === 'function' && isLocalServer()) return true; } catch (e) {}
+  return false;
+}
+async function fetchJsonNetwork(url) {
+  const resp = await fetch(url, { cache: 'no-cache' });
+  if (!resp.ok) { const err = new Error('加载 ' + url + ' 失败: ' + resp.status); err.status = resp.status; throw err; }
+  return await resp.json();
+}
+function cachePut(url, json) {
+  try {
+    if (typeof caches === 'undefined' || !caches.open) return;
+    caches.open(DATA_CACHE_NAME).then(function (cache) {
+      try { cache.put(url, new Response(JSON.stringify(json), { headers: { 'Content-Type': 'application/json', 'x-ss-cached-at': String(Date.now()) } })); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+}
 async function fetchDataKeys(keys) {
-  return await Promise.all(
-    keys.filter(k => DATA_FILES[k]).map(async (key) => {
-      const baseUrl = DATA_FILES[key];
-      // 走浏览器 / CDN 协商缓存（ETag → 304）：命中时不用重新下载整份 JSON；数据更新后服务器 ETag 变了会自动拿到新版本
-      const url = baseUrl;
-      const resp = await fetch(url, { cache: 'no-cache' });
-      if (!resp.ok) {
-        if (OPTIONAL_DATA.indexOf(key) >= 0) return [key, null];
-        throw new Error('加载 ' + url + ' 失败: ' + resp.status);
-      }
-      try { return [key, await resp.json()]; }
-      catch (e) { if (OPTIONAL_DATA.indexOf(key) >= 0) return [key, null]; throw e; }
-    })
-  );
+  const list = keys.filter(k => DATA_FILES[k]);
+  return await Promise.all(list.map(async (key) => {
+    const url = DATA_FILES[key];
+    const optional = OPTIONAL_DATA.indexOf(key) >= 0;
+    let cached = null;
+    if (typeof caches !== 'undefined' && caches.open && !isAdminCacheBypass()) {
+      try {
+        const cache = await caches.open(DATA_CACHE_NAME);
+        const r = await cache.match(url);
+        if (r) {
+          const json = await r.json();   // 缓存坏了会抛错，落到下面的网络请求
+          const at = Number(r.headers.get('x-ss-cached-at') || 0);
+          cached = json;
+          if (!at || Date.now() - at > DATA_CACHE_TTL) {
+            // 过期：后台静默刷新，不阻塞本次渲染
+            fetchJsonNetwork(url).then(function (fresh) { cachePut(url, fresh); }).catch(function () {});
+          }
+        }
+      } catch (e) { cached = null; }
+    }
+    if (cached !== null) return [key, cached];
+    try {
+      const json = await fetchJsonNetwork(url);
+      cachePut(url, json);
+      return [key, json];
+    } catch (e) {
+      if (optional) return [key, null];
+      throw e;
+    }
+  }));
 }
 
 function applyDataEntries(entries) {
