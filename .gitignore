@@ -1,6 +1,6 @@
 # ===== 绝对不上传 =====
-文档/
-admin/
+/文档/
+/admin/
 密码备忘*.txt
 *password*.txt
 *密码*.txt
