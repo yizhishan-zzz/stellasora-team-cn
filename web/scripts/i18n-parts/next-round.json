@@ -1,0 +1,58 @@
+{
+  "默认口径：90 级 · 天赋 0 档不计 · 命座 0 不计 · 整套纹章 9 件全部计入 · 纪录 31 级（+3136 攻 / +29270 血）· 破韧默认关闭。秘纹主属性与音符自动读取六张秘纹，队友拐按作用对象分别结算。": [
+    "Defaults: Lv.90 · Talent Tier 0 excluded · Dupe 0 excluded · Full 9-piece Emblem set included · Record Lv.31 (+3136 ATK / +29270 HP) · Break disabled. Main stats and Notes are read from all six Discs; teammate buffs are attributed by their target scope.",
+    "既定条件：Lv.90・天賦グレード0は不算・命座0は不算・徽章9点セットすべて加算・記録Lv.31（攻撃+3136／HP+29270）・破靭は既定で無効。秘紋のメインステータスと音符は6枚から自動読込し、味方バフは適用対象ごとに計算します。"
+  ],
+  "{n} 档": [
+    "Tier {n}",
+    "グレード{n}"
+  ],
+  "天赋 {n} 档": [
+    "Talent Tier {n}",
+    "天賦グレード{n}"
+  ],
+  "天赋按旅人独立选择 0–5 档，默认 0 档不计任何天赋效果。每提升 1 档，按顺序完整点亮 1 项天赋：立即获得该项的主动效果及 10 个被动节点（基础攻防血、攻击%、属性伤、技能/绝招伤害等）。": [
+    "Talent tier is chosen independently for each traveler from 0 to 5; Tier 0 is the default and includes no talent effects. Each tier fully unlocks one talent in order: its active effect and all 10 passive nodes (base ATK/DEF/HP, ATK%, elemental DMG, Skill/Ultimate DMG and more) take effect immediately.",
+    "天賦グレードは旅人ごとに0～5から独立して選択し、既定のグレード0では天賦効果を一切加算しません。1グレード上げるごとに天賦1つが順番に完全解放され、アクティブ効果と10個のパッシブノード（基礎攻撃・防御・HP、攻撃%、属性ダメージ、スキル／奥義ダメージなど）が即座に適用されます。"
+  ],
+  "三个主位各有两套独立协奏，且只计入该主位对应旅人自己的伤害，不共享给队友。自动：只按三张辅位秘纹的初始音符判定并只计常驻词条；若实战中能获得更多音符或触发增益，可手动指定 1 级到满级，该主位对应旅人的全部协奏加成（含触发/叠层型词条）都会直接计入其个人 DPS。": [
+    "Each main Disc has two independent Harmony effects, applied only to that slot's own traveler and never shared with teammates. Auto checks only the initial Notes from the three sub Discs and counts always-on effects. If more Notes or triggered buffs are available in battle, set Lv.1 through max manually: every Harmony bonus for that Disc's traveler, including trigger and stacking effects, is added directly to that traveler's DPS.",
+    "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあり、その枠に対応する旅人自身のダメージにのみ適用され、味方には共有されません。自動ではサブ3枠の初期音符だけを判定し、常時効果のみを加算します。実戦でより多くの音符や発動型バフを得られる場合はLv.1～最大を手動指定でき、その枠の旅人の共鳴ボーナスは発動・スタック型も含めて本人のDPSに直接加算されます。"
+  ],
+  "已点亮": [
+    "Unlocked",
+    "解放済み"
+  ],
+  "未点亮": [
+    "Locked",
+    "未解放"
+  ],
+  "天赋 0 档（未计天赋）": [
+    "Talent Tier 0 (no talents counted)",
+    "天賦グレード0（天賦不算）"
+  ],
+  "该类型暴击率": [
+    "Crit rate for this type",
+    "この種別の会心率"
+  ],
+  "该类型额外暴伤": [
+    "Extra Crit DMG for this type",
+    "この種別の追加会心ダメージ"
+  ],
+  "加强状态": [
+    "Strengthened status",
+    "強化状態"
+  ],
+  "已设为已加强，公开图鉴与详情立即生效": [
+    "Marked as buffed. The public codex and character details update immediately.",
+    "強化済みに設定しました。公開図鑑と詳細に即時反映されます。"
+  ],
+  "已设为未加强，公开图鉴与详情立即生效": [
+    "Marked as not buffed. The public codex and character details update immediately.",
+    "未強化に設定しました。公開図鑑と詳細に即時反映されます。"
+  ],
+  "点击切换加强状态，保存后公开图鉴与详情立即生效": [
+    "Click to toggle strengthened status; public filters and details update after saving.",
+    "クリックで強化状態を切替。保存後、公開図鑑と詳細に即時反映されます。"
+  ]
+}

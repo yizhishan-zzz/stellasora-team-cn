@@ -247,13 +247,109 @@
       "updatedAt": "2026-10-20T06:23:29.064Z"
     },
     {
-      "id": "u_my0ci8cm",
-      "title": "圣诞版本更新补充",
-      "date": "2026/12/24",
-      "body": "1.dps有了一定的参考性，详情可观看每个配队的dps详细数据\n\n做这个真的很累，在没有auto逻辑的情况下来算dps真的很难",
-      "images": [],
-      "updatedAt": "2026-12-23T16:27:45.848Z"
+      "id": "u_my7h5zhewgp",
+      "title": "网友优化后的大量更新",
+      "date": "2026/12/29",
+      "body": "首先站主非常感谢网友Sakurashiyo的大力支持与付出，为配队站提供合理建议以及做出有益修改，站主真的很感谢这位网友。具体做了什么事可去维护人员致谢板块去看。为保证网友其个人隐私，此次更新不会发视频，其余账号也不做透露还请大家理解。\n\n以下为更新内容：\n1.ui全量更改，包括首页，旅人，秘纹，配队，更新日志页面全部做了更改，详情可看以下图片：\n[图:imy7hih5p5n2p]\n[图:imy7hlluzb21u]\n[图:imy7hmll5j2by]\n[图:imy7hn2nsbrb8]\n[图:imy7ho364u305]\n下面为各板块页内更新内容：\n[图:imy7hpfhz7nt0]\n[图:imy7hq597kapw]\n[图:imy7hqe8w9azy]\n[图:imy7hrlcjawjh]\n[图:imy7hsntaj5gl]\n[图:imy7ht4ptlkrx]\n\n2.新增维护人员致谢页，效果如图所示：\n[图:imy7hut2l0m78]\n\n3.新增语言优化，支持中日英三种语言（语言翻译只翻译其中固定字段，无法翻译站主在站内编辑内容），效果如以下图所示：\n[图:imy7hzsy5yt0w]\n[图:imy7i05mt4hlb]\n[图:imy7i0jzwp1fe]\n\n4.再次优化dps功能，虽然现在的dps理论计算数值还是偏低，但功能基本不缺；默认纪录为31级的情况下，现版本的dps功能可观看每个旅人的伤害占比（echarts图可视化），以及主位秘纹辅位秘纹的伤害加算，天赋审计（命座可调），音符应用；每个旅人可调等级，天赋（命座），普攻等级，主控技等级，援护技等级，绝招等级，纹章应用，潜能等级；秘纹可调主位秘纹与辅位秘纹（默认1破且无法改变），可调设置好的协奏等级，战斗条件可调包括，防御，抗性，敌方生命，我方生命，敌人类型，我方有无护盾，敌方有无护盾，是否破韧（伤害*1.5），计入队伍施加状态，计入自身状态，防御系数，普攻周期。图片如下：\n[图:imy7inlzgpgh1]\n[图:imy7ioeyfb5j3]\n[图:imy7ioob98s9j]\n\n5.更新有秘纹的预设码，无秘纹的预设码保留，此更新之前的配队的秘纹协奏一律应用333222配置，图片如下：\n[图:imy7iucfb4d91]\n\n以上就是这次配队站更新的具体内容，欢迎更多魔王大人来提出相关意见或者找出bug，你们的支持是我维护配队站的最大动力。",
+      "images": [
+        {
+          "id": "imy7hih5p5n2p",
+          "src": "/api/image?id=xtlr_20261228162128_aad53c.png",
+          "caption": "1.1 首页ui替换"
+        },
+        {
+          "id": "imy7hlluzb21u",
+          "src": "/api/image?id=xtlr_20261228162354_74999d.png",
+          "caption": "1.2 旅人页ui替换"
+        },
+        {
+          "id": "imy7hmll5j2by",
+          "src": "/api/image?id=xtlr_20261228162440_0287b1.png",
+          "caption": "1.3 秘纹页ui替换"
+        },
+        {
+          "id": "imy7hn2nsbrb8",
+          "src": "/api/image?id=xtlr_20261228162502_ac8f1a.png",
+          "caption": "1.4 配队页ui替换"
+        },
+        {
+          "id": "imy7ho364u305",
+          "src": "/api/image?id=xtlr_20261228162550_ead2e9.png",
+          "caption": "1.5 更新页ui替换"
+        },
+        {
+          "id": "imy7hpfhz7nt0",
+          "src": "/api/image?id=xtlr_20261228162652_045514.png",
+          "caption": "1.6 旅人详情页ui更改1"
+        },
+        {
+          "id": "imy7hq597kapw",
+          "src": "/api/image?id=xtlr_20261228162726_aaa5b7.png",
+          "caption": "1.7 旅人详情页ui更改2"
+        },
+        {
+          "id": "imy7hqe8w9azy",
+          "src": "/api/image?id=xtlr_20261228162737_c133a4.png",
+          "caption": "1.8 旅人详情页ui更改3"
+        },
+        {
+          "id": "imy7hrlcjawjh",
+          "src": "/api/image?id=xtlr_20261228162833_85e7c7.png",
+          "caption": "1.9 秘纹详情页ui更改"
+        },
+        {
+          "id": "imy7hsntaj5gl",
+          "src": "/api/image?id=xtlr_20261228162923_5c492c.png",
+          "caption": "1.10 配队详情页ui更改1"
+        },
+        {
+          "id": "imy7ht4ptlkrx",
+          "src": "/api/image?id=xtlr_20261228162945_ed28b7.png",
+          "caption": "1.11 配队详情页ui更改2"
+        },
+        {
+          "id": "imy7hut2l0m78",
+          "src": "/api/image?id=xtlr_20261228163103_370caf.png",
+          "caption": "2.1 维护人员致谢"
+        },
+        {
+          "id": "imy7hzsy5yt0w",
+          "src": "/api/image?id=xtlr_20261228163456_63e1b1.png",
+          "caption": "3.1 中文页面"
+        },
+        {
+          "id": "imy7i05mt4hlb",
+          "src": "/api/image?id=xtlr_20261228163513_b24bad.png",
+          "caption": "3.2 英文页面"
+        },
+        {
+          "id": "imy7i0jzwp1fe",
+          "src": "/api/image?id=xtlr_20261228163531_3324ed.png",
+          "caption": "3.3 日文页面"
+        },
+        {
+          "id": "imy7inlzgpgh1",
+          "src": "/api/image?id=xtlr_20261228165327_cfa33b.png",
+          "caption": "4.1 dps调取参数1"
+        },
+        {
+          "id": "imy7ioeyfb5j3",
+          "src": "/api/image?id=xtlr_20261228165404_07829a.png",
+          "caption": "4.2 dps调取参数2"
+        },
+        {
+          "id": "imy7ioob98s9j",
+          "src": "/api/image?id=xtlr_20261228165417_4a0b4f.png",
+          "caption": "4.3 dps调取参数3"
+        },
+        {
+          "id": "imy7iucfb4d91",
+          "src": "/api/image?id=xtlr_20261228165841_13ddf0.png",
+          "caption": "5.1 更新有秘纹预设码，保留无秘纹预设码"
+        }
+      ],
+      "updatedAt": "2026-12-28T17:46:41.007Z"
     }
   ],
-  "updatedAt": "2026-12-23T16:27:48.360Z"
+  "updatedAt": "2026-12-28T17:46:41.032Z"
 }

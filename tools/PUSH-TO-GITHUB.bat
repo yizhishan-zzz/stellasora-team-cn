@@ -1,107 +1,77 @@
 @echo off
-setlocal
+setlocal EnableExtensions
 cd /d "%~dp0.."
 set "NOPAUSE=%~1"
 if defined SS_NOPAUSE set "NOPAUSE=nopause"
-set REPO=https://github.com/yizhishan-zzz/stellasora-team-cn.git
 echo ==================================================
-echo   Upload to GitHub  ^(Cloudflare rebuilds in ~1 min^)
-echo   Folder: %CD%
+echo   Build React edition and publish with git push
+echo   Live data in D1 is never read, overwritten or committed
 echo ==================================================
 echo.
-if not exist ".git" (
-  echo [X] .git not found. Put this file inside the project folder.
-  if /i not "%NOPAUSE%"=="nopause" pause
-  exit /b 1
-)
-git remote remove origin >nul 2>&1
-git remote add origin %REPO%
-git branch -M main
-echo.
-echo --- Step 1/7: merge cloud teams back into the local file ---
-node --use-system-ca tools\sync-teams-from-cloud.js
-if errorlevel 1 node tools\sync-teams-from-cloud.js
-echo.
-echo --- Step 2/7: pull web-edited data back before pushing ---
-git fetch origin main
-if errorlevel 1 (
-  echo     [!] Cannot reach GitHub. Skipping this step.
-) else (
-  git show origin/main:assets/data/updates.json > "tools\_cloud_updates.json" 2>nul
-  git show origin/main:assets/data/char-meta.json > "tools\_cloud_charmeta.json" 2>nul
-  node tools\merge-cloud-data.js
-)
-echo.
-echo --- Step 3/7: check data files and bat scripts ---
-node tools\check-data.js
-if errorlevel 1 (
-  echo.
-  echo     [X] Data file is broken. Upload cancelled so the website stays working.
-  if /i not "%NOPAUSE%"=="nopause" pause
-  exit /b 1
-)
-node tools\bat-lint.js
-if errorlevel 1 (
-  echo.
-  echo     [X] Some .bat script is broken. Upload cancelled.
-  if /i not "%NOPAUSE%"=="nopause" pause
-  exit /b 1
-)
-echo.
-echo --- Step 4/7: commit local changes ---
+where node >nul 2>&1 || goto noNode
+where git >nul 2>&1 || goto noGit
+if not exist ".git" goto noGit
+git remote get-url origin >nul 2>&1 || git remote add origin https://github.com/yizhishan-zzz/stellasora-team-cn.git
+where npm.cmd >nul 2>&1 || goto noNpm
+pushd web || goto fail
+if not exist "node_modules\vite\bin\vite.js" (
+  echo [SETUP] Installing web build dependencies ...
+  call npm.cmd ci --no-audit --no-fund || goto failBuild
+ )
+echo --- [1/4] Type-check + Vite production build ---
+call npm.cmd run build || goto failBuild
+echo --- [2/4] Sync static release to repository root ---
+call npm.cmd run release:sync || goto failBuild
+echo --- [3/4] Preflight release checks ---
+call npm.cmd run release:check || goto failBuild
+popd
+if /i "%SS_DRY_RUN%"=="1" goto dryRun
+echo --- [4/4] Commit + push source and generated static release ---
 git add -A
-git -c user.name="yizhishan_zzz" -c user.email="3910443008@qq.com" commit -q -m "update site" >nul 2>&1
+git diff --cached --quiet
+if errorlevel 1 git -c user.name="yizhishan_zzz" -c user.email="3910443008@qq.com" commit -m "release: React merged edition with D1 backend" || goto failCommit
+git fetch origin main || goto failPush
+git merge --no-edit -X ours origin/main || goto failMerge
+git push origin main || goto failPush
+echo [OK] Git push completed. Cloudflare Pages is deploying ...
+node tools\check-deploy.js 180 || goto deployLate
+echo [OK] Live site verified. D1 data was not touched by this release.
+goto done
+:dryRun
+echo [DRY RUN] Build and staging checks passed. No commit, push or deployment performed.
+goto done
+:noNode
+echo [X] Node.js was not found in PATH.
+goto fail
+:noNpm
+echo [X] npm.cmd was not found in PATH.
+goto fail
+:noGit
+echo [X] Git repository not found.
+goto fail
+:failBuild
+popd 2>nul
+echo [X] Build or release preflight failed. Nothing was committed or pushed.
+goto fail
+:failCommit
+echo [X] Git commit failed. Nothing was pushed.
+goto fail
+:failMerge
+git merge --abort >nul 2>&1
+echo [X] Could not merge origin/main. Nothing was pushed.
+goto fail
+:failPush
+echo [X] Git push failed. Check network or GitHub credentials; static release is ready locally.
+goto fail
+:deployLate
+echo [!] Git push succeeded but live verification is not ready yet. Check Cloudflare Pages deployments.
+if /i not "%NOPAUSE%"=="nopause" pause
+exit /b 1
+:fail
 echo.
-echo --- Step 5/7: merge remote commits, keep both sides ---
-git merge --no-edit -X ours origin/main >nul 2>&1
-if errorlevel 1 (
-  git merge --abort >nul 2>&1
-  echo.
-  echo     [X] Merge conflict with the remote repository.
-  echo         Nothing was uploaded, the site is unchanged.
-  echo         Run this file again; if it keeps failing, tell the assistant.
-  if /i not "%NOPAUSE%"=="nopause" pause
-  exit /b 1
-)
+if /i not "%NOPAUSE%"=="nopause" pause
+exit /b 1
+:done
 echo.
-echo --- Step 6/7: push  ^(normal push, never force^) ---
-git push origin main
-if errorlevel 1 (
-  echo.
-  echo     [!] Push failed. Pulling once more and retrying ...
-  echo     If a login prompt appears:
-  echo        Username : yizhishan-zzz
-  echo        Password : paste your token
-  echo.
-  git fetch origin main
-  git show origin/main:assets/data/updates.json > "tools\_cloud_updates.json" 2>nul
-  git show origin/main:assets/data/char-meta.json > "tools\_cloud_charmeta.json" 2>nul
-  node tools\merge-cloud-data.js
-  git add -A
-  git -c user.name="yizhishan_zzz" -c user.email="3910443008@qq.com" commit -q -m "update site" >nul 2>&1
-  git merge --no-edit -X ours origin/main >nul 2>&1
-  git push origin main
-)
-if errorlevel 1 (
-  echo.
-  echo [X] Push still failed. Common reasons:
-  echo     1. Network problem - just run this file again
-  echo     2. Token expired or lacks Contents write permission
-  echo     3. Wrong repository name
-  if /i not "%NOPAUSE%"=="nopause" pause
-  exit /b 1
-)
-echo.
-echo [OK] Uploaded!
-echo.
-echo --- Step 7/7: verify + notify Bing ---
-node tools\verify-push.js
-node --use-system-ca tools\submit-indexnow.js
-if errorlevel 1 node tools\submit-indexnow.js
-echo.
-echo ==================================================
-echo   Site : https://stellasora-team-cn.pages.dev
-echo   Wait about 1 minute, then Ctrl+Shift+R on the site.
-echo ==================================================
 if /i not "%NOPAUSE%"=="nopause" pause
 exit /b 0

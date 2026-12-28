@@ -1,0 +1,154 @@
+{
+  "旅人": [
+    "Character",
+    "巡遊者"
+  ],
+  "配队": [
+    "Team",
+    "編成"
+  ],
+  "删除配队": [
+    "Delete team",
+    "編成を削除"
+  ],
+  "保存即写入数据源：配队走 D1，图鉴 / 日志走站内数据 API，公开页面即时更新。": [
+    "Saving writes to the data source immediately: teams go to D1; codex and logs go through the site data API; public pages update instantly.",
+    "保存するとデータソースへ即時書き込みます。編成はD1、図鑑・ログはサイト内データAPIへ送信し、公開ページもすぐ更新されます。"
+  ],
+  "全部旅人": [
+    "All characters",
+    "すべての巡遊者"
+  ],
+  "筛选旅人图鉴": [
+    "Filter character codex",
+    "巡遊者図鑑を絞り込み"
+  ],
+  "请选择一名旅人开始编辑。": [
+    "Select a character to start editing.",
+    "編集する巡遊者を選択してください。"
+  ],
+  "放弃当前旅人未保存的修改？": [
+    "Discard unsaved changes to this character?",
+    "この巡遊者の未保存の変更を破棄しますか？"
+  ],
+  "＋ 新建配队": [
+    "＋ New team",
+    "＋ 新規編成"
+  ],
+  "搜索配队": [
+    "Search teams",
+    "編成を検索"
+  ],
+  "搜索配队名 / 旅人 / 标签": [
+    "Search team name / character / tags",
+    "編成名・巡遊者・タグを検索"
+  ],
+  "筛选配队": [
+    "Filter teams",
+    "編成を絞り込み"
+  ],
+  "全部配队": [
+    "All teams",
+    "すべての編成"
+  ],
+  "导入配队失败": [
+    "Failed to import teams",
+    "編成のインポートに失敗しました"
+  ],
+  "新建配队失败": [
+    "Failed to create team",
+    "編成の作成に失敗しました"
+  ],
+  "保存配队失败": [
+    "Failed to save team",
+    "編成の保存に失敗しました"
+  ],
+  "删除配队失败": [
+    "Failed to delete team",
+    "編成の削除に失敗しました"
+  ],
+  "请选择三名不同的旅人（主控 + 两名援护）": [
+    "Select three different characters (one main + two supports)",
+    "異なる3人の巡遊者を選択してください（メイン1＋援護2）"
+  ],
+  "确定删除配队「{name}」？此操作会立即写入 D1。": [
+    "Delete team “{name}”? This is written to D1 immediately.",
+    "編成「{name}」を削除しますか？この操作はすぐD1へ書き込まれます。"
+  ],
+  "导入 {n} 支配队到 D1（按 id 合并/覆盖）？": [
+    "Import {n} teams into D1 (merge/overwrite by id)?",
+    "{n}件の編成をD1へインポートしますか？（ID単位で統合／上書き）"
+  ],
+  "已导入 {n} 支配队到 D1": [
+    "Imported {n} teams into D1",
+    "{n}件の編成をD1へインポートしました"
+  ],
+  "选择左侧配队开始编辑，或新建一支队伍。": [
+    "Select a team on the left to edit, or create a new one.",
+    "左の編成を選んで編集するか、新しい編成を作成してください。"
+  ],
+  "总览仅保存队伍级结果；进入配队详情可现场计算各成员贡献。": [
+    "Overview stores team-level results only; open a team to calculate each member's contribution live.",
+    "概要はチーム単位の結果のみ保存します。各メンバーの貢献は編成詳細で計算できます。"
+  ],
+  "旅人点击 Top 20": [
+    "Character clicks Top 20",
+    "巡遊者クリック Top 20"
+  ],
+  "配队点击 Top 20": [
+    "Team clicks Top 20",
+    "編成クリック Top 20"
+  ],
+  "星塔旅人配队站 · 数据统计": [
+    "Stella Sora Team Builder · Statistics",
+    "星塔旅人編成ステーション・データ統計"
+  ],
+  "页面访问：首页、旅人图鉴等": [
+    "Page visits: Home, Character Codex, etc.",
+    "ページ訪問：ホーム、巡遊者図鑑など"
+  ],
+  "旅人详情": [
+    "Character details",
+    "巡遊者詳細"
+  ],
+  "配队详情": [
+    "Team details",
+    "編成詳細"
+  ],
+  "队": [
+    "Team",
+    "編成"
+  ],
+  "读取 D1 配队失败，静态兜底也失败": [
+    "Failed to read D1 teams and the static fallback also failed",
+    "D1の編成読込と静的フォールバックの両方に失敗しました"
+  ],
+  "无法读取本机配队参数，改用默认方案": [
+    "Could not read local team settings; using defaults",
+    "ローカル編成設定を読み込めないため既定値を使用します"
+  ],
+  "本机配队参数格式错误": [
+    "Invalid local team settings format",
+    "ローカル編成設定の形式が不正です"
+  ],
+  "天赋按旅人独立选择 0–5 档，默认 0 档不计任何天赋效果。每提升 1 档，按顺序完整点亮 1 项天赋：立即获得该项的主动效果及 10 个被动节点（基础攻防血、攻击%、属性伤、技能/绝招伤害等）。": [
+    "Talent tier is chosen independently for each traveler from 0 to 5; Tier 0 is the default and includes no talent effects. Each tier fully unlocks one talent in order: its active effect and all 10 passive nodes (base ATK/DEF/HP, ATK%, elemental DMG, Skill/Ultimate DMG and more) take effect immediately.",
+    "天賦グレードは巡遊者ごとに0～5から独立して選択し、既定のグレード0では天賦効果を一切加算しません。1グレード上げるごとに天賦1つが順番に完全解放され、アクティブ効果と10個のパッシブノード（基礎攻撃・防御・HP、攻撃%、属性ダメージ、スキル／奥義ダメージなど）が即座に適用されます。"
+  ],
+  "三个主位各有两套独立协奏，且只计入该主位对应旅人自己的伤害，不共享给队友。自动：只按三张辅位秘纹的初始音符判定并只计常驻词条；若实战中能获得更多音符或触发增益，可手动指定 1 级到满级，该主位对应旅人的全部协奏加成（含触发/叠层型词条）都会直接计入其个人 DPS。": [
+    "Each main Disc has two independent Harmony effects, applied only to that slot's own traveler and never shared with teammates. Auto checks only the initial Notes from the three sub Discs and counts always-on effects. If more Notes or triggered buffs are available in battle, set Lv.1 through max manually: every Harmony bonus for that Disc's traveler, including trigger and stacking effects, is added directly to that traveler's DPS.",
+    "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあり、その枠に対応する巡遊者自身のダメージにのみ適用され、味方には共有されません。自動ではサブ3枠の初期音符だけを判定し、常時効果のみを加算します。実戦でより多くの音符や発動型バフを得られる場合はLv.1～最大を手動指定でき、その枠の巡遊者の共鳴ボーナスは発動・スタック型も含めて本人のDPSに直接加算されます。"
+  ],
+  "三个主位各有两套独立协奏，主旋律与主位协奏在没有特殊说明时都是给全队的效益，按文本描述作用于全队或指定的元素、职业、站位等对象；只有明确写「自身」的词条才仅归该主位对应的旅人。自动：只按三张辅位秘纹的初始音符判定并只计常驻词条；若实战中能获得更多音符或触发增益，可手动指定 1 级到满级，全部已解析的协奏加成（含触发/叠层型词条）都会计入符合对象的面板与 DPS。": [
+    "Each main Disc has two independent Harmony effects. Unless specially stated, both the Main Melody and main-Disc Harmony are team benefits: they apply to all allies, or to only the elements, roles, or positions named in the text. Only clauses explicitly saying “self” belong solely to the traveler owning that main Disc. Auto checks only the initial Notes from the three sub Discs and counts always-on effects. If more Notes or triggered buffs are available in battle, set Lv.1 through max manually: every resolved Harmony bonus, including trigger and stacking effects, is counted in the stats and DPS of all eligible targets.",
+    "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあります。特別な記載がない限り、主旋律とメイン枠の共鳴はチーム全体への効果であり、全員、または文章で指定された元素・職業・配置の対象に適用されます。明確に「自身」と書かれた項目のみ、そのメイン枠に対応する巡遊者だけに適用されます。自動ではサブ3枠の初期音符だけを判定し、常時効果のみを加算します。実戦でより多くの音符や発動型バフを得られる場合はLv.1～最大を手動指定でき、解析済みの共鳴効果は発動・スタック型も含め、対象となる全員のステータスとDPSに加算されます。"
+  ],
+  "三个主位各有两套独立协奏，主旋律与主位协奏在没有特殊说明时都是给全队的效益，按文本描述作用于全队或指定的元素、职业、站位等对象；只有明确写「自身」的词条才仅归该主位对应的旅人。自动档固定为 Lv.0，所有主位协奏默认也是 Lv.0，不计任何协奏加成；需要计入时请手动指定 1 级到满级，全部已解析的协奏加成（含触发/叠层型词条）都会计入符合对象的面板与 DPS。": [
+    "Each main Disc has two independent Harmony effects. Unless specially stated, both the Main Melody and main-Disc Harmony are team benefits: they apply to all allies, or to only the elements, roles, or positions named in the text. Only clauses explicitly saying “self” belong solely to the traveler owning that main Disc. Auto is fixed at Lv.0, and every main-Disc Harmony also defaults to Lv.0, so no Harmony bonuses are counted by default. To include them, manually select Lv.1 through max; every resolved Harmony bonus, including trigger and stacking effects, is then counted in the stats and DPS of all eligible targets.",
+    "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあります。特別な記載がない限り、主旋律とメイン枠の共鳴はチーム全体への効果であり、全員、または文章で指定された元素・職業・配置の対象に適用されます。明確に「自身」と書かれた項目のみ、そのメイン枠に対応する巡遊者だけに適用されます。自動は常にLv.0固定で、すべてのメイン枠共鳴も既定でLv.0のため、初期状態では共鳴ボーナスを一切加算しません。加算したい場合はLv.1～最大を手動指定してください。解析済みの共鳴効果は発動・スタック型も含め、対象となる全員のステータスとDPSに加算されます。"
+  ],
+  "请先选好三名旅人与六张秘纹": [
+    "Select three travelers and six Discs first",
+    "先に巡遊者3名と秘紋6枚を選んでください"
+  ]
+}

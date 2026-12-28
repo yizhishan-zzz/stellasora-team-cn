@@ -1,0 +1,318 @@
+{
+  "专注之音": [
+    "Focus Melody",
+    "集中の音"
+  ],
+  "体力之音": [
+    "Stamina Melody",
+    "体力の音"
+  ],
+  "光之音": [
+    "Lux Melody",
+    "光の音"
+  ],
+  "地之音": [
+    "Terra Melody",
+    "地の音"
+  ],
+  "幸运之音": [
+    "Luck Melody",
+    "幸運の音"
+  ],
+  "强攻之音": [
+    "Pummel Melody",
+    "強攻の音"
+  ],
+  "技巧之音": [
+    "Skill Melody",
+    "技巧の音"
+  ],
+  "暗之音": [
+    "Umbra Melody",
+    "闇の音"
+  ],
+  "暴发之音": [
+    "Burst Melody",
+    "バーストの音"
+  ],
+  "水之音": [
+    "Aqua Melody",
+    "水の音"
+  ],
+  "火之音": [
+    "Ignis Melody",
+    "火の音"
+  ],
+  "绝招之音": [
+    "Ultimate Melody",
+    "必殺技の音"
+  ],
+  "风之音": [
+    "Ventus Melody",
+    "風の音"
+  ],
+  "天赋": [
+    "Talents",
+    "天賦"
+  ],
+  "级": [
+    "Lv",
+    "レベル"
+  ],
+  "已生效": [
+    "Active",
+    "発動中"
+  ],
+  "未生效": [
+    "Inactive",
+    "未発動"
+  ],
+  "未激活": [
+    "Not activated",
+    "未解放"
+  ],
+  "无此协奏": [
+    "No Harmony",
+    "共鳴なし"
+  ],
+  "未选择": [
+    "Not selected",
+    "未選択"
+  ],
+  "主位秘纹 · 协奏效果加成": [
+    "Main Discs · Harmony Bonuses",
+    "メイン秘紋・共鳴効果ボーナス"
+  ],
+  "三个主位各有两套独立协奏。自动：只按三张辅位秘纹的初始音符判定是否达到要求；若实战中能获得更多音符，可手动指定 1 级到满级，所选主位秘纹的协奏攻击/增伤/暴伤等加成会直接计入 DPS 与下方伤害明细。": [
+    "Each of the three main Discs has two independent Harmony effects. Auto checks only the initial notes from the three sub Discs. If you expect to collect more notes in battle, choose Lv.1 through max manually: the selected main Disc harmony bonuses (ATK, DMG, Crit DMG, etc.) are included directly in DPS and the breakdown below.",
+    "メイン3枠にはそれぞれ独立した共鳴効果が2つあります。「自動」はサブ3枠の初期音符だけで判定します。実戦でより多くの音符を取得できる場合は Lv.1～最大を手動指定でき、選択したメイン秘紋の共鳴効果（攻撃力・与ダメージ・会心ダメージ等）がDPSと下の内訳に直接加算されます。"
+  ],
+  "主位协奏加成": [
+    "Main Harmony bonuses",
+    "メイン共鳴ボーナス"
+  ],
+  "当前未生效（可在参数中手动指定主位协奏等级）": [
+    "Not active (you can manually set a main Harmony level in the parameters)",
+    "現在は未発動（設定でメイン共鳴レベルを手動指定できます）"
+  ],
+  "敌方": [
+    "Enemy",
+    "敵"
+  ],
+  "天赋 0 级（未计天赋）": [
+    "Talents Lv.0 (not counted)",
+    "天賦 Lv.0（未加算）"
+  ],
+  "天赋条件审计": [
+    "Talent condition audit",
+    "天賦条件の監査"
+  ],
+  "尚未点亮": [
+    "Not unlocked",
+    "未解放"
+  ],
+  "条件未满足": [
+    "Condition not met",
+    "条件未達成"
+  ],
+  "攻击力": [
+    "ATK",
+    "攻撃力"
+  ],
+  "技能暴击伤害": [
+    "Skill Crit DMG",
+    "スキル会心ダメージ"
+  ],
+  "绝招暴击伤害": [
+    "Ultimate Crit DMG",
+    "必殺技会心ダメージ"
+  ],
+  "受到伤害": [
+    "Damage taken",
+    "被ダメージ"
+  ],
+  "伤害降低": [
+    "Damage reduction",
+    "被ダメージ軽減"
+  ],
+  "总加成": [
+    "Total bonus",
+    "合計加成"
+  ],
+  "总加成包含基础装备、潜能力量、全队效果与队员加成": [
+    "Total bonus includes base stats/gear, Potentials, team-wide effects and ally bonuses",
+    "合計加成には基礎装備・潜在能力・全体効果・味方からのバフを含みます"
+  ],
+  "总加成里来自全队/友方的部分，已包含在总加成。）": [
+    "Portion of the total bonus from team-wide/allied effects; already included in Total bonus.",
+    "合計加成のうち全隊・味方由来の分です（合計加成に含まれています）。"
+  ],
+  "总加成里来自队友专门提供的部分，已包含在总加成）": [
+    "Portion of the total bonus provided specifically by allies; already included in Total bonus.",
+    "合計加成のうち味方が専用に付与した分です（合計加成に含まれています）。"
+  ],
+  "全队与音符": [
+    "Team & Notes",
+    "全体・音符"
+  ],
+  "队友加成": [
+    "Ally bonuses",
+    "味方バフ"
+  ],
+  "仆从继承": [
+    "Minion inheritance",
+    "従者継承"
+  ],
+  "仆从类加成的来源拆分，已包含在总加成）": [
+    "Source breakdown for Minion bonuses, already included in Total bonus.",
+    "従者系加成の内訳です（合計加成に含まれています）。"
+  ],
+  "后三项是总加成的来源拆分，用于审计，不重复相加。": [
+    "The last three columns break down the sources of Total bonus for auditing; they are not added again.",
+    "後半3列は合計加成の内訳を示す監査用で、重複加算はしません。"
+  ],
+  "元素穿透": [
+    "Elemental PEN",
+    "属性貫通"
+  ],
+  "防御穿透": [
+    "DEF PEN",
+    "防御貫通"
+  ],
+  "防御折扣": [
+    "DEF factor",
+    "防御係数"
+  ],
+  "抗性折扣": [
+    "RES factor",
+    "耐性係数"
+  ],
+  "剩余抗性": [
+    "Remaining RES",
+    "残り耐性"
+  ],
+  "总暴伤": [
+    "Total Crit DMG",
+    "合計会心ダメージ"
+  ],
+  "易伤": [
+    "Vulnerability",
+    "被ダメージ増加"
+  ],
+  "纪录 31 级": [
+    "Record Lv.31",
+    "記録 Lv.31"
+  ],
+  "攻": [
+    "ATK",
+    "攻"
+  ],
+  "血": [
+    "HP",
+    "HP"
+  ],
+  "命座 0": [
+    "Constellation 0",
+    "命座 0"
+  ],
+  "纹章整套计入": [
+    "Full Emblem set included",
+    "紋章フルセット加算"
+  ],
+  "天赋默认 0 级（不计任何天赋效果）。可填 0–50：5 项天赋各 10 级，按顺序点亮；每升 1 级增加对应被动属性，每项天赋达到 1 级即解锁其主动效果，并随该天赋等级线性增强。": [
+    "Talents default to Lv.0 (no talent effects). Enter 0–50: five talents × 10 levels, unlocked in order. Each level grants its passive stat reward; Lv.1 of each talent unlocks its active effect, which scales linearly with that talent's level.",
+    "天賦は既定で Lv.0（天賦効果なし）。0～50を入力できます：5つの天賦×各10レベルを順に解放します。1レベルごとに対応するパッシブ能力が増え、各天賦が Lv.1 に達するとアクティブ効果が解放され、その天賦レベルに比例して強化されます。"
+  ],
+  "默认口径：90 级 · 天赋 0 级不计 · 命座 0 不计 · 整套纹章 9 件全部计入 · 纪录 31 级（+3136 攻 / +29270 血）· 破韧默认关闭。秘纹主属性与音符自动读取六张秘纹，队友拐按作用对象分别结算。": [
+    "Defaults: Lv.90 · Talents Lv.0 not counted · Constellation 0 not counted · full 9-piece Emblem set counted · Record Lv.31 (+3136 ATK / +29270 HP) · Break disabled. Disc stats and Notes are read from all six Discs; ally buffs are applied to each valid recipient.",
+    "既定値：Lv.90・天賦 Lv.0 は未加算・命座0は未加算・紋章9個フルセットを加算・記録 Lv.31（攻撃+3136／HP+29270）・ブレイク無効。秘紋の主能力と音符は6枚から自動取得し、味方バフは対象ごとに適用します。"
+  ],
+  "暴击期望": [
+    "Crit expectation",
+    "会心期待値"
+  ],
+  "类型增伤": [
+    "Type DMG bonus",
+    "タイプ与ダメ"
+  ],
+  "属性增伤": [
+    "Element DMG bonus",
+    "属性与ダメ"
+  ],
+  "通用倍率": [
+    "Global multiplier",
+    "汎用倍率"
+  ],
+  "类型易伤": [
+    "Type vulnerability",
+    "タイプ被ダメ増"
+  ],
+  "属性易伤": [
+    "Element vulnerability",
+    "属性被ダメ増"
+  ],
+  "类型暴伤": [
+    "Type Crit DMG",
+    "タイプ会心ダメージ"
+  ],
+  "每秒倍率": [
+    "Rate per second",
+    "毎秒倍率"
+  ],
+  "默认关闭": [
+    "Off by default",
+    "既定で無効"
+  ],
+  "额外倍率机制": [
+    "Extra multiplier mechanisms",
+    "追加倍率メカニズム"
+  ],
+  "已按上限截断": [
+    "Capped",
+    "上限で切捨て"
+  ],
+  "已应用音符与状态效果": [
+    "Applied Notes & statuses",
+    "適用された音符・状態効果"
+  ],
+  "按攻击力结算": [
+    "Scales with ATK",
+    "攻撃力参照"
+  ],
+  "按生命值结算": [
+    "Scales with HP",
+    "HP参照"
+  ],
+  "总览仅保存队伍级结果；进入配队详情可现场计算各成员贡献。": [
+    "Overview stores team-level results only; open a team to calculate each member's contribution live.",
+    "概要はチーム単位の結果のみ保存します。各メンバーの貢献は配隊詳細で計算できます。"
+  ],
+  "按游戏包完整动画估算普攻周期": [
+    "Basic attack cycle estimated from full in-game animation",
+    "ゲーム内の完全アニメーションから通常攻撃周期を推定"
+  ],
+  "游戏包完整动画": [
+    "Full in-game animation",
+    "ゲーム内完全アニメーション"
+  ],
+  "估算未模拟走位、能量积累和增益覆盖时间。缺少角色周期数据时暂按每 3 秒一次普攻估算。仅作参考实际以游戏内为准": [
+    "The estimate does not simulate movement, energy gain or buff uptime. Without a measured cycle, it assumes one basic attack every 3 seconds. For reference only; actual results depend on the game.",
+    "移動・エネルギー蓄積・バフ維持時間はシミュレートしません。周期データがない場合は3秒に1回通常攻撃と仮定します。参考値であり、実際の結果はゲーム内に準じます。"
+  ],
+  "再算每秒倍率。多段攻击先合计各段倍率，再乘每秒施放次数。连招按整套计一次，弹匣武器按每次射击计数并计入换弹时间。完整动画估算不扣除提前衔接的时间。技能与绝招按冷却估算。": [
+    "Then calculate DPS multipliers. Multi-hit attacks sum all hit multipliers before multiplying by casts per second. A full combo counts as one cast; magazine weapons count each shot and include reload time. Full-animation estimates do not subtract animation-cancel time. Skills and Ultimates are estimated from cooldown.",
+    "次に毎秒倍率を計算します。多段攻撃は各段の倍率を合算してから毎秒の使用回数を掛けます。コンボは一連を1回と数え、弾倉武器は1射ごとに数えてリロード時間を含めます。完全アニメーション推定ではキャンセル短縮を差し引きません。スキルと必殺技はクールダウンから推定します。"
+  ],
+  "木桩持续攻击若有明确时长和间隔，按时长除以间隔向上取整，限制变体的最大命中次数。稳定输出直接乘 60 或 180 秒。游戏面板用累计伤害除以经过整秒并向下取整，开场移动和停手也会计时。": [
+    "For sustained training-dummy attacks with a defined duration and interval, duration ÷ interval is rounded up to cap the maximum hits of each variant. Stable output is multiplied directly by 60 or 180 seconds. The in-game panel divides cumulative damage by elapsed whole seconds, rounded down, and also counts opening movement and idle time.",
+    "明確な持続時間と間隔がある木人への継続攻撃は、時間÷間隔を切り上げて各派生の最大ヒット数を制限します。安定出力は60秒または180秒を直接掛けます。ゲーム内パネルは累積ダメージを経過した整数秒で割って切り捨て、開幕の移動や待機時間も計測します。"
+  ],
+  "无法保存 DPS 参数，本次修改仅在当前页面生效": [
+    "Could not save DPS settings; changes apply to this page only",
+    "DPS設定を保存できません。変更はこのページ内でのみ有効です"
+  ],
+  "破韧": [
+    "Break",
+    "ブレイク"
+  ]
+}

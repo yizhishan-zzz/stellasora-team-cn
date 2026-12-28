@@ -1,0 +1,338 @@
+{
+  "主导航": [
+    "Main navigation",
+    "メインナビゲーション"
+  ],
+  "生命": [
+    "HP",
+    "HP"
+  ],
+  "攻击": [
+    "ATK",
+    "攻撃力"
+  ],
+  "防御": [
+    "DEF",
+    "防御力"
+  ],
+  "拖动等级条查看各等级数值；Lv.10、20…80 的突破加值已自动并入对应等级及之后的数值。": [
+    "Drag the level bar to view stats at each level. Ascension bonuses at Lv.10, 20 … 80 are merged automatically into that level and all following levels.",
+    "レベルバーをドラッグして各レベルの数値を確認できます。Lv.10、20…80 の突破ボーナスはそのレベル以降の数値に自動で加算されています。"
+  ],
+  "截至当前等级已累计突破加值（共 {n} 次）：生命 +{hp} · 攻击 +{atk} · 防御 +{def}": [
+    "Ascension bonuses accumulated up to this level ({n} times): HP +{hp} · ATK +{atk} · DEF +{def}",
+    "このレベルまでに累計した突破ボーナス（{n}回）：HP +{hp}・攻撃 +{atk}・防御 +{def}"
+  ],
+  "当前等级的无突破基础：生命 {hp} · 攻击 {atk} · 防御 {def}，与已累计的突破加值合计即为上方当前等级数值。": [
+    "Base stats at this level without ascension: HP {hp} · ATK {atk} · DEF {def}. Adding the accumulated ascension bonuses above gives the current stats.",
+    "このレベルの突破なし基礎値：HP {hp}・攻撃 {atk}・防御 {def}。上記の累計突破ボーナスを足すと現在レベルの数値になります。"
+  ],
+  "尚未到达突破等级；继续拖动等级条到 Lv.10、20…80 时会自动计入每次突破加值。": [
+    "No ascension reached yet. Drag the level bar to Lv.10, 20 … 80 to include each ascension bonus automatically.",
+    "まだ突破レベルに達していません。レベルバーを Lv.10、20…80 まで動かすと突破ボーナスが自動で加算されます。"
+  ],
+  "仅展示满级最终面板；八次突破的加值已并入 Lv.90 最终数值。": [
+    "Only the final max-level stats are shown; all eight ascension bonuses are included in the Lv.90 values.",
+    "最大レベルの最終ステータスのみ表示します。8回分の突破ボーナスは Lv.90 の数値に含まれています。"
+  ],
+  "突破累计加值": [
+    "Accumulated ascension bonuses",
+    "累計突破ボーナス"
+  ],
+  "突破等级": [
+    "Ascension level",
+    "突破レベル"
+  ],
+  "查看每次突破的具体加值": [
+    "View the bonus from each ascension",
+    "各突破の具体的なボーナスを表示"
+  ],
+  "生命 +": [
+    "HP +",
+    "HP +"
+  ],
+  "· 攻击 +": [
+    " · ATK +",
+    "・攻撃 +"
+  ],
+  "· 防御 +": [
+    " · DEF +",
+    "・防御 +"
+  ],
+  "无突破 Lv.90 基础：生命": [
+    "Base Lv.90 without ascension: HP",
+    "突破なし Lv.90 基礎：HP"
+  ],
+  "· 攻击": [
+    " · ATK",
+    "・攻撃"
+  ],
+  "· 防御": [
+    " · DEF",
+    "・防御"
+  ],
+  "（Lv.10–80，共": [
+    " (Lv.10–80, total",
+    "（Lv.10～80、合計"
+  ],
+  "次）：": [
+    "times): ",
+    "回）："
+  ],
+  "基础": [
+    "Basic",
+    "基本"
+  ],
+  "大基础": [
+    "Major Basic",
+    "大基本"
+  ],
+  "暴击": [
+    "Crit",
+    "会心"
+  ],
+  "伤害": [
+    "Damage",
+    "ダメージ"
+  ],
+  "特殊": [
+    "Special",
+    "特殊"
+  ],
+  "其他": [
+    "Other",
+    "その他"
+  ],
+  "通用": [
+    "General",
+    "汎用"
+  ],
+  "前排特有": [
+    "Main-exclusive",
+    "主力固有"
+  ],
+  "后排特有": [
+    "Support-exclusive",
+    "支援固有"
+  ],
+  "核心": [
+    "Core",
+    "コア"
+  ],
+  "配置": [
+    "Build",
+    "構成"
+  ],
+  "队": [
+    "Team",
+    "配隊"
+  ],
+  "生效": [
+    "Active",
+    "適用"
+  ],
+  "前排核心": [
+    "Main Core",
+    "主力コア"
+  ],
+  "后排核心": [
+    "Support Core",
+    "支援コア"
+  ],
+  "前排特有潜能": [
+    "Main-exclusive Potential",
+    "主力固有潜在能力"
+  ],
+  "后排特有潜能": [
+    "Support-exclusive Potential",
+    "支援固有潜在能力"
+  ],
+  "特有": [
+    "Exclusive",
+    "固有"
+  ],
+  "请求失败": [
+    "Request failed",
+    "リクエスト失敗"
+  ],
+  "{fallback}（HTTP {status}）": [
+    "{fallback} (HTTP {status})",
+    "{fallback}（HTTP {status}）"
+  ],
+  "请求失败（HTTP {status}）": [
+    "Request failed (HTTP {status})",
+    "リクエスト失敗（HTTP {status}）"
+  ],
+  "D1 尚未导入种子数据": [
+    "D1 has not imported seed data yet",
+    "D1にシードデータが未投入です"
+  ],
+  "D1 返回格式错误": [
+    "Invalid D1 response format",
+    "D1の応答形式が不正です"
+  ],
+  "读取 D1 配队失败，静态兜底也失败": [
+    "Failed to read D1 teams and the static fallback also failed",
+    "D1の配隊読込と静的フォールバックの両方に失敗しました"
+  ],
+  "数据格式错误": [
+    "Invalid data format",
+    "データ形式が不正です"
+  ],
+  "卡片飞入/飞出失败，执行普通导航": [
+    "Card fly transition failed; using normal navigation",
+    "カードのフライ遷移に失敗したため通常遷移します"
+  ],
+  "模块转场失败，执行普通导航": [
+    "Module transition failed; using normal navigation",
+    "モジュール遷移に失敗したため通常遷移します"
+  ],
+  "转场数据预热失败，不影响普通导航": [
+    "Route prefetch for transition failed; normal navigation is unaffected",
+    "遷移用データの先読みに失敗しましたが通常遷移には影響しません"
+  ],
+  "可选数据加载失败，暂不展示相关内容": [
+    "Optional data failed to load; related content is hidden for now",
+    "任意データの読込に失敗したため関連内容を非表示にしています"
+  ],
+  "后台刷新数据失败，继续使用本地缓存": [
+    "Background refresh failed; continuing with cached data",
+    "バックグラウンド更新に失敗したためキャッシュを引き続き使用します"
+  ],
+  "无法读取本机配队参数，改用默认方案": [
+    "Could not read local team settings; using defaults",
+    "ローカル配隊設定を読み込めないため既定値を使用します"
+  ],
+  "本机 DPS 配置格式错误": [
+    "Invalid local DPS settings format",
+    "ローカルDPS設定の形式が不正です"
+  ],
+  "本机配队参数格式错误": [
+    "Invalid local team settings format",
+    "ローカル配隊設定の形式が不正です"
+  ],
+  "更新日志存在重复 id：": [
+    "Duplicate update id: ",
+    "更新ログに重複IDがあります："
+  ],
+  "翻译加载失败，相关内容使用中文": [
+    "Translation failed to load; showing Chinese for affected content",
+    "翻訳の読込に失敗したため該当内容は中国語で表示します"
+  ],
+  "翻译词典格式错误": [
+    "Invalid translation dictionary format",
+    "翻訳辞書の形式が不正です"
+  ],
+  "图片「": [
+    "Image “",
+    "画像「"
+  ],
+  "」超过 1.5 MB（当前": [
+    "” exceeds 1.5 MB (currently ",
+    "」は1.5 MBを超えています（現在"
+  ],
+  "KB），请先压缩再上传": [
+    " KB). Compress it before uploading.",
+    " KB）。圧縮してからアップロードしてください。"
+  ],
+  "图片「{name}」超过 1.5 MB（当前 {kb} KB），请先压缩再上传": [
+    "Image “{name}” exceeds 1.5 MB ({kb} KB). Compress it before uploading.",
+    "画像「{name}」は1.5 MBを超えています（現在 {kb} KB）。圧縮してからアップロードしてください。"
+  ],
+  "三个主位各有两套独立协奏。自动：只按三张辅位秘纹的初始音符判定，并只计常驻词条；若实战中能获得更多音符或触发增益，可手动指定 1 级到满级，所选主位秘纹的全部协奏加成（含触发/叠层型词条）都会直接计入 DPS 与下方伤害明细。": [
+    "Each of the three main Discs has two independent Harmony effects. Auto checks only the initial Notes from the three sub Discs and counts always-on effects. If you can gain more Notes or trigger buffs in battle, choose Lv.1 through max manually: all Harmony bonuses of the chosen main Disc — including trigger and stacking effects — are included directly in DPS and the breakdown below.",
+    "メイン3枠にはそれぞれ独立した共鳴効果が2つあります。「自動」はサブ3枠の初期音符だけで判定し、常時効果のみを加算します。実戦でより多くの音符や発動型バフを得られる場合は Lv.1～最大を手動指定できます。選択したメイン秘紋の共鳴ボーナスは、発動・スタック型の効果も含めてすべてDPSと下の内訳に直接加算されます。"
+  ],
+  "{name}：{dps} DPS（{percent}%）": [
+    "{name}: {dps} DPS ({percent}%)",
+    "{name}：{dps} DPS（{percent}%）"
+  ],
+  "{n}星": [
+    "{n} stars",
+    "星{n}"
+  ],
+  "星塔旅人统计_{date}.csv": [
+    "StellaSora_Stats_{date}.csv",
+    "星塔旅人統計_{date}.csv"
+  ],
+  "{date}：{n} 次访问": [
+    "{date}: {n} visits",
+    "{date}：{n}回訪問"
+  ],
+  "次访问": [
+    " visits",
+    "回訪問"
+  ],
+  "张配图": [
+    "images",
+    "枚の画像"
+  ],
+  "主旋律效果": [
+    "Main Melody effect",
+    "主旋律効果"
+  ],
+  "协奏效果": [
+    "Harmony effect",
+    "共鳴效果"
+  ],
+  "印记伤害": [
+    "Mark DMG",
+    "印痕ダメージ"
+  ],
+  "召唤物伤害": [
+    "Minion DMG",
+    "従者ダメージ"
+  ],
+  "所有伤害提升": [
+    "All DMG bonus",
+    "全ダメージ増加"
+  ],
+  "普攻暴击伤害": [
+    "Auto Attack Crit DMG",
+    "通常攻撃会心ダメージ"
+  ],
+  "文本模型估算": [
+    "Text-model estimate",
+    "テキストモデル推定"
+  ],
+  "Maygi 覆盖率估算": [
+    "Maygi uptime estimate",
+    "Maygi稼働率推定"
+  ],
+  "Maygi 参考值": [
+    "Maygi reference",
+    "Maygi参考値"
+  ],
+  "潜能文本触发估算": [
+    "Potential text trigger estimate",
+    "潜在能力テキスト発動推定"
+  ],
+  "低置信度": [
+    "Low confidence",
+    "信頼度：低"
+  ],
+  "中等置信度": [
+    "Medium confidence",
+    "信頼度：中"
+  ],
+  "高置信度": [
+    "High confidence",
+    "信頼度：高"
+  ],
+  "印记触发参考（Maygi markProcRate）": [
+    "Mark trigger reference (Maygi markProcRate)",
+    "印痕発動参考（Maygi markProcRate）"
+  ],
+  "镜影流锋（普攻镜影）": [
+    "Mirrorblade Flurry (Basic Attack Mirror)",
+    "鏡影流鋒（通常攻撃鏡影）"
+  ],
+  "印记触发（潜能明确来源）": [
+    "Mark trigger (explicit Potential source)",
+    "印痕発動（潜在能力の明示ソース）"
+  ],
+  "暗夜行路": [
+    "Night Journey",
+    "闇夜の道行き"
+  ]
+}

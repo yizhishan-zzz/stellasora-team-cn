@@ -1,0 +1,22 @@
+{
+  "官方布局：原有无秘纹码 27 字节 + 秘纹扩展段（六张秘纹 SID）+ 音符目标段。六个目标协奏等级会换算成最小目标音符数量，由官方规则反算得到；不写入自定义等级字节。": [
+    "Official layout: the original 27-byte no-Disc code + Disc section (six Disc SIDs) + note-target section. The six target Harmony levels are converted into the minimum note targets that produce them under the official rules; no custom level bytes are written.",
+    "公式レイアウト：元の秘紋なしコード27バイト＋秘紋拡張セクション（秘紋SID6枚）＋音符目標セクション。6つの目標共鳴レベルは、公式ルールで逆算してその値になる最小の音符目標数へ変換されます。独自のレベルバイトは書き込みません。"
+  ],
+  "当前目标协奏等级序列：": [
+    "Current target Harmony level sequence:",
+    "現在の目標共鳴レベル列："
+  ],
+  "所选主位秘纹缺少协奏效果数据（三星秘纹没有协奏），无法达到指定等级": [
+    "The selected main Disc is missing Harmony data (3-star Discs have no Harmony), so the requested levels cannot be reached.",
+    "選択したメイン秘紋には共鳴効果データがありません（3つ星秘紋には共鳴なし）。指定レベルには到達できません。"
+  ],
+  "管理员可设定六个目标协奏等级（1–5），有秘纹预设码会立即更新。顺序固定为：主位1的第一个协奏、主位2的第一个协奏、主位3的第一个协奏、主位1的第二个协奏、主位2的第二个协奏、主位3的第二个协奏。默认 333222；生成时换算为能达到目标的最低音符数量。": [
+    "Admins can set six target Harmony levels (1–5); the with-Disc preset code updates immediately. Fixed order: Main 1 first Harmony, Main 2 first Harmony, Main 3 first Harmony, Main 1 second Harmony, Main 2 second Harmony, Main 3 second Harmony. Default: 333222. They are converted to the minimum note targets that reach those levels.",
+    "管理者は6つの目標共鳴レベル（1～5）を設定できます。秘紋付きコードは即時更新されます。固定順序：メイン1の共鳴1、メイン2の共鳴1、メイン3の共鳴1、メイン1の共鳴2、メイン2の共鳴2、メイン3の共鳴2。既定は333222。生成時、その値に到達する最小の音符目標数へ変換されます。"
+  ],
+  "这六位协奏目标无法同时达到：按所需音符反算实际为 {actual}，请调整等级组合": [
+    "These six Harmony targets cannot all be reached simultaneously: the required notes actually evaluate to {actual}. Adjust the level combination.",
+    "この6つの共鳴目標は同時に達成できません。必要音符から逆算した実際の値は {actual} です。レベルの組み合わせを調整してください。"
+  ]
+}

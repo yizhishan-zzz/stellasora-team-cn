@@ -1,0 +1,18 @@
+{
+  "放大查看：{name}": [
+    "Enlarge image: {name}",
+    "画像を拡大表示：{name}"
+  ],
+  "放大图片": [
+    "Enlarge image",
+    "画像を拡大表示"
+  ],
+  "查看大图": [
+    "Enlarged image preview",
+    "拡大画像プレビュー"
+  ],
+  "关闭大图": [
+    "Close enlarged image",
+    "拡大画像を閉じる"
+  ]
+}

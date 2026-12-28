@@ -1,39 +1,42 @@
-# Cloudflare Pages 缓存与安全策略
+# 星塔旅人 React 线上版 · Cloudflare Pages 缓存与安全策略
 
-# ===== 页面：不缓存，改完刷新即见 =====
-/*.html
+# 带内容哈希的入口、路由分包与样式：一年不可变缓存
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML 每次发布立即生效
+/index.html
   Cache-Control: public, max-age=0, must-revalidate
-/
-  Cache-Control: public, max-age=0, must-revalidate
+/thanks/*
+  Cache-Control: public, max-age=604800
 
-# ===== 脚本与样式：每次校验（避免部署后还跑旧代码）=====
-/assets/js/*
-  Cache-Control: no-cache
-/assets/css/*
-  Cache-Control: no-cache
-
-# ===== 数据文件：允许浏览器/CDN 用 ETag 协商缓存（304），有改动时仍立即重新校验 =====
+# 数据：客户端 Cache Storage 先显示缓存并后台校验；CDN 短缓存 + stale-while-revalidate
+/assets/data/auth.json
+  Cache-Control: no-store
 /assets/data/*
-  Cache-Control: public, max-age=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  CDN-Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
-# ===== 更新日志配图：随时会新增，不缓存（避免坏图被 immutable 缓存 7 天）=====
+# 语言包 URL 带构建版本；未切换语言时不下载，切换后长期命中缓存
+/assets/i18n/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 用户截图 / 头像在 D1 由 /api/image 提供；静态更新配图不做长缓存
 /assets/img/updates/*
   Cache-Control: public, max-age=0, must-revalidate
-
-# ===== 图片与字体：长缓存（体积大，基本不变）=====
-/assets/img/*
-  Cache-Control: public, max-age=604800, immutable
+/assets/img/hd/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400, immutable
+/assets/img/ui/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# ===== SEO 文件：短缓存 =====
 /robots.txt
   Cache-Control: public, max-age=86400
 /sitemap.xml
   Cache-Control: public, max-age=86400
 
-# ===== 安全相关（放最后，不覆盖上面的缓存规则）=====
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN

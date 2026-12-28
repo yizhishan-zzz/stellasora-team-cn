@@ -1,0 +1,502 @@
+{
+  "PNG / JPG / WebP，单张不超过 1.5 MB；上传后图片会直接显示在下方，可编辑图注。": [
+    "PNG / JPG / WebP, up to 1.5 MB each. Uploaded images appear directly below and captions are editable.",
+    "PNG／JPG／WebP、1枚あたり1.5 MB以内。アップロードした画像は下に直接表示され、キャプションを編集できます。"
+  ],
+  "＋ 插入图片": [
+    "＋ Insert image",
+    "＋ 画像を挿入"
+  ],
+  "＋ 新建更新日志": [
+    "＋ New update",
+    "＋ 新規更新ログ"
+  ],
+  "每条日志的日期、正文和配图位置都会保留；图片单张上限 1.5 MB。": [
+    "Each post's date, body and image positions are preserved; images are limited to 1.5 MB each.",
+    "各ログの日付・本文・画像位置を保持します。画像は1枚1.5 MBまでです。"
+  ],
+  "搜索更新日志": [
+    "Search updates",
+    "更新ログを検索"
+  ],
+  "搜索标题 / 正文 / 日期": [
+    "Search title / body / date",
+    "タイトル・本文・日付を検索"
+  ],
+  "筛选更新日志": [
+    "Filter updates",
+    "更新ログを絞り込み"
+  ],
+  "全部日志": [
+    "All posts",
+    "すべてのログ"
+  ],
+  "有配图": [
+    "With images",
+    "画像あり"
+  ],
+  "无配图": [
+    "No images",
+    "画像なし"
+  ],
+  "张配图": [
+    " images",
+    " 枚の画像"
+  ],
+  "编辑更新日志": [
+    "Edit update",
+    "更新ログを編集"
+  ],
+  "删除日志": [
+    "Delete post",
+    "ログを削除"
+  ],
+  "标题": [
+    "Title",
+    "タイトル"
+  ],
+  "日期": [
+    "Date",
+    "日付"
+  ],
+  "正文": [
+    "Body",
+    "本文"
+  ],
+  "写这次更新了什么（空行分段）。光标放在想放图片的位置，然后点击下方「插入正文」。": [
+    "Write what changed (blank lines separate paragraphs). Put the cursor where the image should go, then click “Insert in body” below.",
+    "今回の更新内容を入力します（空行で段落分け）。画像を入れたい位置にカーソルを置き、下の「本文へ挿入」を押してください。"
+  ],
+  "配图": [
+    "Images",
+    "画像"
+  ],
+  "上传中…": [
+    "Uploading…",
+    "アップロード中…"
+  ],
+  "插入正文": [
+    "Insert in body",
+    "本文へ挿入"
+  ],
+  "图注": [
+    "Caption",
+    "キャプション"
+  ],
+  "图注（显示在图片下方）": [
+    "Caption (shown below the image)",
+    "キャプション（画像の下に表示）"
+  ],
+  "更新日志配图": [
+    "Update image",
+    "更新ログ画像"
+  ],
+  "✓ 已放进正文": [
+    "✓ Placed in body",
+    "✓ 本文に配置済み"
+  ],
+  "未放进正文（保存后排在末尾）": [
+    "Not placed in body (added at the end after saving)",
+    "本文に未配置（保存後は末尾に表示）"
+  ],
+  "还没有配图，点击「＋ 插入图片」选择文件。": [
+    "No images yet. Click “＋ Insert image” to choose files.",
+    "画像はまだありません。「＋ 画像を挿入」からファイルを選択してください。"
+  ],
+  "保存日志": [
+    "Save post",
+    "ログを保存"
+  ],
+  "选择左侧日志开始编辑，或新建一条更新日志。": [
+    "Select a post on the left to edit, or create a new update.",
+    "左のログを選んで編集するか、新規更新ログを作成してください。"
+  ],
+  "日期、配图与图注保存后会立即显示在更新日志页。": [
+    "The date, images and captions appear on the Updates page immediately after saving.",
+    "日付・画像・キャプションは保存後すぐ更新ログページに表示されます。"
+  ],
+  "请填写标题": [
+    "Enter a title",
+    "タイトルを入力してください"
+  ],
+  "请选择有效的日期": [
+    "Choose a valid date",
+    "有効な日付を選択してください"
+  ],
+  "已保存更新日志与配图信息": [
+    "Update post and image details saved",
+    "更新ログと画像情報を保存しました"
+  ],
+  "已删除更新日志": [
+    "Update post deleted",
+    "更新ログを削除しました"
+  ],
+  "正在上传 {name}…": [
+    "Uploading {name}…",
+    "{name} をアップロード中…"
+  ],
+  "已上传并插入正文：": [
+    "Uploaded and inserted in body: ",
+    "アップロードして本文へ挿入："
+  ],
+  "；": [
+    "; ",
+    "；"
+  ],
+  "确定删除更新日志「{name}」？": [
+    "Delete update post “{name}”?",
+    "更新ログ「{name}」を削除しますか？"
+  ],
+  "这条日志的标题": [
+    "this post",
+    "このログ"
+  ],
+  "没有选择图片": [
+    "No image selected",
+    "画像が選択されていません"
+  ],
+  "只支持 PNG、JPG、WebP 图片": [
+    "Only PNG, JPG and WebP images are supported",
+    "PNG／JPG／WebP画像のみ対応しています"
+  ],
+  "图片「{name}」超过 1.5 MB（当前 {kb} KB），请先压缩再上传": [
+    "Image “{name}” exceeds 1.5 MB ({kb} KB). Compress it before uploading.",
+    "画像「{name}」は1.5 MBを超えています（現在 {kb} KB）。圧縮してからアップロードしてください。"
+  ],
+  "读取图片失败": [
+    "Failed to read image",
+    "画像の読み取りに失敗しました"
+  ],
+  "图片上传失败": [
+    "Image upload failed",
+    "画像のアップロードに失敗しました"
+  ],
+  "图片上传接口返回格式错误": [
+    "Unexpected image upload response",
+    "画像アップロードAPIの応答形式が不正です"
+  ],
+  "图片超过 1.5 MB（当前 {kb} KB），请压缩后再上传": [
+    "Image exceeds 1.5 MB ({kb} KB). Compress it before uploading.",
+    "画像が1.5 MBを超えています（現在 {kb} KB）。圧縮してからアップロードしてください。"
+  ],
+  "全站数据连接": [
+    "Live stats connection",
+    "全体統計の接続"
+  ],
+  "数据源：": [
+    "Source: ",
+    "データ元："
+  ],
+  "全站统计（/api/stats）": [
+    "Live stats (/api/stats)",
+    "全体統計（/api/stats）"
+  ],
+  "本机记录（未连接全站统计）": [
+    "Local records (not connected to live stats)",
+    "ローカル記録（全体統計未接続）"
+  ],
+  "全站读取失败：": [
+    "Live stats error: ",
+    "全体統計の取得エラー："
+  ],
+  "导出 CSV": [
+    "Export CSV",
+    "CSVをエクスポート"
+  ],
+  "今日访问": [
+    "Visits today",
+    "本日の訪問"
+  ],
+  "今日点击": [
+    "Clicks today",
+    "本日のクリック"
+  ],
+  "累计访问": [
+    "Total visits",
+    "累計訪問"
+  ],
+  "累计点击": [
+    "Total clicks",
+    "累計クリック"
+  ],
+  "访问热力图": [
+    "Visits heatmap",
+    "訪問ヒートマップ"
+  ],
+  "近 4 周": [
+    "Last 4 weeks",
+    "直近4週間"
+  ],
+  "近 3 月": [
+    "Last 3 months",
+    "直近3か月"
+  ],
+  "近半年": [
+    "Last 6 months",
+    "直近半年"
+  ],
+  "近一年": [
+    "Last year",
+    "直近1年"
+  ],
+  "每日访问次数热力图": [
+    "Daily visits heatmap",
+    "日別訪問数ヒートマップ"
+  ],
+  "（北京时间）": [
+    " (Beijing time)",
+    "（北京時間）"
+  ],
+  "少": [
+    "Less",
+    "少"
+  ],
+  "多": [
+    "More",
+    "多"
+  ],
+  "最高": [
+    "Max",
+    "最大"
+  ],
+  "次/天": [
+    " /day",
+    "回/日"
+  ],
+  "{date}：{n} 次访问": [
+    "{date}: {n} visits",
+    "{date}：{n}回訪問"
+  ],
+  "内容热度排行": [
+    "Content popularity",
+    "コンテンツ人気ランキング"
+  ],
+  "点击排行随访问数据累计": [
+    "Click rankings accumulate from visitor activity",
+    "クリックランキングは訪問データから累積されます"
+  ],
+  "页面访问": [
+    "Page visits",
+    "ページ訪問"
+  ],
+  "板块与导航点击": [
+    "Section & navigation clicks",
+    "セクション・ナビクリック"
+  ],
+  "旅人点击 Top 20": [
+    "Character clicks Top 20",
+    "旅人クリック Top 20"
+  ],
+  "秘纹点击 Top 20": [
+    "Disc clicks Top 20",
+    "秘紋クリック Top 20"
+  ],
+  "配队点击 Top 20": [
+    "Team clicks Top 20",
+    "配隊クリック Top 20"
+  ],
+  "还没有数据": [
+    "No data yet",
+    "まだデータがありません"
+  ],
+  "打开详情": [
+    "Open details",
+    "詳細を開く"
+  ],
+  "页面访问排行": [
+    "Page visit ranking",
+    "ページ訪問ランキング"
+  ],
+  "点击排行": [
+    "Click ranking",
+    "クリックランキング"
+  ],
+  "每日访问（日期为北京时间，格式 YYYY-MM-DD）": [
+    "Daily visits (Beijing time, YYYY-MM-DD)",
+    "日別訪問（北京時間、YYYY-MM-DD形式）"
+  ],
+  "访问次数": [
+    "Visits",
+    "訪問数"
+  ],
+  "点击次数": [
+    "Clicks",
+    "クリック数"
+  ],
+  "星塔旅人配队站 · 数据统计": [
+    "Stella Sora Team Builder · Statistics",
+    "星塔旅人配隊ステーション・データ統計"
+  ],
+  "导出时间": [
+    "Exported at",
+    "エクスポート日時"
+  ],
+  "类别": [
+    "Category",
+    "カテゴリ"
+  ],
+  "ID": [
+    "ID",
+    "ID"
+  ],
+  "名称": [
+    "Name",
+    "名称"
+  ],
+  "次数": [
+    "Count",
+    "回数"
+  ],
+  "页面访问：首页、旅人图鉴等": [
+    "Page visits: Home, Character Codex, etc.",
+    "ページ訪問：ホーム、旅人図鑑など"
+  ],
+  "填入 Cloudflare Pages 环境变量 STATS_KEY 才能读取全站 KV 汇总（只保存在本机浏览器）。本地 mock 默认密钥为 local-dev 的 local-stats-key。": [
+    "Enter the Cloudflare Pages environment variable STATS_KEY to read aggregated KV stats (stored only in this browser). The local mock defaults to local-stats-key.",
+    "Cloudflare Pages の環境変数 STATS_KEY を入力すると、KVの集計統計を読み取れます（このブラウザのみ保存）。ローカルモックの既定キーは local-stats-key です。"
+  ],
+  "保存并刷新": [
+    "Save and refresh",
+    "保存して更新"
+  ],
+  "仅管理员可见，请先登录管理员账号。": [
+    "Administrators only. Please sign in as an administrator first.",
+    "管理者のみ閲覧可能です。先に管理者アカウントでログインしてください。"
+  ],
+  "数据统计": [
+    "Statistics",
+    "データ統計"
+  ],
+  "旅人详情": [
+    "Character details",
+    "旅人詳細"
+  ],
+  "秘纹详情": [
+    "Disc details",
+    "秘紋詳細"
+  ],
+  "配队详情": [
+    "Team details",
+    "配隊詳細"
+  ],
+  "板块": [
+    "Section",
+    "セクション"
+  ],
+  "导航": [
+    "Navigation",
+    "ナビ"
+  ],
+  "页面": [
+    "Page",
+    "ページ"
+  ],
+  "旅人": [
+    "Character",
+    "旅人"
+  ],
+  "秘纹": [
+    "Disc",
+    "秘紋"
+  ],
+  "配队": [
+    "Team",
+    "配隊"
+  ],
+  "维护人员致谢": [
+    "Maintainer Thanks",
+    "メンテナンススタッフへの感謝"
+  ],
+  "感谢每一位让这个站点变得更好的伙伴": [
+    "Thanks to everyone who makes this site better",
+    "このサイトをより良くしてくれるすべての仲間へ感謝を"
+  ],
+  "管理员编辑": [
+    "Admin editing",
+    "管理者編集"
+  ],
+  "管理致谢": [
+    "Manage thanks",
+    "感謝を管理"
+  ],
+  "退出编辑": [
+    "Exit editing",
+    "編集を終了"
+  ],
+  "保存致谢": [
+    "Save thanks",
+    "感謝を保存"
+  ],
+  "致谢名单已保存": [
+    "Thanks list saved",
+    "感謝リストを保存しました"
+  ],
+  "维护人员头像列表": [
+    "Maintainer avatars",
+    "メンテナンススタッフのアイコン一覧"
+  ],
+  "点击头像查看维护人员信息": [
+    "Click an avatar to view maintainer details",
+    "アイコンをクリックして詳細を表示"
+  ],
+  "还没有维护人员信息": [
+    "No maintainer information yet",
+    "メンテナンススタッフ情報はまだありません"
+  ],
+  "感谢您的付出。": [
+    "Thank you for your contribution.",
+    "ご貢献に感謝します。"
+  ],
+  "昵称": [
+    "Nickname",
+    "ニックネーム"
+  ],
+  "昵称 / 团队名": [
+    "Nickname / team name",
+    "ニックネーム／チーム名"
+  ],
+  "介绍": [
+    "Introduction",
+    "紹介"
+  ],
+  "负责的工作、贡献或想说的话（300 字以内）": [
+    "Work, contributions or a message (up to 300 characters)",
+    "担当業務・貢献・メッセージ（300文字以内）"
+  ],
+  "头像地址": [
+    "Avatar URL",
+    "アイコンURL"
+  ],
+  "上传头像": [
+    "Upload avatar",
+    "アイコンをアップロード"
+  ],
+  "删除这位维护人员": [
+    "Remove this maintainer",
+    "このメンテナンススタッフを削除"
+  ],
+  "＋ 新增维护人员": [
+    "＋ Add maintainer",
+    "＋ メンテナンススタッフを追加"
+  ],
+  "还没有维护人员，点击「新增维护人员」开始。": [
+    "No maintainers yet. Click “Add maintainer” to start.",
+    "メンテナンススタッフがありません。「メンテナンススタッフを追加」から始めてください。"
+  ],
+  "可编辑头像、昵称、介绍三项。头像支持上传 PNG / JPG / WebP（单张 ≤1.5 MB），也可直接填写站内图片路径。": [
+    "Edit avatar, nickname and introduction. Avatars support PNG / JPG / WebP uploads (up to 1.5 MB each) or an existing site image path.",
+    "アイコン・ニックネーム・紹介文を編集できます。アイコンはPNG／JPG／WebP（1枚1.5 MB以内）のアップロード、またはサイト内画像パスを入力できます。"
+  ],
+  "头像已上传，点击「保存致谢」后生效": [
+    "Avatar uploaded; click “Save thanks” to apply",
+    "アイコンをアップロードしました。「感謝を保存」で反映されます"
+  ],
+  "请填写每位维护人员的昵称": [
+    "Enter a nickname for every maintainer",
+    "すべてのメンテナンススタッフのニックネームを入力してください"
+  ],
+  "关闭详情": [
+    "Close details",
+    "詳細を閉じる"
+  ]
+}

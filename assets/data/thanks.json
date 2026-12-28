@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "m_site_maintainers",
+      "name": "yizhishan-zzz",
+      "intro": "站主，进行配队站的维护工作。随版本更新配队，一般于官方更新一天后更新配队站",
+      "avatar": "/api/image?id=xtlr_20261228151054_a9d009.png"
+    },
+    {
+      "id": "m_stelladb",
+      "name": "Sakurashiyo",
+      "intro": "与2026年12月23日至2026年12月25日为站主提供大量优化思路以及重构网页，包括重构网页ui，多语言支持，编队进d1 sqlite，优化dps计算等等；站主在这里很感谢这位网友的支持与付出。",
+      "avatar": "/api/image?id=xtlr_20261228151228_e5c3cb.png"
+    }
+  ],
+  "updatedAt": "2026-12-28T15:18:39.721Z"
+}

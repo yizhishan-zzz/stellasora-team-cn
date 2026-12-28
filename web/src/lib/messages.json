@@ -1,0 +1,3670 @@
+{
+  "messages": {
+    "普攻周期暂用通用估值": [
+      "Estimated basic attack cycle",
+      "通常攻撃周期は暫定値"
+    ],
+    "已自动采用角色实测周期": [
+      "Measured attack cycle applied",
+      "実測した攻撃周期を自動適用"
+    ],
+    "已使用自定义普攻周期": [
+      "Custom attack cycle applied",
+      "手動の攻撃周期を適用"
+    ],
+    "基础普攻占全队": [
+      "Team DPS from basic attacks",
+      "通常攻撃のチームDPS比率"
+    ],
+    "高级设置：覆盖自动普攻周期": [
+      "Advanced · Override attack cycle",
+      "詳細設定・攻撃周期を上書き"
+    ],
+    "普攻周期": [
+      "Basic attack cycle",
+      "通常攻撃周期"
+    ],
+    "手动设置": [
+      "Custom",
+      "手動設定"
+    ],
+    "实测估计": [
+      "Measured estimate",
+      "実測に基づく推定"
+    ],
+    "通用估值，未实测": [
+      "Unverified fallback",
+      "未計測の仮値"
+    ],
+    "次/秒": [
+      "casts/s",
+      "回/秒"
+    ],
+    "恢复默认周期": [
+      "Reset cycle",
+      "周期をリセット"
+    ],
+    "完整周期（毫秒）": [
+      "Cycle (ms)",
+      "周期（ミリ秒）"
+    ],
+    "周期内普攻次数": [
+      "Attacks per cycle",
+      "周期内の通常攻撃回数"
+    ],
+    "按无攻速加成的完整循环填写，含换弹和收招。一次普攻多段命中只计一次。": [
+      "Include reload and recovery without speed bonuses. Count a multi-hit attack once.",
+      "攻速補正なしで装填と硬直を含めます。多段攻撃は1回と数えます。"
+    ],
+    "配队估算": [
+      "Team estimate",
+      "編成予測"
+    ],
+    "训练木桩": [
+      "Training dummy",
+      "シャロかかし"
+    ],
+    "训练木桩 · 防御 500 · 全属性抗性 250 · 六属性弱点": [
+      "Training dummy · 500 DEF · 250 RES to all elements · Weak to all six elements",
+      "シャロかかし · 防御500 · 全属性耐性250 · 全6属性が弱点"
+    ],
+    "稳态估算，不含社区校准和起步折减。": [
+      "Steady output without community scaling or opening ramp-up.",
+      "定常時の予測値。コミュニティ補正と開幕時の減算は含みません。"
+    ],
+    "分类 DPS ≈ 计算属性 × 每秒倍率 × 增伤与易伤系数 × 暴击期望系数 × 敌方减伤系数": [
+      "DPS by type ≈ scaling stat × multiplier per second × damage and vulnerability factors × expected crit factor × mitigation factor",
+      "種類別DPS ≈ 参照ステータス × 秒間倍率 × 与・被ダメージ補正 × 会心期待倍率 × 敵の軽減係数"
+    ],
+    "先算角色面板。把角色、秘纹、记录等提供的固定数值相加，再乘以百分比加成。多数角色按攻击力计算，部分角色按生命值计算。": [
+      "Add flat stats from the character, discs and record, then apply percentage bonuses. Most characters scale with ATK, some with HP.",
+      "巡遊者・ロスレコ・記録の固定値を合計し、割合補正を適用します。多くは攻撃力、一部はHPを参照します。"
+    ],
+    "再算每秒倍率。多段攻击先合计各段倍率，再乘每秒施放次数。普攻周期包含换弹和收招，技能与绝招按冷却估算。": [
+      "Sum hit multipliers and multiply by casts per second. Attack cycles include reload and recovery. Skills and ultimates use cooldowns.",
+      "各ヒットの倍率合計に毎秒の発動回数を掛けます。通常攻撃は装填と硬直を含み、スキルと必殺技はクールタイムを使います。"
+    ],
+    "{name} 的基础频率为 {casts} 次 ÷ {seconds} 秒 ≈ 每秒 {rate} 次，之后再计入攻速加成。": [
+      "{name}: {casts} attacks ÷ {seconds} s ≈ {rate}/s before speed bonuses.",
+      "{name}の攻速補正前の頻度は{casts}回 ÷ {seconds}秒 ≈ 毎秒{rate}回です。"
+    ],
+    "按伤害类型应用潜能、天赋和协奏。相同增伤项先相加，不同乘区再相乘。例如地伤从 201.5% 增至 206.5%，实际伤害提升约 2.48%。": [
+      "Apply potentials, talents and harmony by damage type. Add bonuses within a category and multiply across categories. Raising Terra damage from 201.5% to 206.5% increases damage by about 2.48%.",
+      "種類ごとに素質・天賦・協奏を適用し、同じ枠は加算、異なる枠は乗算します。地属性が201.5%から206.5%になると実ダメージは約2.48%増えます。"
+    ],
+    "暴击按概率加权。若暴击率为 10%、暴击伤害为 150%，每次普通命中为 1,000，则平均每次伤害为 1,000 × 90% + 1,500 × 10% = 1,050。": [
+      "Weight critical hits by probability. With 10% crit rate, 150% crit damage and a base hit of 1,000, the average is 1,000 × 90% + 1,500 × 10% = 1,050.",
+      "会心率10%、会心ダメージ150%、通常時1,000なら、平均は1,000 × 90% + 1,500 × 10% = 1,050です。"
+    ],
+    "扣除穿透后，分别计算防御和属性抗性系数。破韧时额外乘 1.5。": [
+      "Calculate DEF and RES factors after penetration. Break adds a ×1.5 multiplier.",
+      "貫通を引いて防御・耐性係数を求めます。ブレイク中はさらに1.5倍です。"
+    ],
+    "{name} 当前防御系数 {def} × 抗性系数 {res} ≈ {ratio}。": [
+      "{name}: DEF factor {def} × RES factor {res} ≈ {ratio}.",
+      "{name}の防御係数 {def} × 耐性係数 {res} ≈ {ratio}。"
+    ],
+    "将每位角色的普攻、技能、绝招、印记和召唤物 DPS 相加，得到全队输出。": [
+      "Sum basic attacks, skills, ultimates, marks and summons across the team.",
+      "全員の通常攻撃・スキル・必殺技・印・召喚物のDPSを合計します。"
+    ],
+    "木桩按稳定输出直接乘 60 或 180 秒。游戏面板用累计伤害除以经过整秒并向下取整，开场移动和停手也会计时。": [
+      "Dummy totals use steady DPS × 60 or 180 seconds. The game floors accumulated damage divided by whole elapsed seconds, including movement and idle time.",
+      "かかしでは定常DPSに60秒または180秒を掛けます。ゲームでは移動や待機を含む経過秒数で累計ダメージを割り、小数点以下を切り捨てます。"
+    ],
+    "当前队伍的社区校准系数为 ×{factor}，用于修正全队估算值。": [
+      "The community multiplier for this team is ×{factor}.",
+      "この編成のコミュニティ補正は×{factor}です。"
+    ],
+    "当前 1 分钟伤害约为 {dps} × {time} ≈ {damage}。": [
+      "Estimated one-minute damage: {dps} × {time} ≈ {damage}.",
+      "現在の1分間ダメージは {dps} × {time} ≈ {damage} です。"
+    ],
+    "估算未逐帧模拟走位、能量积累和增益覆盖时间。缺少实测周期的角色暂按每 3 秒一次普攻估算。": [
+      "Movement, energy and buff uptime are not simulated frame by frame. Missing cycle data defaults to one attack every 3 seconds.",
+      "移動、エネルギー、バフ持続時間はフレーム単位で再現していません。未計測の通常攻撃は3秒に1回と仮定します。"
+    ],
+    "每秒发数": [
+      "Shots/s",
+      "発射数/秒"
+    ],
+    "普通单发": [
+      "Non-critical hit",
+      "通常時の単発"
+    ],
+    "暴击单发": [
+      "Critical hit",
+      "会心時の単発"
+    ],
+    "预设码无效或旅人数据不匹配": [
+      "Invalid code or unknown Trekker",
+      "コードまたは巡遊者データが無効です"
+    ],
+    "已导入旅人与潜能，秘纹保持不变": [
+      "Trekkers and potentials imported. Discs unchanged.",
+      "巡遊者と素質を読み込みました。ロスレコは変更されません。"
+    ],
+    "新建配队": [
+      "New team",
+      "新規編成"
+    ],
+    "请选择三名旅人": [
+      "Select three Trekkers",
+      "巡遊者を3人選択してください"
+    ],
+    "选择": [
+      "Select",
+      "選択"
+    ],
+    "原攻略链接": [
+      "Guide URL",
+      "攻略リンク"
+    ],
+    "清空": [
+      "Clear",
+      "クリア"
+    ],
+    "搜索": [
+      "Search",
+      "検索"
+    ],
+    "备份并写入本地": [
+      "Back up and save locally",
+      "バックアップして保存"
+    ],
+    "请选择项目的 assets/data 文件夹": [
+      "Select the project assets/data folder",
+      "assets/data フォルダーを選択してください"
+    ],
+    "文件已变化，请刷新并核对草稿": [
+      "File changed. Refresh and review drafts.",
+      "ファイルが変更されました。更新して確認してください。"
+    ],
+    "已备份并写入，请刷新页面": [
+      "Saved with backup. Refresh the page.",
+      "バックアップして保存しました。再読み込みしてください。"
+    ],
+    "写入失败，请检查目录和权限": [
+      "Cannot save. Check directory and permissions.",
+      "保存先と権限を確認してください。"
+    ],
+    "草稿保存在浏览器中。写入本地前会自动备份。": [
+      "Drafts stay in this browser. Local writes create a backup.",
+      "下書きはブラウザに保存し、書き込み前にバックアップします。"
+    ],
+    "编辑配队": [
+      "Edit team",
+      "編成を編集"
+    ],
+    "编辑日志": [
+      "Edit updates",
+      "更新履歴を編集"
+    ],
+    "仓库设置": [
+      "Repository settings",
+      "リポジトリ設定"
+    ],
+    "分支": [
+      "Branch",
+      "ブランチ"
+    ],
+    "保存设置": [
+      "Save settings",
+      "設定を保存"
+    ],
+    "前往 GitHub 上传": [
+      "Upload on GitHub",
+      "GitHub でアップロード"
+    ],
+    "填写自己的仓库。导出后在 GitHub 上传同名文件，核对差异后提交。": [
+      "Use your own repository. Upload the exported file under the same name on GitHub and review changes before committing.",
+      "自分のリポジトリを指定してください。出力したファイルを同名で GitHub にアップロードし、差分を確認してコミットしてください。"
+    ],
+    "其他窗口已更新草稿，请重新打开编辑台。": [
+      "Drafts changed in another window. Reopen the editor.",
+      "別の画面で変更されました。開き直してください。"
+    ],
+    "原始数据已变化，请重新核对草稿。": [
+      "Source data changed. Review drafts.",
+      "元データが更新されました。下書きを確認してください。"
+    ],
+    "仅看草稿": [
+      "Drafts only",
+      "下書きのみ"
+    ],
+    "选择一条记录开始编辑": [
+      "Select an entry to edit",
+      "編集する項目を選択してください"
+    ],
+    "未保存": [
+      "Unsaved",
+      "未保存"
+    ],
+    "已保存至本机": [
+      "Saved on this device",
+      "この端末に保存しました"
+    ],
+    "关闭": [
+      "Close",
+      "閉じる"
+    ],
+    "日期": [
+      "Date",
+      "日付"
+    ],
+    "正文": [
+      "Body",
+      "本文"
+    ],
+    "标题": [
+      "Title",
+      "タイトル"
+    ],
+    "放弃未保存的修改？": [
+      "Discard unsaved changes?",
+      "未保存の変更を破棄しますか？"
+    ],
+    "标题不能为空": [
+      "A title is required",
+      "タイトルを入力してください"
+    ],
+    "草稿保存失败，请检查浏览器存储。": [
+      "Cannot save draft. Check browser storage.",
+      "下書きを保存できません。ブラウザの保存設定を確認してください。"
+    ],
+    "本地草稿读取失败，请检查浏览器存储。": [
+      "Cannot read local drafts. Check browser storage.",
+      "下書きを読み込めません。ブラウザの保存設定を確認してください。"
+    ],
+    "草稿": [
+      "Draft",
+      "下書き"
+    ],
+    "搜索标题或内容": [
+      "Search title or text",
+      "タイトル・本文を検索"
+    ],
+    "新建日志": [
+      "New entry",
+      "新規作成"
+    ],
+    "保存草稿": [
+      "Save draft",
+      "下書き保存"
+    ],
+    "导出 JSON": [
+      "Export JSON",
+      "JSONをエクスポート"
+    ],
+    "草稿仅保存在此浏览器，导出后需另行发布。": [
+      "Drafts stay in this browser. Publish exported files separately.",
+      "下書きはこのブラウザに保存されます。公開は別途行ってください。"
+    ],
+    "本地编辑台": [
+      "Local editor",
+      "ローカル編集"
+    ],
+    "管理台": [
+      "Manage",
+      "管理"
+    ],
+    "娱乐": [
+      "For fun",
+      "趣味"
+    ],
+    "常用": [
+      "Standard",
+      "定番"
+    ],
+    "环境优选": [
+      "Situational",
+      "環境向け"
+    ],
+    "潜力": [
+      "Potential",
+      "将来性"
+    ],
+    "偏弱": [
+      "Weak",
+      "弱め"
+    ],
+    "跨属强队": [
+      "Cross-element",
+      "属性不問"
+    ],
+    "星塔旅人资讯站": [
+      "Stella Sora Guide",
+      "ステラソラ攻略情報"
+    ],
+    "基础攻击力": [
+      "Base ATK",
+      "基礎攻撃力"
+    ],
+    "{element}元素技能伤害": [
+      "{element} Skill DMG",
+      "{element}属性スキルダメージ"
+    ],
+    "综合参考 DPS": [
+      "Adjusted DPS",
+      "総合参考 DPS"
+    ],
+    "倍率推算 DPS": [
+      "Model DPS",
+      "倍率推算 DPS"
+    ],
+    "社区校准": [
+      "Community factor",
+      "コミュニティ補正"
+    ],
+    "调整仅保存在本机": [
+      "Changes saved locally",
+      "変更はこの端末にのみ保存"
+    ],
+    "默认配队参数": [
+      "Default team settings",
+      "編成の初期設定"
+    ],
+    "调整参数与查看伤害明细": [
+      "Adjust settings and view breakdown",
+      "設定とダメージ内訳を開く"
+    ],
+    "DPS 总览": [
+      "DPS overview",
+      "DPS 一覧"
+    ],
+    "社区校准是对部分队伍的近似修正，仅供比较，实际伤害以游戏为准。": [
+      "Community factors approximate missing effects for some teams. Use these estimates for comparison only.",
+      "一部の編成にはコミュニティ評価による概算補正が入ります。比較用の目安であり、実際のダメージはゲーム内でご確認ください。"
+    ],
+    "无法保存，修改仅在当前页面生效": [
+      "Unable to save. Changes apply to this page only.",
+      "保存できません。変更はこのページでのみ有効です。"
+    ],
+    "自动": [
+      "Auto",
+      "自動"
+    ],
+    "战斗条件": [
+      "Combat conditions",
+      "戦闘条件"
+    ],
+    "首领": [
+      "Boss",
+      "ボス"
+    ],
+    "无额外状态": [
+      "No extra states",
+      "追加状態なし"
+    ],
+    "满条件": [
+      "Full effects",
+      "全条件有効"
+    ],
+    "敌方属性抗性": [
+      "Enemy elemental RES",
+      "敵の属性耐性"
+    ],
+    "敌方生命 %": [
+      "Enemy HP %",
+      "敵の HP %"
+    ],
+    "我方生命 %": [
+      "Team HP %",
+      "味方の HP %"
+    ],
+    "敌人类型": [
+      "Enemy type",
+      "敵の種類"
+    ],
+    "普通": [
+      "Normal",
+      "通常"
+    ],
+    "精英": [
+      "Elite",
+      "エリート"
+    ],
+    "我方护盾": [
+      "Team shield",
+      "味方のシールド"
+    ],
+    "有": [
+      "Yes",
+      "あり"
+    ],
+    "破韧 ×1.5": [
+      "Break ×1.5",
+      "ブレイク ×1.5"
+    ],
+    "敌方护盾": [
+      "Enemy shield",
+      "敵のシールド"
+    ],
+    "计入队伍施加的状态": [
+      "Include team-applied effects",
+      "味方が付与する状態を反映"
+    ],
+    "计入自身状态": [
+      "Include self effects",
+      "自身の状態を反映"
+    ],
+    "按命中时间轴和冷却估算各类倍率，结合面板、潜能、天赋、协奏、暴击、防御与抗性计算。未模拟走位、能量和实际增益覆盖时间。": [
+      "Hit timing and cooldowns determine rates. The model includes stats, potentials, talents, harmony, crits, defense and resistance. Movement, energy and actual buff uptime are not simulated.",
+      "ヒット数とクールタイムから倍率を推算し、ステータス、素質、天賦、ハーモニー、会心、防御、耐性を反映します。移動、エネルギー、実際のバフ持続時間は考慮しません。"
+    ],
+    "前 30 秒从 25% 线性升到满输出，1 分钟和 3 分钟分别按 48.75 秒和 168.75 秒满输出估算。": [
+      "Damage ramps from 25% to 100% over 30 seconds. One and three minutes equal 48.75 and 168.75 seconds at full DPS.",
+      "最初の30秒で25%から100%まで直線的に上昇します。1分と3分のダメージは最大出力の48.75秒分と168.75秒分です。"
+    ],
+    "基础值": [
+      "Base",
+      "基礎値"
+    ],
+    "加成": [
+      "Bonus",
+      "補正"
+    ],
+    "最终值": [
+      "Final",
+      "最終値"
+    ],
+    "抗性": [
+      "RES",
+      "耐性"
+    ],
+    "伤害类型": [
+      "Type",
+      "種類"
+    ],
+    "增伤": [
+      "DMG boost",
+      "ダメージ増加"
+    ],
+    "技能强度": [
+      "Intensity",
+      "スキル強度"
+    ],
+    "全伤倍率": [
+      "DMG multiplier",
+      "総ダメージ倍率"
+    ],
+    "面板与伤害构成": [
+      "Stats and damage breakdown",
+      "ステータスとダメージ内訳"
+    ],
+    "降低等级": [
+      "Lower level",
+      "レベルを下げる"
+    ],
+    "提高等级": [
+      "Raise level",
+      "レベルを上げる"
+    ],
+    "首页": [
+      "Home",
+      "ホーム"
+    ],
+    "旅人": [
+      "Character",
+      "巡遊者"
+    ],
+    "秘纹": [
+      "Disc",
+      "秘紋"
+    ],
+    "配队": [
+      "Team",
+      "編成"
+    ],
+    "统计": [
+      "Stats",
+      "統計"
+    ],
+    "星塔旅人配队一览": [
+      "Stella Sora Teams",
+      "ステラソラ 編成一覧"
+    ],
+    "语言": [
+      "Language",
+      "言語"
+    ],
+    "切换深色模式": [
+      "Switch to dark mode",
+      "ダークモードに切り替え"
+    ],
+    "切换到深色模式": [
+      "Switch to dark mode",
+      "ダークモードに切り替え"
+    ],
+    "切换到浅色模式": [
+      "Switch to light mode",
+      "ライトモードに切り替え"
+    ],
+    "管理员登录": [
+      "Admin sign-in",
+      "管理者ログイン"
+    ],
+    "请输入管理员密码": [
+      "Enter the admin password",
+      "管理者パスワードを入力"
+    ],
+    "密码错误": [
+      "Incorrect password",
+      "パスワードが違います"
+    ],
+    "取消": [
+      "Cancel",
+      "キャンセル"
+    ],
+    "登录": [
+      "Sign in",
+      "ログイン"
+    ],
+    "管理员": [
+      "Admin",
+      "管理者"
+    ],
+    "退出": [
+      "Sign out",
+      "ログアウト"
+    ],
+    "配队方案": [
+      "Team Builds",
+      "編成一覧"
+    ],
+    "搜索旅人": [
+      "Search Trekkers",
+      "巡遊者を検索"
+    ],
+    "输入旅人名字，会自动切到对应元素": [
+      "An exact Trekker name selects their element.",
+      "巡遊者の名前が一致すると、対応する属性に切り替わります。"
+    ],
+    "+ 新建配队": [
+      "+ New team",
+      "+ 編成を作成"
+    ],
+    "共": [
+      "Total:",
+      "全"
+    ],
+    "个配队 · 3 名上场旅人 + 3 主位秘纹 + 3 辅位秘纹": [
+      "teams · 3 Trekkers + 3 main Discs + 3 support Discs",
+      "件の編成 · 巡遊者3人 + メインロスレコ3枚 + サブロスレコ3枚"
+    ],
+    "元素": [
+      "Element",
+      "属性"
+    ],
+    "流派": [
+      "Playstyle",
+      "ビルド"
+    ],
+    "强度": [
+      "Power",
+      "評価"
+    ],
+    "适用场合": [
+      "Use case",
+      "適正"
+    ],
+    "适用": [
+      "Use case",
+      "適正"
+    ],
+    "全部": [
+      "All",
+      "すべて"
+    ],
+    "水": [
+      "Aqua",
+      "水"
+    ],
+    "火": [
+      "Ignis",
+      "火"
+    ],
+    "风": [
+      "Ventus",
+      "風"
+    ],
+    "土": [
+      "Terra",
+      "地"
+    ],
+    "光": [
+      "Lux",
+      "光"
+    ],
+    "暗": [
+      "Umbra",
+      "闇"
+    ],
+    "普攻流": [
+      "Auto Attack",
+      "通常攻撃型"
+    ],
+    "技伤流": [
+      "Skill DMG",
+      "スキル型"
+    ],
+    "绝招流": [
+      "Ultimate",
+      "必殺技型"
+    ],
+    "印记流": [
+      "Mark",
+      "印型"
+    ],
+    "仆从流": [
+      "Minion",
+      "従者型"
+    ],
+    "混伤流": [
+      "Mixed DMG",
+      "ハイブリッド型"
+    ],
+    "力大砖飞，跨属执法": [
+      "Top tier, even off-element",
+      "環境トップ・属性無視"
+    ],
+    "环境优解，对策使用": [
+      "Strong in the right matchup",
+      "環境最適・対策枠"
+    ],
+    "中规中矩，常规配队": [
+      "Solid general-purpose team",
+      "標準・汎用編成"
+    ],
+    "未来可期，静静等待": [
+      "Promising but needs support",
+      "将来性あり（パーツ待ち）"
+    ],
+    "数值过低，时代淘汰": [
+      "Underpowered for current content",
+      "火力不足・型落ち"
+    ],
+    "娱乐配队，仅供参考": [
+      "For fun",
+      "ネタ・ロマン編成"
+    ],
+    "单体环境": [
+      "Single target",
+      "単体戦"
+    ],
+    "群体环境": [
+      "Multiple targets",
+      "複数戦"
+    ],
+    "新手向": [
+      "Beginner-friendly",
+      "初心者向け"
+    ],
+    "没有符合筛选条件的配队": [
+      "No teams match these filters.",
+      "条件に一致する編成がありません。"
+    ],
+    "没有找到包含「{query}」的配队": [
+      "No teams found for “{query}”.",
+      "「{query}」を含む編成が見つかりません。"
+    ],
+    "还没有配队方案，点「新建配队」开始": [
+      "No team builds yet.",
+      "編成はまだありません。「編成を作成」から始めましょう。"
+    ],
+    "潜能总等级": [
+      "Total Potential Level",
+      "素質の合計レベル"
+    ],
+    "✓ 已设置预设码": [
+      "✓ Preset code available",
+      "✓ プリセットコードあり"
+    ],
+    "未设置预设码": [
+      "No preset code",
+      "プリセットコード未設定"
+    ],
+    "暂无预设码": [
+      "No code",
+      "コードなし"
+    ],
+    "复制失败": [
+      "Copy failed",
+      "コピー失敗"
+    ],
+    "复制预设码": [
+      "Copy code",
+      "コードをコピー"
+    ],
+    "✓ 已复制": [
+      "✓ Copied",
+      "✓ コピーしました"
+    ],
+    "查看": [
+      "View",
+      "詳細"
+    ],
+    "编辑": [
+      "Edit",
+      "編集"
+    ],
+    "删除": [
+      "Delete",
+      "削除"
+    ],
+    "推荐配队": [
+      "Recommended team",
+      "おすすめ編成"
+    ],
+    "未命名配队": [
+      "Unnamed team",
+      "名称未設定の編成"
+    ],
+    "未找到该配队": [
+      "Team not found",
+      "編成が見つかりません"
+    ],
+    "返回配队方案": [
+      "Back to team builds",
+      "編成一覧に戻る"
+    ],
+    "预设码": [
+      "Preset code",
+      "プリセットコード"
+    ],
+    "复制": [
+      "Copy",
+      "コピー"
+    ],
+    "队伍简介": [
+      "Overview",
+      "編成解説"
+    ],
+    "暂无简介": [
+      "No overview yet.",
+      "概要はまだありません。"
+    ],
+    "前往原攻略": [
+      "Original guide",
+      "元の攻略へ"
+    ],
+    "前往原攻略（在新标签页打开）": [
+      "Open the original guide in a new tab",
+      "元の攻略記事を新しいタブで開く"
+    ],
+    "上场旅人 & 潜能": [
+      "Trekkers & Potentials",
+      "巡遊者＆素質"
+    ],
+    "先锋": [
+      "Vanguard",
+      "アタッカー"
+    ],
+    "均衡": [
+      "Versatile",
+      "バランサー"
+    ],
+    "辅助": [
+      "Support",
+      "サポーター"
+    ],
+    "选择旅人": [
+      "Select a Trekker",
+      "巡遊者を選択"
+    ],
+    "选择秘纹": [
+      "Select a Disc",
+      "ロスレコを選択"
+    ],
+    "备选": [
+      "Alternates",
+      "代替候補"
+    ],
+    "主位秘纹": [
+      "Main Discs",
+      "メインロスレコ"
+    ],
+    "主位备选秘纹": [
+      "Alternative Main Discs",
+      "メインロスレコ代用候補"
+    ],
+    "辅位秘纹": [
+      "Support Discs",
+      "サブロスレコ"
+    ],
+    "辅位备选秘纹": [
+      "Alternative Support Discs",
+      "サブロスレコ代用候補"
+    ],
+    "（上限 5 个）": [
+      "(up to 5)",
+      "（最大5枚）"
+    ],
+    "队伍标签": [
+      "Team Tags",
+      "編成タグ"
+    ],
+    "暂无标签": [
+      "No tags yet.",
+      "タグはまだありません。"
+    ],
+    "保存": [
+      "Save",
+      "保存"
+    ],
+    "配队名称": [
+      "Team name",
+      "編成名"
+    ],
+    "复制配队": [
+      "Duplicate team",
+      "編成を複製"
+    ],
+    "复制一份这个配队（方便做变种/派生配队）": [
+      "Create a copy of this team",
+      "この編成を複製（派生編成の作成に便利）"
+    ],
+    "删除配队": [
+      "Delete team",
+      "編成を削除"
+    ],
+    "更新日期": [
+      "Updated",
+      "更新日"
+    ],
+    "未设置": [
+      "Not set",
+      "未設定"
+    ],
+    "取消编辑": [
+      "Cancel editing",
+      "編集をキャンセル"
+    ],
+    "一键导入": [
+      "Import",
+      "インポート"
+    ],
+    "一键生成": [
+      "Generate",
+      "生成"
+    ],
+    "粘贴游戏内预设码，或点右侧一键生成": [
+      "Paste a game preset code or generate one",
+      "ゲーム内のコードを貼り付けるか、右側で生成"
+    ],
+    "使用字体：MiSans，MiSansLatin": [
+      "Fonts: MiSans and MiSansLatin",
+      "使用フォント：MiSans、MiSansLatin"
+    ],
+    "金潜能": [
+      "Gold Potential",
+      "金素質"
+    ],
+    "彩潜能": [
+      "Rainbow Potential",
+      "虹素質"
+    ],
+    "核心潜能": [
+      "Core",
+      "コア素質"
+    ],
+    "特有潜能": [
+      "Unique",
+      "固有素質"
+    ],
+    "主控潜能": [
+      "Main",
+      "主力素質"
+    ],
+    "援护潜能": [
+      "Support",
+      "支援素質"
+    ],
+    "点击关闭": [
+      "Tap to close",
+      "タップして閉じる"
+    ],
+    "通用潜能": [
+      "General",
+      "汎用素質"
+    ],
+    "潜能": [
+      "Potentials",
+      "素質"
+    ],
+    "潜能等级": [
+      "Potential Level",
+      "素質レベル"
+    ],
+    "召唤物": [
+      "Minion",
+      "従者"
+    ],
+    "本站为玩家自制的非官方资料整理工具，与游戏官方无任何关联。站内游戏素材（立绘、头像、图标等）版权归原发行商所有，仅用于资料展示，本站不以任何形式盈利，不提供素材下载。如有侵权或不当之处，请联系 3910443008@qq.com，我会立即删除或调整。": [
+      "This is an unofficial fan-made reference site with no affiliation to the game's developers or publisher. Game assets (artwork, portraits, icons and so on) belong to their respective rights holders and are used for reference only. The site makes no profit and offers no asset downloads. For infringement or other concerns, contact 3910443008@qq.com and the content will be removed or corrected promptly.",
+      "当サイトはプレイヤーが作成した非公式の資料サイトであり、ゲーム公式とは一切関係ありません。サイト内のゲーム素材（立ち絵・アイコンなど）の著作権は権利元に帰属し、資料掲載のみを目的としています。営利目的の利用や素材の配布は行っていません。権利侵害などの問題がある場合は 3910443008@qq.com までご連絡ください。速やかに削除・修正いたします。"
+    ],
+    "等级": [
+      "Level",
+      "レベル"
+    ],
+    "主控": [
+      "Main",
+      "主力"
+    ],
+    "援护": [
+      "Support",
+      "支援"
+    ],
+    "主控技": [
+      "Main Skill",
+      "主力スキル"
+    ],
+    "援护技": [
+      "Support Skill",
+      "支援スキル"
+    ],
+    "绝招": [
+      "Ultimate",
+      "必殺技"
+    ],
+    "普攻": [
+      "Auto Attack",
+      "通常攻撃"
+    ],
+    "属性值": [
+      "Stats",
+      "ステータス"
+    ],
+    "纹章": [
+      "Emblems",
+      "徽章"
+    ],
+    "纹章配置": [
+      "Emblem Setup",
+      "徽章構成"
+    ],
+    "不使用纹章（无流派推荐）": [
+      "No emblems (no recommendation for this playstyle)",
+      "徽章なし（このビルドの推奨なし）"
+    ],
+    "不使用纹章（无推荐）": [
+      "No emblems (no recommendation)",
+      "徽章なし（推奨なし）"
+    ],
+    "← 返回秘纹图鉴": [
+      "← Back to Discs",
+      "← ロスレコ図鑑に戻る"
+    ],
+    "← 返回旅人图鉴": [
+      "← Back to Trekkers",
+      "← 巡遊者図鑑に戻る"
+    ],
+    "副位初始音符": [
+      "Starting notes (Support)",
+      "サブ時の初期音符"
+    ],
+    "解锁条件": [
+      "Unlock requirements",
+      "解放条件"
+    ],
+    "Lv.{n}以上": [
+      "Lv.{n}+",
+      "Lv.{n}以上"
+    ],
+    "上一级": [
+      "Previous level",
+      "レベルを下げる"
+    ],
+    "下一级": [
+      "Next level",
+      "レベルを上げる"
+    ],
+    "主效果": [
+      "Melody",
+      "コア効果"
+    ],
+    "协奏效果": [
+      "Harmony effect",
+      "共鳴效果"
+    ],
+    "协奏等级": [
+      "Harmony level",
+      "ハーモニーレベル"
+    ],
+    "秘纹等级": [
+      "Disc level",
+      "ロスレコレベル"
+    ],
+    "秘纹阶数": [
+      "Disc tier",
+      "ロスレコ限界突破"
+    ],
+    "无音符需求": [
+      "No notes required",
+      "音符条件なし"
+    ],
+    "DPS 估算（理论推测）": [
+      "DPS Estimate (theoretical)",
+      "DPS試算（理論値）"
+    ],
+    "按固定输出轴估算 · 不代表实战 · 仅保存在本机": [
+      "Fixed rotation estimate · not real combat · saved in this browser only",
+      "固定ローテ試算 · 実戦値ではありません · このブラウザにのみ保存"
+    ],
+    "稳态 DPS（满层）": [
+      "Steady-state DPS (max stacks)",
+      "定常DPS（最大スタック）"
+    ],
+    "1 分钟伤害期望": [
+      "Expected damage, 1 min",
+      "1分間の期待ダメージ"
+    ],
+    "3 分钟伤害期望": [
+      "Expected damage, 3 min",
+      "3分間の期待ダメージ"
+    ],
+    "推荐秘纹（主属性 / 音符 / 协奏常驻）": [
+      "Recommended Discs (stats / notes / always-on Harmony)",
+      "推奨ロスレコ（ステータス / 音符 / 常時アシスト）"
+    ],
+    "敌方防御（默认 500）": [
+      "Enemy DEF (default 500)",
+      "敵の防御力（初期値500）"
+    ],
+    "恢复队伍默认": [
+      "Reset to team defaults",
+      "編成の初期値に戻す"
+    ],
+    "免责声明：": [
+      "Disclaimer: ",
+      "ご注意："
+    ],
+    "本页所有数值": [
+      "All numbers on this page are ",
+      "このページの数値はすべて"
+    ],
+    "仅为理论推测": [
+      "theoretical estimates",
+      "理論上の試算です"
+    ],
+    "，没有模拟实战中的走位、吃拐、爆发窗口、破韧与 buff 覆盖；": [
+      ". Positioning, buff timing, burst windows, Resilience Break and buff uptime are not simulated; ",
+      "。立ち回り、バフ合わせ、バースト時間、ブレイク、バフの維持率は考慮していません。"
+    ],
+    "实际 DPS 还请玩家自行测试": [
+      "please test real DPS yourself",
+      "実際のDPSはご自身でご確認ください"
+    ],
+    "，本页数字只适合用来大致比较。": [
+      "; use these figures for rough comparison only.",
+      "。数値は大まかな比較にのみご利用ください。"
+    ],
+    "实际 DPS 还请玩家自行测试。": [
+      "Please test real DPS yourself.",
+      "実際のDPSはご自身でご確認ください。"
+    ],
+    "伤害期望是怎么算的？（点开看说明）": [
+      "How is expected damage calculated? (click to expand)",
+      "期待ダメージの計算方法（クリックで展開）"
+    ],
+    "一句话：": [
+      "In short: ",
+      "概要："
+    ],
+    "每个人每秒大约打出「面板 × 每秒技能倍率 × 暴击折算 × 增伤 × 防御系数」，三个人加起来就是全队 DPS。": [
+      "each Trekker deals roughly \"stats × skill multiplier per second × average crit × DMG bonus × DEF factor\" per second; team DPS is the sum of all three.",
+      "各巡遊者の秒間ダメージは、おおよそ「ステータス × 秒間スキル倍率 × 会心期待値 × 与ダメ補正 × 防御係数」です。3人の合計が編成DPSになります。"
+    ],
+    "面板怎么来：": [
+      "Stats: ",
+      "ステータス："
+    ],
+    "取角色 90 级的基础攻击（": [
+      "level 90 base ATK (",
+      "Lv.90の基礎攻撃力（"
+    ],
+    "尘沙（源初）比较特殊，是按生命上限结算，所以用生命代替攻击": [
+      "a Trekker whose damage scales with max HP uses HP instead of ATK",
+      "セイナ(原点)は最大HP参照のため、攻撃力の代わりにHPを使用"
+    ],
+    "）与基础暴击/暴伤，再加上纹章、潜能、天赋、音符、秘纹主属性等加成；攻击类加成先加固定值再乘百分比。具体按当前配队的推荐配置匹配，没推荐技能就按 1 级、纹章留空，可在上面展开修改（只存在本机浏览器）。": [
+      ") and base crit stats, plus Emblems, Potentials, talents, notes and Disc stats. Flat ATK is added before percentages. Settings follow the team's recommendation; without one, skills are level 1 and Emblems are empty. You can change them above (saved in this browser only).",
+      "）と基礎会心値に、徽章・素質・才能・音符・ロスレコのステータスなどを加算します。攻撃力は固定値を加えてから割合を掛けます。設定は編成の推奨に合わせ、推奨がない場合はスキルLv.1・徽章なしとしています。上の欄から変更可能です（このブラウザにのみ保存）。"
+    ],
+    "技能倍率：": [
+      "Skill multipliers: ",
+      "スキル倍率："
+    ],
+    "每个技能按游戏数据里每个伤害类型（普攻 / 技能 / 绝招 / 印记 / 仆从）的倍率相加，并乘上数据里写明的重复次数（如 ×7）。": [
+      "each skill adds up its multipliers per damage type (Auto Attack / Skill / Ultimate / Mark / Minion) from game data, times any listed hit count (such as ×7).",
+      "各スキルは、ゲームデータのダメージ種別（通常攻撃 / スキル / 必殺技 / 印 / 従者）ごとの倍率を合計し、明記されたヒット数（×7など）を掛けています。"
+    ],
+    "释放频率（固定输出轴）：": [
+      "Cast frequency (fixed rotation): ",
+      "スキル回し（固定ローテ）："
+    ],
+    "普攻按每 3 秒打完一套估算；主控技按自身冷却放一次；援护技按自身冷却放一次；绝招按 30 秒一次。也就是默认「技能好了就放、一直站着打」，": [
+      "one Auto Attack string every 3 s; Main and Support Skills on cooldown; Ultimate every 30 s. In other words, skills are used as soon as they are ready while standing still, ",
+      "通常攻撃は3秒で1コンボ、主力・支援スキルはCTごと、必殺技は30秒に1回とします。つまり「撃てるようになったら即撃ち、立ち止まって攻撃し続ける」想定で、"
+    ],
+    "不模拟吃拐、爆发窗口、破韧、走位与卡刀": [
+      "with no buff timing, burst windows, Resilience Break, movement or animation cancelling",
+      "バフ合わせ、バースト時間、ブレイク、移動、モーションキャンセルは考慮しません"
+    ],
+    "按「1 + 暴击率 ×（暴伤 − 1）」折算成平均伤害（暴击率、暴伤按角色面板 + 各类加成，分伤害类型的暴击也各自计算）。": [
+      "Average damage uses \"1 + Crit Rate × (Crit DMG − 1)\", from stats plus bonuses, computed separately for each damage type.",
+      "「1 + 会心率 ×（会心ダメージ − 1）」で平均化します（ステータスと各種補正を合算し、ダメージ種別ごとに計算）。"
+    ],
+    "按伤害类型（普攻/技能/绝招/印记/仆从）的增伤与属性增伤分开相乘，互相是乘法关系；其余还有易伤、全伤倍率等会被叠加。": [
+      "Damage-type bonuses (Auto Attack / Skill / Ultimate / Mark / Minion) and elemental bonuses multiply each other; vulnerability and overall multipliers also apply.",
+      "ダメージ種別（通常攻撃 / スキル / 必殺技 / 印 / 従者）の与ダメ補正と属性ダメ補正は乗算です。被ダメージ増加や全体倍率も反映します。"
+    ],
+    "敌人防御默认 500，减伤系数 = （3000 − 防御）÷（3000 + 4 × 防御），500 时就是 ×0.5；可以在上面改。": [
+      "Enemy DEF defaults to 500. DEF factor = (3000 − DEF) ÷ (3000 + 4 × DEF), which is ×0.5 at 500. You can change it above.",
+      "敵の防御力の初期値は500です。防御係数 =（3000 − 防御力）÷（3000 + 4 × 防御力）で、500なら×0.5です。上の欄で変更できます。"
+    ],
+    "1 分钟 / 3 分钟：": [
+      "1 min / 3 min: ",
+      "1分間 / 3分間："
+    ],
+    "按实测打桩曲线做了简单暖机拟合——前 30 秒从稳态的 25% 慢慢升到 100%，之后按稳态算（1 分钟 ≈ 稳态 DPS × 48.75，3 分钟 ≈ 稳态 DPS × 168.75）。": [
+      "a simple ramp-up fit: damage rises from 25% to 100% of steady state over the first 30 s (1 min ≈ DPS × 48.75, 3 min ≈ DPS × 168.75).",
+      "最初の30秒で定常値の25%から100%まで上がる簡易モデルです（1分間 ≈ 定常DPS × 48.75、3分間 ≈ 定常DPS × 168.75）。"
+    ],
+    "已计入：": [
+      "Included: ",
+      "考慮しているもの："
+    ],
+    "基础面板与暴击、纹章、潜能的逐级加成、天赋、秘纹主属性 / 音符 / 协奏常驻、各类增伤与全伤倍率、易伤、攻速（只作用于普攻循环）。": [
+      "base stats and crit, Emblems, per-level Potential bonuses, talents, Disc stats / notes / always-on Harmony, damage bonuses and multipliers, vulnerability, and Attack Speed (Auto Attack rotation only).",
+      "基礎ステータスと会心、徽章、素質のレベル別補正、才能、ロスレコのステータス / 音符 / 常時アシスト効果、各種与ダメ補正と全体倍率、被ダメージ増加、攻撃速度（通常攻撃のみ）。"
+    ],
+    "没有计入：": [
+      "Not included: ",
+      "考慮していないもの："
+    ],
+    "命座（默认 0 命）、实战走位 / 吃拐 / 爆发与破韧时机、未被数据写明的多次或持续伤害段数、抗性与穿透换算（穿透只做了 250 上限，不再往伤害里折算）、部分潜能与天赋里文字描述很模糊的效果。": [
+      "duplicate upgrades (assumes 0), positioning / buff and burst timing, multi-hit or damage-over-time counts not stated in the data, resistance and penetration conversion (penetration is only capped at 250), and some vaguely worded Potential and talent effects.",
+      "凸（無凸を想定）、立ち回り・バフやバーストのタイミング、データに明記のない多段・継続ダメージの回数、耐性と貫通の換算（貫通は上限250の処理のみ）、説明があいまいな一部の素質・才能効果。"
+    ],
+    "提醒：": [
+      "Note: ",
+      "補足："
+    ],
+    "因此这里的数字": [
+      "These figures are ",
+      "そのため、この数値は"
+    ],
+    "仅供横向参考、不代表真实打桩": [
+      "for side-by-side comparison only, not real training-dummy results",
+      "比較の目安であり、実測値ではありません"
+    ],
+    "；同一套配置可能比实测低或高。": [
+      "; the same setup may test higher or lower.",
+      "。同じ構成でも実測はこれより高くも低くもなります。"
+    ],
+    "技能加点": [
+      "Skill priority",
+      "スキル育成"
+    ],
+    "技能加点仅为推荐加点，可根据自身情况或需求自行调节": [
+      "These skill levels are suggestions; adjust them to your needs.",
+      "スキルレベルはあくまで目安です。状況に合わせて調整してください。"
+    ],
+    "纹章都按最高配置（或极高配置）推荐，可根据自身条件以及培养素材降低配置": [
+      "Emblem recommendations assume a top-end build; scale down to fit your materials.",
+      "徽章は理想構成を想定しています。素材の状況に合わせて妥協してください。"
+    ],
+    "所属": [
+      "Affiliation",
+      "所属"
+    ],
+    "攻击距离": [
+      "Range",
+      "射程"
+    ],
+    "远程": [
+      "Ranged",
+      "遠距離"
+    ],
+    "近战": [
+      "Melee",
+      "近接"
+    ],
+    "基础数值": [
+      "Base stats",
+      "基礎ステータス"
+    ],
+    "技能等级": [
+      "Skill level",
+      "スキルレベル"
+    ],
+    "初始": [
+      "Base",
+      "初期"
+    ],
+    "满级": [
+      "Max",
+      "最大"
+    ],
+    "未加强": [
+      "Not buffed",
+      "未強化"
+    ],
+    "已加强": [
+      "Buffed",
+      "強化済"
+    ],
+    "加强": [
+      "Buffed",
+      "強化"
+    ],
+    "后台": [
+      "Off-field ",
+      "控え"
+    ],
+    "伤害%": [
+      "DMG%",
+      "ダメージ%"
+    ],
+    "攻击%": [
+      "ATK%",
+      "攻撃力%"
+    ],
+    "生命%": [
+      "HP%",
+      "HP%"
+    ],
+    "暴击率": [
+      "Crit Rate",
+      "会心率"
+    ],
+    "暴击伤害": [
+      "Crit DMG",
+      "会心ダメージ"
+    ],
+    "技能伤害": [
+      "Skill DMG",
+      "スキルダメージ"
+    ],
+    "普攻伤害": [
+      "Auto Attack DMG",
+      "通常攻撃ダメージ"
+    ],
+    "绝招伤害": [
+      "Ultimate DMG",
+      "必殺技ダメージ"
+    ],
+    "印记伤害": [
+      "Mark DMG",
+      "印痕ダメージ"
+    ],
+    "仆从伤害": [
+      "Minion DMG",
+      "従者ダメージ"
+    ],
+    "衍生伤害": [
+      "Derivative DMG",
+      "派生物ダメージ"
+    ],
+    "元素伤害": [
+      "Elemental DMG",
+      "属性ダメージ"
+    ],
+    "元素穿透": [
+      "Elemental PEN",
+      "属性貫通"
+    ],
+    "普攻暴击率": [
+      "Auto Attack Crit Rate",
+      "通常攻撃会心率"
+    ],
+    "技能暴击率": [
+      "Skill Crit Rate",
+      "スキル会心率"
+    ],
+    "绝招暴击率": [
+      "Ultimate Crit Rate",
+      "必殺技会心率"
+    ],
+    "印记暴击率": [
+      "Mark Crit Rate",
+      "印会心率"
+    ],
+    "仆从暴击率": [
+      "Minion Crit Rate",
+      "従者会心率"
+    ],
+    "衍生暴击率": [
+      "Derivative Crit Rate",
+      "派生物会心率"
+    ],
+    "充能效率（主控）": [
+      "Charge Efficiency (Main)",
+      "エネルギー回復効率（主力）"
+    ],
+    "充能效率（援护）": [
+      "Charge Efficiency (Support)",
+      "エネルギー回復効率（支援）"
+    ],
+    "主控技等级": [
+      "Main Skill Level",
+      "主力スキルレベル上昇"
+    ],
+    "援护技等级": [
+      "Support Skill Level",
+      "支援スキルレベル上昇"
+    ],
+    "普攻等级": [
+      "Auto Attack Level",
+      "通常攻撃レベル上昇"
+    ],
+    "绝招等级": [
+      "Ultimate Level",
+      "必殺技レベル上昇"
+    ],
+    "土系穿透": [
+      "Terra PEN",
+      "地属性貫通"
+    ],
+    "水元素": [
+      "Aqua",
+      "水属性"
+    ],
+    "火元素": [
+      "Ignis",
+      "火属性"
+    ],
+    "风元素": [
+      "Ventus",
+      "風属性"
+    ],
+    "土元素": [
+      "Terra",
+      "地属性"
+    ],
+    "光元素": [
+      "Lux",
+      "光属性"
+    ],
+    "暗元素": [
+      "Umbra",
+      "闇属性"
+    ],
+    "水元素伤害": [
+      "Aqua DMG",
+      "水属性ダメージ"
+    ],
+    "火元素伤害": [
+      "Ignis DMG",
+      "火属性ダメージ"
+    ],
+    "风元素伤害": [
+      "Ventus DMG",
+      "風属性ダメージ"
+    ],
+    "土元素伤害": [
+      "Terra DMG",
+      "地属性ダメージ"
+    ],
+    "光元素伤害": [
+      "Lux DMG",
+      "光属性ダメージ"
+    ],
+    "暗元素伤害": [
+      "Umbra DMG",
+      "闇属性ダメージ"
+    ],
+    "共鸣": [
+      "Verse",
+      "共鳴"
+    ],
+    "易伤": [
+      "Vulnerability",
+      "被ダメージ増加"
+    ],
+    "充能": [
+      "Charge",
+      "エネルギー回復"
+    ],
+    "技能": [
+      "Skills",
+      "スキル"
+    ],
+    "生命": [
+      "HP",
+      "HP"
+    ],
+    "攻击": [
+      "ATK",
+      "攻撃力"
+    ],
+    "防御": [
+      "DEF",
+      "防御力"
+    ],
+    "印记": [
+      "Mark",
+      "印"
+    ],
+    "减伤": [
+      "DMG Reduction",
+      "ダメージ軽減"
+    ],
+    "护盾": [
+      "Shield",
+      "シールド"
+    ],
+    "属性": [
+      "Element",
+      "属性"
+    ],
+    "查看全部 →": [
+      "View all →",
+      "すべて見る →"
+    ],
+    "星塔旅人 · 配队与图鉴": [
+      "Stella Sora · Teams & Database",
+      "ステラソラ · 編成＆図鑑"
+    ],
+    "快速找到配队方案 · 一键导入预设码": [
+      "Find team builds fast · import preset codes in one click",
+      "編成をすばやく検索 · プリセットコードをワンクリックで取り込み"
+    ],
+    "浏览配队方案": [
+      "Browse team builds",
+      "編成一覧を見る"
+    ],
+    "旅人图鉴": [
+      "Trekkers",
+      "巡遊者図鑑"
+    ],
+    "秘纹图鉴": [
+      "Discs",
+      "ロスレコ図鑑"
+    ],
+    "更新日志": [
+      "Changelog",
+      "更新履歴"
+    ],
+    "配队概览": [
+      "Team Overview",
+      "編成ピックアップ"
+    ],
+    "水队": [
+      "Aqua Teams",
+      "水パ"
+    ],
+    "火队": [
+      "Ignis Teams",
+      "火パ"
+    ],
+    "风队": [
+      "Ventus Teams",
+      "風パ"
+    ],
+    "土队": [
+      "Terra Teams",
+      "地パ"
+    ],
+    "光队": [
+      "Lux Teams",
+      "光パ"
+    ],
+    "暗队": [
+      "Umbra Teams",
+      "闇パ"
+    ],
+    "旅人速览": [
+      "Trekkers today",
+      "今日の巡遊者"
+    ],
+    "配队推荐与预设码": [
+      "Team builds & preset codes",
+      "おすすめ編成＆プリセットコード"
+    ],
+    "名旅人": [
+      "Trekkers",
+      "人"
+    ],
+    "职业": [
+      "Role",
+      "ロール"
+    ],
+    "星级": [
+      "Rarity",
+      "レアリティ"
+    ],
+    "品质": [
+      "Rarity",
+      "レアリティ"
+    ],
+    "音符": [
+      "Notes",
+      "音符"
+    ],
+    "功能": [
+      "Function",
+      "効果"
+    ],
+    "没有符合条件的角色": [
+      "No Trekkers match these filters.",
+      "条件に一致する巡遊者がいません。"
+    ],
+    "没有符合条件的秘纹": [
+      "No Discs match these filters.",
+      "条件に一致するロスレコがありません。"
+    ],
+    "个秘纹 · 凑齐音符触发协奏效果": [
+      "Discs · collect notes to trigger Harmony effects",
+      "枚 · 音符を揃えるとアシスト効果が発動"
+    ],
+    "记录这个站点每次更新的内容 · 共": [
+      "Site update history ·",
+      "サイトの更新内容を記録 · 全"
+    ],
+    "条": [
+      "entries",
+      "件"
+    ],
+    "搜索名称…": [
+      "Search by name…",
+      "名前で検索…"
+    ],
+    "暂无数据": [
+      "No data yet",
+      "データはまだありません"
+    ],
+    "冷却": [
+      "CD",
+      "CT"
+    ],
+    "重试": [
+      "Retry",
+      "再試行"
+    ],
+    "数据加载失败": [
+      "Failed to load data",
+      "データの読み込みに失敗しました"
+    ],
+    "网站维护中": [
+      "Under maintenance",
+      "メンテナンス中"
+    ],
+    "后台辅助": [
+      "Off-field support",
+      "控えサポート"
+    ],
+    "后排辅助": [
+      "Support-slot helper",
+      "支援サポート"
+    ],
+    "主控印记核心": [
+      "Main Mark core",
+      "主力・印コア"
+    ],
+    "后台技伤辅": [
+      "Off-field Skill DMG support",
+      "控え・スキルサポート"
+    ],
+    "后台地伤辅": [
+      "Off-field Terra DMG support",
+      "控え・地属性サポート"
+    ],
+    "主控技伤": [
+      "Main Skill DMG",
+      "主力・スキル型"
+    ],
+    "不推荐培养纹章": [
+      "Emblems not worth investing in",
+      "徽章の育成は非推奨"
+    ],
+    "后排毕业必要纹章": [
+      "Endgame support Emblems",
+      "支援向け理想徽章"
+    ],
+    "主控毕业必要纹章": [
+      "Endgame main Emblems",
+      "主力向け理想徽章"
+    ],
+    "前台辅助（配合枫）": [
+      "On-field support (with Kaede)",
+      "主力サポート（カエデ併用）"
+    ],
+    "后排通用": [
+      "General support slot",
+      "支援汎用"
+    ],
+    "后排援护辅助": [
+      "Support Skill helper",
+      "支援スキルサポート"
+    ],
+    "后排辅助（与枫组队）": [
+      "Support slot (with Kaede)",
+      "支援サポート（カエデ編成）"
+    ],
+    "技伤援护": [
+      "Skill DMG support",
+      "スキル型支援"
+    ],
+    "一般不玩，过渡也不要加点": [
+      "Rarely played; do not invest, even temporarily",
+      "ほぼ使わないため、つなぎでも育成不要"
+    ],
+    "后台技伤": [
+      "Off-field Skill DMG",
+      "控え・スキル型"
+    ],
+    "后台绝招": [
+      "Off-field Ultimate",
+      "控え・必殺技型"
+    ],
+    "无需纹章": [
+      "No Emblems needed",
+      "徽章不要"
+    ],
+    "技伤毕业必要纹章": [
+      "Endgame Skill DMG Emblems",
+      "スキル型の理想徽章"
+    ],
+    "普攻毕业必要纹章": [
+      "Endgame Auto Attack Emblems",
+      "通常攻撃型の理想徽章"
+    ],
+    "后台印记": [
+      "Off-field Mark",
+      "控え・印型"
+    ],
+    "主控通用": [
+      "General main",
+      "主力汎用"
+    ],
+    "后排直伤纹章": [
+      "Support direct-damage Emblems",
+      "支援・直ダメ型徽章"
+    ],
+    "印记流纹章": [
+      "Mark Emblems",
+      "印型の徽章"
+    ],
+    "主控印记": [
+      "Main Mark",
+      "主力・印型"
+    ],
+    "前排增益": [
+      "Front-line buffer",
+      "主力バッファー"
+    ],
+    "主控普攻": [
+      "Main Auto Attack",
+      "主力・通常攻撃型"
+    ],
+    "后排技伤流": [
+      "Support Skill DMG",
+      "支援・スキル型"
+    ],
+    "后排普攻流": [
+      "Support Auto Attack",
+      "支援・通常攻撃型"
+    ],
+    "无法给出纹章推荐": [
+      "No Emblem recommendation",
+      "徽章のおすすめなし"
+    ],
+    "主控技伤dot": [
+      "Main Skill DoT",
+      "主力・スキルDoT型"
+    ],
+    "主控绝招": [
+      "Main Ultimate",
+      "主力・必殺技型"
+    ],
+    "主控绝招流": [
+      "Main Ultimate",
+      "主力・必殺技型"
+    ],
+    "主控技伤流（刚需枫）": [
+      "Main Skill DMG (requires Kaede)",
+      "主力・スキル型（カエデ必須）"
+    ],
+    "跑A流纹章": [
+      "Run-and-attack Emblems",
+      "引き撃ち通常型の徽章"
+    ],
+    "援护普攻": [
+      "Support Auto Attack",
+      "支援・通常攻撃型"
+    ],
+    "绝招纹章": [
+      "Ultimate Emblems",
+      "必殺技型の徽章"
+    ],
+    "普攻纹章": [
+      "Auto Attack Emblems",
+      "通常攻撃型の徽章"
+    ],
+    "后排副c+辅助": [
+      "Sub-DPS and support",
+      "サブアタッカー兼サポート"
+    ],
+    "主控技伤纹章": [
+      "Main Skill DMG Emblems",
+      "主力スキル型の徽章"
+    ],
+    "后台标准32的纹章": [
+      "Standard off-field 3+2 Emblems",
+      "控え向け標準徽章"
+    ],
+    "光尘沙队": [
+      "Lux team",
+      "セイナ(原点)編成"
+    ],
+    "希娅队": [
+      "Shia team",
+      "シア編成"
+    ],
+    "主控技伤（新手可过渡）": [
+      "Main Skill DMG (beginner stopgap)",
+      "主力・スキル型（初心者のつなぎ可）"
+    ],
+    "援护辅助": [
+      "Support Skill helper",
+      "支援サポート"
+    ],
+    "混伤流纹章": [
+      "Mixed DMG Emblems",
+      "ハイブリッド型の徽章"
+    ],
+    "仆从流纹章": [
+      "Minion Emblems",
+      "従者型の徽章"
+    ],
+    "主控仆从流": [
+      "Main Minion",
+      "主力・従者型"
+    ],
+    "主控过渡": [
+      "Main (stopgap)",
+      "主力（つなぎ）"
+    ],
+    "援护仆从流": [
+      "Support Minion",
+      "支援・従者型"
+    ],
+    "援护位": [
+      "Support slot",
+      "支援枠"
+    ],
+    "援护辅助（与枫配队）": [
+      "Support helper (with Kaede)",
+      "支援サポート（カエデ編成）"
+    ],
+    "过渡不要加点": [
+      "Do not invest as a stopgap",
+      "つなぎでの育成は不要"
+    ],
+    "过渡不要加点，枫组队同理": [
+      "Do not invest as a stopgap, including Kaede teams",
+      "つなぎでの育成は不要（カエデ編成も同様）"
+    ],
+    "主控（配合枫）": [
+      "Main (with Kaede)",
+      "主力（カエデ併用）"
+    ],
+    "主控混伤流（技能加绝招）": [
+      "Main mixed DMG (Skill + Ultimate)",
+      "主力・ハイブリッド型（スキル＋必殺技）"
+    ],
+    "主要流派无需加点": [
+      "No points needed for the main build",
+      "主流ビルドでは育成不要"
+    ],
+    "主控辅助": [
+      "Main-slot support",
+      "主力サポート"
+    ],
+    "前台辅助（新手过渡）": [
+      "On-field support (beginner stopgap)",
+      "主力サポート（初心者のつなぎ）"
+    ],
+    "后排副c": [
+      "Sub-DPS",
+      "サブアタッカー"
+    ],
+    "援护辅助位": [
+      "Support helper slot",
+      "支援サポート枠"
+    ],
+    "主控位": [
+      "Main slot",
+      "主力枠"
+    ],
+    "主控技伤流": [
+      "Main Skill DMG",
+      "主力・スキル型"
+    ],
+    "后排c": [
+      "Support-slot DPS",
+      "支援アタッカー"
+    ],
+    "印记（后排）": [
+      "Mark (support slot)",
+      "印（支援）"
+    ],
+    "水援护": [
+      "Aqua support",
+      "水属性支援"
+    ],
+    "主控玩法": [
+      "Main-slot build",
+      "主力運用"
+    ],
+    "后排通用加点": [
+      "General support levels",
+      "支援汎用の育成"
+    ],
+    "技伤": [
+      "Skill DMG",
+      "スキル型"
+    ],
+    "援护技伤": [
+      "Support Skill DMG",
+      "支援・スキル型"
+    ],
+    "已复制": [
+      "Copied",
+      "コピーしました"
+    ],
+    "搜索旅人、队伍名或预设码": [
+      "Search Trekker, team name or code",
+      "巡遊者・編成名・コードで検索"
+    ],
+    "清除筛选": [
+      "Clear filters",
+      "条件をクリア"
+    ],
+    "没有符合条件的结果": [
+      "No matches",
+      "該当するものはありません"
+    ],
+    "队伍": [
+      "Team",
+      "編成"
+    ],
+    "旅人名称": [
+      "Trekker",
+      "巡遊者"
+    ],
+    "主位 / 辅位秘纹": [
+      "Main / support Discs",
+      "メイン / サブロスレコ"
+    ],
+    "总等级": [
+      "Total Lv",
+      "合計Lv"
+    ],
+    "查看全部": [
+      "View all",
+      "すべて見る"
+    ],
+    "无": [
+      "None",
+      "なし"
+    ],
+    "共 {n} 名": [
+      "{n} total",
+      "全{n}人"
+    ],
+    "共 {n} 个": [
+      "{n} total",
+      "全{n}件"
+    ],
+    "当前 {n} / {total}": [
+      "{n} of {total}",
+      "{total}件中{n}件"
+    ],
+    "上场旅人与潜能": [
+      "Trekkers and potentials",
+      "巡遊者と素質"
+    ],
+    "返回": [
+      "Back",
+      "戻る"
+    ],
+    "没有找到这个页面": [
+      "Page not found",
+      "ページが見つかりません"
+    ],
+    "加载中": [
+      "Loading",
+      "読み込み中"
+    ],
+    "深色": [
+      "Dark",
+      "ダーク"
+    ],
+    "浅色": [
+      "Light",
+      "ライト"
+    ],
+    "还没有更新日志": [
+      "No updates yet",
+      "更新履歴はまだありません"
+    ],
+    "已设置预设码": [
+      "Preset code set",
+      "プリセットコード設定済"
+    ],
+    "返回秘纹图鉴": [
+      "Back to Discs",
+      "ロスレコ図鑑に戻る"
+    ],
+    "返回旅人图鉴": [
+      "Back to Trekkers",
+      "巡遊者図鑑に戻る"
+    ],
+    "单人 DPS": [
+      "Solo DPS",
+      "個人DPS"
+    ],
+    "暴击": [
+      "Crit",
+      "会心"
+    ],
+    "主位 {n}": [
+      "Main {n}",
+      "メイン {n}"
+    ],
+    "辅位 {n}": [
+      "Support {n}",
+      "サブ {n}"
+    ],
+    "当前防御区系数：×{n}": [
+      "Current DEF factor: ×{n}",
+      "現在の防御係数：×{n}"
+    ],
+    "生命结算": [
+      "HP scaling",
+      "HP参照"
+    ],
+    "暴击：": [
+      "Crit: ",
+      "会心："
+    ],
+    "增伤：": [
+      "DMG bonuses: ",
+      "与ダメ補正："
+    ],
+    "防御：": [
+      "DEF: ",
+      "防御："
+    ],
+    "调整计算参数": [
+      "Adjust parameters",
+      "計算条件を調整"
+    ],
+    "站内编辑台": [
+      "Site Editor",
+      "サイト内編集台"
+    ],
+    "保存即写入数据源：配队走 D1，图鉴 / 日志走站内数据 API，公开页面即时更新。": [
+      "Saving writes to the data source immediately: teams go to D1; codex and logs go through the site data API; public pages update instantly.",
+      "保存するとデータソースへ即時書き込みます。編成はD1、図鑑・ログはサイト内データAPIへ送信し、公開ページもすぐ更新されます。"
+    ],
+    "管理 API 令牌": [
+      "Admin API token",
+      "管理APIトークン"
+    ],
+    "已配置本机令牌": [
+      "Local token configured",
+      "ローカルトークン設定済み"
+    ],
+    "生产环境 ADMIN_API_TOKEN（仅存本机）": [
+      "Production ADMIN_API_TOKEN (stored locally only)",
+      "本番環境のADMIN_API_TOKEN（この端末のみ保存）"
+    ],
+    "本地 mock 可留空": [
+      "Leave blank for local mock",
+      "ローカルモックでは空欄可"
+    ],
+    "保存令牌": [
+      "Save token",
+      "トークンを保存"
+    ],
+    "Cloudflare Pages 绑定 ADMIN_API_TOKEN 后，写接口要求请求头 X-Admin-Token；此令牌只保存在当前浏览器 localStorage。": [
+      "After binding ADMIN_API_TOKEN in Cloudflare Pages, write APIs require the X-Admin-Token header. This token is stored only in this browser's localStorage.",
+      "Cloudflare Pages に ADMIN_API_TOKEN を設定すると、書き込みAPIは X-Admin-Token ヘッダーを要求します。このトークンは現在のブラウザの localStorage にのみ保存されます。"
+    ],
+    "以下修改保存后立即显示在公开旅人页": [
+      "Saved changes appear immediately on the public character page",
+      "保存した変更は公開キャラクターページにすぐ反映されます"
+    ],
+    "全部旅人": [
+      "All characters",
+      "すべての巡遊者"
+    ],
+    "尚未配置": [
+      "Not configured",
+      "未設定"
+    ],
+    "已有技能加点": [
+      "Has skill builds",
+      "スキル振りあり"
+    ],
+    "已有纹章配置": [
+      "Has Emblem builds",
+      "紋章構成あり"
+    ],
+    "当前": [
+      "Current",
+      "現在"
+    ],
+    "搜索旅人名称 / 属性 / ID": [
+      "Search character name / element / ID",
+      "キャラクター名・属性・IDを検索"
+    ],
+    "筛选旅人图鉴": [
+      "Filter character codex",
+      "巡遊者図鑑を絞り込み"
+    ],
+    "请选择一名旅人开始编辑。": [
+      "Select a character to start editing.",
+      "編集する巡遊者を選択してください。"
+    ],
+    "放弃当前旅人未保存的修改？": [
+      "Discard unsaved changes to this character?",
+      "この巡遊者の未保存の変更を破棄しますか？"
+    ],
+    "编辑内容": [
+      "Edit content",
+      "編集内容"
+    ],
+    "这个词条已经选过了": [
+      "This affix is already selected",
+      "この効果はすでに選択されています"
+    ],
+    "该潜能已经选过了，换个潜能": [
+      "That Potential is already selected; choose another",
+      "その潜在能力はすでに選択済みです。別のものを選んでください"
+    ],
+    "最多 8 套纹章配置": [
+      "Up to 8 Emblem builds",
+      "紋章構成は最大8セット"
+    ],
+    "已把该等级的纹章应用到其它等级": [
+      "Applied this level's Emblems to the other levels",
+      "このレベルの紋章を他のレベルにも適用しました"
+    ],
+    "已应用到其它等级（{n} 个词条在该等级不可用，已跳过）": [
+      "Applied to other levels ({n} affixes unavailable at those levels were skipped)",
+      "他のレベルにも適用しました（そのレベルで利用できない効果 {n} 件はスキップ）"
+    ],
+    "配置 {n} {level}：请补全潜能及 +1/+2/+3 等级": [
+      "Build {n} {level}: complete the Potential and +1/+2/+3 tier",
+      "構成 {n} {level}：潜在能力と +1/+2/+3 レベルを入力してください"
+    ],
+    "配置 {n} {level}：包含未知词条 {id}": [
+      "Build {n} {level}: unknown affix {id}",
+      "構成 {n} {level}：不明な効果 {id} が含まれています"
+    ],
+    "纹章配置已保存，旅人页即时生效": [
+      "Emblem builds saved; applied immediately on the character page",
+      "紋章構成を保存しました。キャラクターページにすぐ反映されます"
+    ],
+    "纹章配置编辑": [
+      "Emblem build editor",
+      "紋章構成編集"
+    ],
+    "＋ 新建配置": [
+      "＋ New build",
+      "＋ 新規構成"
+    ],
+    "复制配置": [
+      "Duplicate build",
+      "構成を複製"
+    ],
+    "应用到其它等级": [
+      "Apply to other levels",
+      "他のレベルに適用"
+    ],
+    "把这一级的词条复制到其它等级（其它等级不可用的词条会跳过）": [
+      "Copy this level's affixes to the other levels (affixes unavailable there are skipped)",
+      "このレベルの効果を他のレベルへコピーします（そのレベルで使えない効果はスキップ）"
+    ],
+    "这一级还没有词条，无法复制到其它等级": [
+      "This level has no affixes to copy",
+      "このレベルにはコピーできる効果がありません"
+    ],
+    "每套含 Lv70 / Lv80 / Lv90，每级最多 4 个词条；同一级普通词条不可重复，潜能可多个但不可同名。": [
+      "Each build has Lv70 / Lv80 / Lv90 with up to 4 affixes per level. Normal affixes cannot repeat within a level; multiple Potentials are allowed if their names differ.",
+      "各構成は Lv70 / Lv80 / Lv90 で、各レベル最大4効果。同じレベルの通常効果は重複不可、潜在能力は複数可ですが同名不可です。"
+    ],
+    "配置名": [
+      "Build name",
+      "構成名"
+    ],
+    "配置名（如：攻流）": [
+      "Build name (e.g. ATK build)",
+      "構成名（例：攻撃型）"
+    ],
+    "配置名（如：普攻流）": [
+      "Build name (e.g. Auto Attack)",
+      "構成名（例：通常攻撃型）"
+    ],
+    "配置说明": [
+      "Build description",
+      "構成の説明"
+    ],
+    "这套纹章的说明（100 字以内）": [
+      "Notes for this Emblem build (up to 100 characters)",
+      "この紋章構成の説明（100文字以内）"
+    ],
+    "选择潜能": [
+      "Select Potential",
+      "潜在能力を選択"
+    ],
+    "潜能加成等级": [
+      "Potential bonus tier",
+      "潜在能力加算レベル"
+    ],
+    "（副本）": [
+      " (copy)",
+      "（コピー）"
+    ],
+    "（已选）": [
+      " (selected)",
+      "（選択済み）"
+    ],
+    "词条": [
+      "Affix",
+      "効果"
+    ],
+    "档位": [
+      "Tier",
+      "段階"
+    ],
+    "保存纹章配置": [
+      "Save Emblem builds",
+      "紋章構成を保存"
+    ],
+    "保存中…": [
+      "Saving…",
+      "保存中…"
+    ],
+    "技能加点编辑": [
+      "Skill build editor",
+      "スキル振り編集"
+    ],
+    "技能加点已保存，旅人页即时生效": [
+      "Skill builds saved; applied immediately on the character page",
+      "スキル振りを保存しました。キャラクターページにすぐ反映されます"
+    ],
+    "＋ 添加流派": [
+      "＋ Add build",
+      "＋ 型を追加"
+    ],
+    "流派名最多 12 字，简介最多 100 字；四个技能等级均为 1–10。": [
+      "Build names up to 12 characters, descriptions up to 100; all four skill levels are 1–10.",
+      "型名は12文字以内、説明は100文字以内。4スキルのレベルはすべて1～10です。"
+    ],
+    "一键设置": [
+      "Quick fill",
+      "一括設定"
+    ],
+    "流派名": [
+      "Build name",
+      "型名"
+    ],
+    "流派名（如：普攻流）": [
+      "Build name (e.g. Auto Attack)",
+      "型名（例：通常攻撃型）"
+    ],
+    "流派简介": [
+      "Build notes",
+      "型の説明"
+    ],
+    "这个流派的简介（100 字以内）": [
+      "Notes for this build (up to 100 characters)",
+      "この型の説明（100文字以内）"
+    ],
+    "＋ 复制流派": [
+      "＋ Duplicate build",
+      "＋ 型を複製"
+    ],
+    "还没有技能加点。点「添加流派」新建，保存后才会写入。": [
+      "No skill builds yet. Click “Add build” and save to write one.",
+      "スキル振りがありません。「型を追加」を押して作成し、保存してください。"
+    ],
+    "保存技能加点": [
+      "Save skill builds",
+      "スキル振りを保存"
+    ],
+    "加点": [
+      "Build",
+      "型"
+    ],
+    "前排": [
+      "Front",
+      "前衛"
+    ],
+    "后排": [
+      "Back",
+      "後衛"
+    ],
+    "数据源：": [
+      "Source: ",
+      "データ元："
+    ],
+    "静态 JSON 兜底（只读）": [
+      "Static JSON fallback (read-only)",
+      "静的JSONフォールバック（読み取り専用）"
+    ],
+    "当前显示静态兜底数据。写入前请确认 Pages Function 与 D1 绑定可用；本地 Vite 使用 SQLite mock。": [
+      "Showing static fallback data. Before writing, make sure the Pages Function and D1 binding are available; local Vite uses the SQLite mock.",
+      "静的フォールバックデータを表示中です。保存前に Pages Function と D1 バインディングが利用可能か確認してください。ローカルViteはSQLiteモックを使用します。"
+    ],
+    "＋ 新建配队": [
+      "＋ New team",
+      "＋ 新規編成"
+    ],
+    "导入 preset JSON 到 D1": [
+      "Import preset JSON into D1",
+      "preset JSONをD1へインポート"
+    ],
+    "搜索配队": [
+      "Search teams",
+      "編成を検索"
+    ],
+    "搜索配队名 / 旅人 / 标签": [
+      "Search team name / character / tags",
+      "編成名・巡遊者・タグを検索"
+    ],
+    "筛选配队": [
+      "Filter teams",
+      "編成を絞り込み"
+    ],
+    "全部配队": [
+      "All teams",
+      "すべての編成"
+    ],
+    "已有预设码": [
+      "Has preset code",
+      "プリセットコードあり"
+    ],
+    "缺少预设码": [
+      "Missing preset code",
+      "プリセットコードなし"
+    ],
+    "已保存到 D1（SQLite）": [
+      "Saved to D1 (SQLite)",
+      "D1（SQLite）に保存しました"
+    ],
+    "已从 D1 删除": [
+      "Deleted from D1",
+      "D1から削除しました"
+    ],
+    "保存到 D1": [
+      "Save to D1",
+      "D1へ保存"
+    ],
+    "保存失败：": [
+      "Save failed: ",
+      "保存に失敗しました："
+    ],
+    "删除失败：": [
+      "Delete failed: ",
+      "削除に失敗しました："
+    ],
+    "导入失败：": [
+      "Import failed: ",
+      "インポートに失敗しました："
+    ],
+    "保存失败": [
+      "Save failed",
+      "保存に失敗しました"
+    ],
+    "导入配队失败": [
+      "Failed to import teams",
+      "編成のインポートに失敗しました"
+    ],
+    "新建配队失败": [
+      "Failed to create team",
+      "編成の作成に失敗しました"
+    ],
+    "保存配队失败": [
+      "Failed to save team",
+      "編成の保存に失敗しました"
+    ],
+    "删除配队失败": [
+      "Failed to delete team",
+      "編成の削除に失敗しました"
+    ],
+    "请选择三名不同的旅人（主控 + 两名援护）": [
+      "Select three different characters (one main + two supports)",
+      "異なる3人の巡遊者を選択してください（メイン1＋援護2）"
+    ],
+    "确定删除配队「{name}」？此操作会立即写入 D1。": [
+      "Delete team “{name}”? This is written to D1 immediately.",
+      "編成「{name}」を削除しますか？この操作はすぐD1へ書き込まれます。"
+    ],
+    "导入 {n} 支配队到 D1（按 id 合并/覆盖）？": [
+      "Import {n} teams into D1 (merge/overwrite by id)?",
+      "{n}件の編成をD1へインポートしますか？（ID単位で統合／上書き）"
+    ],
+    "已导入 {n} 支配队到 D1": [
+      "Imported {n} teams into D1",
+      "{n}件の編成をD1へインポートしました"
+    ],
+    "JSON 中没有 teams 数组": [
+      "The JSON contains no teams array",
+      "JSONにteams配列がありません"
+    ],
+    "保存直接调用 /api/teams（Cloudflare D1 / 本地 SQLite）。": [
+      "Saving calls /api/teams directly (Cloudflare D1 / local SQLite).",
+      "保存は /api/teams を直接呼び出します（Cloudflare D1／ローカルSQLite）。"
+    ],
+    "选择左侧配队开始编辑，或新建一支队伍。": [
+      "Select a team on the left to edit, or create a new one.",
+      "左の編成を選んで編集するか、新しい編成を作成してください。"
+    ],
+    "取消修改": [
+      "Cancel changes",
+      "変更を取消"
+    ],
+    "专注之音": [
+      "Focus Melody",
+      "集中の音"
+    ],
+    "体力之音": [
+      "Stamina Melody",
+      "体力の音"
+    ],
+    "光之音": [
+      "Lux Melody",
+      "光の音"
+    ],
+    "地之音": [
+      "Terra Melody",
+      "地の音"
+    ],
+    "幸运之音": [
+      "Luck Melody",
+      "幸運の音"
+    ],
+    "强攻之音": [
+      "Pummel Melody",
+      "強攻の音"
+    ],
+    "技巧之音": [
+      "Skill Melody",
+      "技巧の音"
+    ],
+    "暗之音": [
+      "Umbra Melody",
+      "闇の音"
+    ],
+    "暴发之音": [
+      "Burst Melody",
+      "バーストの音"
+    ],
+    "水之音": [
+      "Aqua Melody",
+      "水の音"
+    ],
+    "火之音": [
+      "Ignis Melody",
+      "火の音"
+    ],
+    "绝招之音": [
+      "Ultimate Melody",
+      "必殺技の音"
+    ],
+    "风之音": [
+      "Ventus Melody",
+      "風の音"
+    ],
+    "天赋": [
+      "Talents",
+      "天賦"
+    ],
+    "级": [
+      "Lv",
+      "レベル"
+    ],
+    "已生效": [
+      "Active",
+      "発動中"
+    ],
+    "未生效": [
+      "Inactive",
+      "未発動"
+    ],
+    "未激活": [
+      "Not activated",
+      "未解放"
+    ],
+    "无此协奏": [
+      "No Harmony",
+      "共鳴なし"
+    ],
+    "未选择": [
+      "Not selected",
+      "未選択"
+    ],
+    "主位秘纹 · 协奏效果加成": [
+      "Main Discs · Harmony Bonuses",
+      "メイン秘紋・共鳴効果ボーナス"
+    ],
+    "三个主位各有两套独立协奏。自动：只按三张辅位秘纹的初始音符判定是否达到要求；若实战中能获得更多音符，可手动指定 1 级到满级，所选主位秘纹的协奏攻击/增伤/暴伤等加成会直接计入 DPS 与下方伤害明细。": [
+      "Each of the three main Discs has two independent Harmony effects. Auto checks only the initial notes from the three sub Discs. If you expect to collect more notes in battle, choose Lv.1 through max manually: the selected main Disc harmony bonuses (ATK, DMG, Crit DMG, etc.) are included directly in DPS and the breakdown below.",
+      "メイン3枠にはそれぞれ独立した共鳴効果が2つあります。「自動」はサブ3枠の初期音符だけで判定します。実戦でより多くの音符を取得できる場合は Lv.1～最大を手動指定でき、選択したメイン秘紋の共鳴効果（攻撃力・与ダメージ・会心ダメージ等）がDPSと下の内訳に直接加算されます。"
+    ],
+    "主位协奏加成": [
+      "Main Harmony bonuses",
+      "メイン共鳴ボーナス"
+    ],
+    "当前未生效（可在参数中手动指定主位协奏等级）": [
+      "Not active (you can manually set a main Harmony level in the parameters)",
+      "現在は未発動（設定でメイン共鳴レベルを手動指定できます）"
+    ],
+    "敌方": [
+      "Enemy",
+      "敵"
+    ],
+    "天赋 0 级（未计天赋）": [
+      "Talents Lv.0 (not counted)",
+      "天賦 Lv.0（未加算）"
+    ],
+    "天赋条件审计": [
+      "Talent condition audit",
+      "天賦条件の監査"
+    ],
+    "尚未点亮": [
+      "Not unlocked",
+      "未解放"
+    ],
+    "条件未满足": [
+      "Condition not met",
+      "条件未達成"
+    ],
+    "攻击力": [
+      "ATK",
+      "攻撃力"
+    ],
+    "技能暴击伤害": [
+      "Skill Crit DMG",
+      "スキル会心ダメージ"
+    ],
+    "绝招暴击伤害": [
+      "Ultimate Crit DMG",
+      "必殺技会心ダメージ"
+    ],
+    "受到伤害": [
+      "Damage taken",
+      "被ダメージ"
+    ],
+    "伤害降低": [
+      "Damage reduction",
+      "被ダメージ軽減"
+    ],
+    "总加成": [
+      "Total bonus",
+      "合計加成"
+    ],
+    "总加成包含基础装备、潜能力量、全队效果与队员加成": [
+      "Total bonus includes base stats/gear, Potentials, team-wide effects and ally bonuses",
+      "合計加成には基礎装備・潜在能力・全体効果・味方からのバフを含みます"
+    ],
+    "总加成里来自全队/友方的部分，已包含在总加成。）": [
+      "Portion of the total bonus from team-wide/allied effects; already included in Total bonus.",
+      "合計加成のうち全隊・味方由来の分です（合計加成に含まれています）。"
+    ],
+    "总加成里来自队友专门提供的部分，已包含在总加成）": [
+      "Portion of the total bonus provided specifically by allies; already included in Total bonus.",
+      "合計加成のうち味方が専用に付与した分です（合計加成に含まれています）。"
+    ],
+    "全队与音符": [
+      "Team & Notes",
+      "全体・音符"
+    ],
+    "队友加成": [
+      "Ally bonuses",
+      "味方バフ"
+    ],
+    "仆从继承": [
+      "Minion inheritance",
+      "従者継承"
+    ],
+    "仆从类加成的来源拆分，已包含在总加成）": [
+      "Source breakdown for Minion bonuses, already included in Total bonus.",
+      "従者系加成の内訳です（合計加成に含まれています）。"
+    ],
+    "后三项是总加成的来源拆分，用于审计，不重复相加。": [
+      "The last three columns break down the sources of Total bonus for auditing; they are not added again.",
+      "後半3列は合計加成の内訳を示す監査用で、重複加算はしません。"
+    ],
+    "防御穿透": [
+      "DEF PEN",
+      "防御貫通"
+    ],
+    "防御折扣": [
+      "DEF factor",
+      "防御係数"
+    ],
+    "抗性折扣": [
+      "RES factor",
+      "耐性係数"
+    ],
+    "剩余抗性": [
+      "Remaining RES",
+      "残り耐性"
+    ],
+    "总暴伤": [
+      "Total Crit DMG",
+      "合計会心ダメージ"
+    ],
+    "纪录 31 级": [
+      "Record Lv.31",
+      "記録 Lv.31"
+    ],
+    "攻": [
+      "ATK",
+      "攻"
+    ],
+    "血": [
+      "HP",
+      "HP"
+    ],
+    "命座 0": [
+      "Constellation 0",
+      "命座 0"
+    ],
+    "纹章整套计入": [
+      "Full Emblem set included",
+      "紋章フルセット加算"
+    ],
+    "天赋默认 0 级（不计任何天赋效果）。可填 0–50：5 项天赋各 10 级，按顺序点亮；每升 1 级增加对应被动属性，每项天赋达到 1 级即解锁其主动效果，并随该天赋等级线性增强。": [
+      "Talents default to Lv.0 (no talent effects). Enter 0–50: five talents × 10 levels, unlocked in order. Each level grants its passive stat reward; Lv.1 of each talent unlocks its active effect, which scales linearly with that talent's level.",
+      "天賦は既定で Lv.0（天賦効果なし）。0～50を入力できます：5つの天賦×各10レベルを順に解放します。1レベルごとに対応するパッシブ能力が増え、各天賦が Lv.1 に達するとアクティブ効果が解放され、その天賦レベルに比例して強化されます。"
+    ],
+    "默认口径：90 级 · 天赋 0 级不计 · 命座 0 不计 · 整套纹章 9 件全部计入 · 纪录 31 级（+3136 攻 / +29270 血）· 破韧默认关闭。秘纹主属性与音符自动读取六张秘纹，队友拐按作用对象分别结算。": [
+      "Defaults: Lv.90 · Talents Lv.0 not counted · Constellation 0 not counted · full 9-piece Emblem set counted · Record Lv.31 (+3136 ATK / +29270 HP) · Break disabled. Disc stats and Notes are read from all six Discs; ally buffs are applied to each valid recipient.",
+      "既定値：Lv.90・天賦 Lv.0 は未加算・命座0は未加算・紋章9個フルセットを加算・記録 Lv.31（攻撃+3136／HP+29270）・ブレイク無効。秘紋の主能力と音符は6枚から自動取得し、味方バフは対象ごとに適用します。"
+    ],
+    "暴击期望": [
+      "Crit expectation",
+      "会心期待値"
+    ],
+    "类型增伤": [
+      "Type DMG bonus",
+      "タイプ与ダメ"
+    ],
+    "属性增伤": [
+      "Element DMG bonus",
+      "属性与ダメ"
+    ],
+    "通用倍率": [
+      "Global multiplier",
+      "汎用倍率"
+    ],
+    "类型易伤": [
+      "Type vulnerability",
+      "タイプ被ダメ増"
+    ],
+    "属性易伤": [
+      "Element vulnerability",
+      "属性被ダメ増"
+    ],
+    "类型暴伤": [
+      "Type Crit DMG",
+      "タイプ会心ダメージ"
+    ],
+    "每秒倍率": [
+      "Rate per second",
+      "毎秒倍率"
+    ],
+    "默认关闭": [
+      "Off by default",
+      "既定で無効"
+    ],
+    "额外倍率机制": [
+      "Extra multiplier mechanisms",
+      "追加倍率メカニズム"
+    ],
+    "已按上限截断": [
+      "Capped",
+      "上限で切捨て"
+    ],
+    "已应用音符与状态效果": [
+      "Applied Notes & statuses",
+      "適用された音符・状態効果"
+    ],
+    "按攻击力结算": [
+      "Scales with ATK",
+      "攻撃力参照"
+    ],
+    "按生命值结算": [
+      "Scales with HP",
+      "HP参照"
+    ],
+    "总览仅保存队伍级结果；进入配队详情可现场计算各成员贡献。": [
+      "Overview stores team-level results only; open a team to calculate each member's contribution live.",
+      "概要はチーム単位の結果のみ保存します。各メンバーの貢献は編成詳細で計算できます。"
+    ],
+    "按游戏包完整动画估算普攻周期": [
+      "Basic attack cycle estimated from full in-game animation",
+      "ゲーム内の完全アニメーションから通常攻撃周期を推定"
+    ],
+    "游戏包完整动画": [
+      "Full in-game animation",
+      "ゲーム内完全アニメーション"
+    ],
+    "估算未模拟走位、能量积累和增益覆盖时间。缺少角色周期数据时暂按每 3 秒一次普攻估算。仅作参考实际以游戏内为准": [
+      "The estimate does not simulate movement, energy gain or buff uptime. Without a measured cycle, it assumes one basic attack every 3 seconds. For reference only; actual results depend on the game.",
+      "移動・エネルギー蓄積・バフ維持時間はシミュレートしません。周期データがない場合は3秒に1回通常攻撃と仮定します。参考値であり、実際の結果はゲーム内に準じます。"
+    ],
+    "再算每秒倍率。多段攻击先合计各段倍率，再乘每秒施放次数。连招按整套计一次，弹匣武器按每次射击计数并计入换弹时间。完整动画估算不扣除提前衔接的时间。技能与绝招按冷却估算。": [
+      "Then calculate DPS multipliers. Multi-hit attacks sum all hit multipliers before multiplying by casts per second. A full combo counts as one cast; magazine weapons count each shot and include reload time. Full-animation estimates do not subtract animation-cancel time. Skills and Ultimates are estimated from cooldown.",
+      "次に毎秒倍率を計算します。多段攻撃は各段の倍率を合算してから毎秒の使用回数を掛けます。コンボは一連を1回と数え、弾倉武器は1射ごとに数えてリロード時間を含めます。完全アニメーション推定ではキャンセル短縮を差し引きません。スキルと必殺技はクールダウンから推定します。"
+    ],
+    "木桩持续攻击若有明确时长和间隔，按时长除以间隔向上取整，限制变体的最大命中次数。稳定输出直接乘 60 或 180 秒。游戏面板用累计伤害除以经过整秒并向下取整，开场移动和停手也会计时。": [
+      "For sustained training-dummy attacks with a defined duration and interval, duration ÷ interval is rounded up to cap the maximum hits of each variant. Stable output is multiplied directly by 60 or 180 seconds. The in-game panel divides cumulative damage by elapsed whole seconds, rounded down, and also counts opening movement and idle time.",
+      "明確な持続時間と間隔がある木人への継続攻撃は、時間÷間隔を切り上げて各派生の最大ヒット数を制限します。安定出力は60秒または180秒を直接掛けます。ゲーム内パネルは累積ダメージを経過した整数秒で割って切り捨て、開幕の移動や待機時間も計測します。"
+    ],
+    "无法保存 DPS 参数，本次修改仅在当前页面生效": [
+      "Could not save DPS settings; changes apply to this page only",
+      "DPS設定を保存できません。変更はこのページ内でのみ有効です"
+    ],
+    "破韧": [
+      "Break",
+      "ブレイク"
+    ],
+    "PNG / JPG / WebP，单张不超过 1.5 MB；上传后图片会直接显示在下方，可编辑图注。": [
+      "PNG / JPG / WebP, up to 1.5 MB each. Uploaded images appear directly below and captions are editable.",
+      "PNG／JPG／WebP、1枚あたり1.5 MB以内。アップロードした画像は下に直接表示され、キャプションを編集できます。"
+    ],
+    "＋ 插入图片": [
+      "＋ Insert image",
+      "＋ 画像を挿入"
+    ],
+    "＋ 新建更新日志": [
+      "＋ New update",
+      "＋ 新規更新ログ"
+    ],
+    "每条日志的日期、正文和配图位置都会保留；图片单张上限 1.5 MB。": [
+      "Each post's date, body and image positions are preserved; images are limited to 1.5 MB each.",
+      "各ログの日付・本文・画像位置を保持します。画像は1枚1.5 MBまでです。"
+    ],
+    "搜索更新日志": [
+      "Search updates",
+      "更新ログを検索"
+    ],
+    "搜索标题 / 正文 / 日期": [
+      "Search title / body / date",
+      "タイトル・本文・日付を検索"
+    ],
+    "筛选更新日志": [
+      "Filter updates",
+      "更新ログを絞り込み"
+    ],
+    "全部日志": [
+      "All posts",
+      "すべてのログ"
+    ],
+    "有配图": [
+      "With images",
+      "画像あり"
+    ],
+    "无配图": [
+      "No images",
+      "画像なし"
+    ],
+    "张配图": [
+      " images",
+      " 枚の画像"
+    ],
+    "编辑更新日志": [
+      "Edit update",
+      "更新ログを編集"
+    ],
+    "删除日志": [
+      "Delete post",
+      "ログを削除"
+    ],
+    "写这次更新了什么（空行分段）。光标放在想放图片的位置，然后点击下方「插入正文」。": [
+      "Write what changed (blank lines separate paragraphs). Put the cursor where the image should go, then click “Insert in body” below.",
+      "今回の更新内容を入力します（空行で段落分け）。画像を入れたい位置にカーソルを置き、下の「本文へ挿入」を押してください。"
+    ],
+    "配图": [
+      "Images",
+      "画像"
+    ],
+    "上传中…": [
+      "Uploading…",
+      "アップロード中…"
+    ],
+    "插入正文": [
+      "Insert in body",
+      "本文へ挿入"
+    ],
+    "图注": [
+      "Caption",
+      "キャプション"
+    ],
+    "图注（显示在图片下方）": [
+      "Caption (shown below the image)",
+      "キャプション（画像の下に表示）"
+    ],
+    "更新日志配图": [
+      "Update image",
+      "更新ログ画像"
+    ],
+    "✓ 已放进正文": [
+      "✓ Placed in body",
+      "✓ 本文に配置済み"
+    ],
+    "未放进正文（保存后排在末尾）": [
+      "Not placed in body (added at the end after saving)",
+      "本文に未配置（保存後は末尾に表示）"
+    ],
+    "还没有配图，点击「＋ 插入图片」选择文件。": [
+      "No images yet. Click “＋ Insert image” to choose files.",
+      "画像はまだありません。「＋ 画像を挿入」からファイルを選択してください。"
+    ],
+    "保存日志": [
+      "Save post",
+      "ログを保存"
+    ],
+    "选择左侧日志开始编辑，或新建一条更新日志。": [
+      "Select a post on the left to edit, or create a new update.",
+      "左のログを選んで編集するか、新規更新ログを作成してください。"
+    ],
+    "日期、配图与图注保存后会立即显示在更新日志页。": [
+      "The date, images and captions appear on the Updates page immediately after saving.",
+      "日付・画像・キャプションは保存後すぐ更新ログページに表示されます。"
+    ],
+    "请填写标题": [
+      "Enter a title",
+      "タイトルを入力してください"
+    ],
+    "请选择有效的日期": [
+      "Choose a valid date",
+      "有効な日付を選択してください"
+    ],
+    "已保存更新日志与配图信息": [
+      "Update post and image details saved",
+      "更新ログと画像情報を保存しました"
+    ],
+    "已删除更新日志": [
+      "Update post deleted",
+      "更新ログを削除しました"
+    ],
+    "正在上传 {name}…": [
+      "Uploading {name}…",
+      "{name} をアップロード中…"
+    ],
+    "已上传并插入正文：": [
+      "Uploaded and inserted in body: ",
+      "アップロードして本文へ挿入："
+    ],
+    "；": [
+      "; ",
+      "；"
+    ],
+    "确定删除更新日志「{name}」？": [
+      "Delete update post “{name}”?",
+      "更新ログ「{name}」を削除しますか？"
+    ],
+    "这条日志的标题": [
+      "this post",
+      "このログ"
+    ],
+    "没有选择图片": [
+      "No image selected",
+      "画像が選択されていません"
+    ],
+    "只支持 PNG、JPG、WebP 图片": [
+      "Only PNG, JPG and WebP images are supported",
+      "PNG／JPG／WebP画像のみ対応しています"
+    ],
+    "图片「{name}」超过 1.5 MB（当前 {kb} KB），请先压缩再上传": [
+      "Image “{name}” exceeds 1.5 MB ({kb} KB). Compress it before uploading.",
+      "画像「{name}」は1.5 MBを超えています（現在 {kb} KB）。圧縮してからアップロードしてください。"
+    ],
+    "读取图片失败": [
+      "Failed to read image",
+      "画像の読み取りに失敗しました"
+    ],
+    "图片上传失败": [
+      "Image upload failed",
+      "画像のアップロードに失敗しました"
+    ],
+    "图片上传接口返回格式错误": [
+      "Unexpected image upload response",
+      "画像アップロードAPIの応答形式が不正です"
+    ],
+    "图片超过 1.5 MB（当前 {kb} KB），请压缩后再上传": [
+      "Image exceeds 1.5 MB ({kb} KB). Compress it before uploading.",
+      "画像が1.5 MBを超えています（現在 {kb} KB）。圧縮してからアップロードしてください。"
+    ],
+    "全站数据连接": [
+      "Live stats connection",
+      "全体統計の接続"
+    ],
+    "全站统计（/api/stats）": [
+      "Live stats (/api/stats)",
+      "全体統計（/api/stats）"
+    ],
+    "本机记录（未连接全站统计）": [
+      "Local records (not connected to live stats)",
+      "ローカル記録（全体統計未接続）"
+    ],
+    "全站读取失败：": [
+      "Live stats error: ",
+      "全体統計の取得エラー："
+    ],
+    "导出 CSV": [
+      "Export CSV",
+      "CSVをエクスポート"
+    ],
+    "今日访问": [
+      "Visits today",
+      "本日の訪問"
+    ],
+    "今日点击": [
+      "Clicks today",
+      "本日のクリック"
+    ],
+    "累计访问": [
+      "Total visits",
+      "累計訪問"
+    ],
+    "累计点击": [
+      "Total clicks",
+      "累計クリック"
+    ],
+    "访问热力图": [
+      "Visits heatmap",
+      "訪問ヒートマップ"
+    ],
+    "近 4 周": [
+      "Last 4 weeks",
+      "直近4週間"
+    ],
+    "近 3 月": [
+      "Last 3 months",
+      "直近3か月"
+    ],
+    "近半年": [
+      "Last 6 months",
+      "直近半年"
+    ],
+    "近一年": [
+      "Last year",
+      "直近1年"
+    ],
+    "每日访问次数热力图": [
+      "Daily visits heatmap",
+      "日別訪問数ヒートマップ"
+    ],
+    "（北京时间）": [
+      " (Beijing time)",
+      "（北京時間）"
+    ],
+    "少": [
+      "Less",
+      "少"
+    ],
+    "多": [
+      "More",
+      "多"
+    ],
+    "最高": [
+      "Max",
+      "最大"
+    ],
+    "次/天": [
+      " /day",
+      "回/日"
+    ],
+    "{date}：{n} 次访问": [
+      "{date}: {n} visits",
+      "{date}：{n}回訪問"
+    ],
+    "内容热度排行": [
+      "Content popularity",
+      "コンテンツ人気ランキング"
+    ],
+    "点击排行随访问数据累计": [
+      "Click rankings accumulate from visitor activity",
+      "クリックランキングは訪問データから累積されます"
+    ],
+    "页面访问": [
+      "Page visits",
+      "ページ訪問"
+    ],
+    "板块与导航点击": [
+      "Section & navigation clicks",
+      "セクション・ナビクリック"
+    ],
+    "旅人点击 Top 20": [
+      "Character clicks Top 20",
+      "巡遊者クリック Top 20"
+    ],
+    "秘纹点击 Top 20": [
+      "Disc clicks Top 20",
+      "秘紋クリック Top 20"
+    ],
+    "配队点击 Top 20": [
+      "Team clicks Top 20",
+      "編成クリック Top 20"
+    ],
+    "还没有数据": [
+      "No data yet",
+      "まだデータがありません"
+    ],
+    "打开详情": [
+      "Open details",
+      "詳細を開く"
+    ],
+    "页面访问排行": [
+      "Page visit ranking",
+      "ページ訪問ランキング"
+    ],
+    "点击排行": [
+      "Click ranking",
+      "クリックランキング"
+    ],
+    "每日访问（日期为北京时间，格式 YYYY-MM-DD）": [
+      "Daily visits (Beijing time, YYYY-MM-DD)",
+      "日別訪問（北京時間、YYYY-MM-DD形式）"
+    ],
+    "访问次数": [
+      "Visits",
+      "訪問数"
+    ],
+    "点击次数": [
+      "Clicks",
+      "クリック数"
+    ],
+    "星塔旅人配队站 · 数据统计": [
+      "Stella Sora Team Builder · Statistics",
+      "星塔旅人編成ステーション・データ統計"
+    ],
+    "导出时间": [
+      "Exported at",
+      "エクスポート日時"
+    ],
+    "类别": [
+      "Category",
+      "カテゴリ"
+    ],
+    "ID": [
+      "ID",
+      "ID"
+    ],
+    "名称": [
+      "Name",
+      "名称"
+    ],
+    "次数": [
+      "Count",
+      "回数"
+    ],
+    "页面访问：首页、旅人图鉴等": [
+      "Page visits: Home, Character Codex, etc.",
+      "ページ訪問：ホーム、巡遊者図鑑など"
+    ],
+    "填入 Cloudflare Pages 环境变量 STATS_KEY 才能读取全站 KV 汇总（只保存在本机浏览器）。本地 mock 默认密钥为 local-dev 的 local-stats-key。": [
+      "Enter the Cloudflare Pages environment variable STATS_KEY to read aggregated KV stats (stored only in this browser). The local mock defaults to local-stats-key.",
+      "Cloudflare Pages の環境変数 STATS_KEY を入力すると、KVの集計統計を読み取れます（このブラウザのみ保存）。ローカルモックの既定キーは local-stats-key です。"
+    ],
+    "保存并刷新": [
+      "Save and refresh",
+      "保存して更新"
+    ],
+    "仅管理员可见，请先登录管理员账号。": [
+      "Administrators only. Please sign in as an administrator first.",
+      "管理者のみ閲覧可能です。先に管理者アカウントでログインしてください。"
+    ],
+    "数据统计": [
+      "Statistics",
+      "データ統計"
+    ],
+    "旅人详情": [
+      "Character details",
+      "巡遊者詳細"
+    ],
+    "秘纹详情": [
+      "Disc details",
+      "秘紋詳細"
+    ],
+    "配队详情": [
+      "Team details",
+      "編成詳細"
+    ],
+    "板块": [
+      "Section",
+      "セクション"
+    ],
+    "导航": [
+      "Navigation",
+      "ナビ"
+    ],
+    "页面": [
+      "Page",
+      "ページ"
+    ],
+    "维护人员致谢": [
+      "Maintainer Thanks",
+      "メンテナンススタッフへの感謝"
+    ],
+    "感谢每一位让这个站点变得更好的伙伴": [
+      "Thanks to everyone who makes this site better",
+      "このサイトをより良くしてくれるすべての仲間へ感謝を"
+    ],
+    "管理员编辑": [
+      "Admin editing",
+      "管理者編集"
+    ],
+    "管理致谢": [
+      "Manage thanks",
+      "感謝を管理"
+    ],
+    "退出编辑": [
+      "Exit editing",
+      "編集を終了"
+    ],
+    "保存致谢": [
+      "Save thanks",
+      "感謝を保存"
+    ],
+    "致谢名单已保存": [
+      "Thanks list saved",
+      "感謝リストを保存しました"
+    ],
+    "维护人员头像列表": [
+      "Maintainer avatars",
+      "メンテナンススタッフのアイコン一覧"
+    ],
+    "点击头像查看维护人员信息": [
+      "Click an avatar to view maintainer details",
+      "アイコンをクリックして詳細を表示"
+    ],
+    "还没有维护人员信息": [
+      "No maintainer information yet",
+      "メンテナンススタッフ情報はまだありません"
+    ],
+    "感谢您的付出。": [
+      "Thank you for your contribution.",
+      "ご貢献に感謝します。"
+    ],
+    "昵称": [
+      "Nickname",
+      "ニックネーム"
+    ],
+    "昵称 / 团队名": [
+      "Nickname / team name",
+      "ニックネーム／チーム名"
+    ],
+    "介绍": [
+      "Introduction",
+      "紹介"
+    ],
+    "负责的工作、贡献或想说的话（300 字以内）": [
+      "Work, contributions or a message (up to 300 characters)",
+      "担当業務・貢献・メッセージ（300文字以内）"
+    ],
+    "头像地址": [
+      "Avatar URL",
+      "アイコンURL"
+    ],
+    "上传头像": [
+      "Upload avatar",
+      "アイコンをアップロード"
+    ],
+    "删除这位维护人员": [
+      "Remove this maintainer",
+      "このメンテナンススタッフを削除"
+    ],
+    "＋ 新增维护人员": [
+      "＋ Add maintainer",
+      "＋ メンテナンススタッフを追加"
+    ],
+    "还没有维护人员，点击「新增维护人员」开始。": [
+      "No maintainers yet. Click “Add maintainer” to start.",
+      "メンテナンススタッフがありません。「メンテナンススタッフを追加」から始めてください。"
+    ],
+    "可编辑头像、昵称、介绍三项。头像支持上传 PNG / JPG / WebP（单张 ≤1.5 MB），也可直接填写站内图片路径。": [
+      "Edit avatar, nickname and introduction. Avatars support PNG / JPG / WebP uploads (up to 1.5 MB each) or an existing site image path.",
+      "アイコン・ニックネーム・紹介文を編集できます。アイコンはPNG／JPG／WebP（1枚1.5 MB以内）のアップロード、またはサイト内画像パスを入力できます。"
+    ],
+    "头像已上传，点击「保存致谢」后生效": [
+      "Avatar uploaded; click “Save thanks” to apply",
+      "アイコンをアップロードしました。「感謝を保存」で反映されます"
+    ],
+    "请填写每位维护人员的昵称": [
+      "Enter a nickname for every maintainer",
+      "すべてのメンテナンススタッフのニックネームを入力してください"
+    ],
+    "关闭详情": [
+      "Close details",
+      "詳細を閉じる"
+    ],
+    "主导航": [
+      "Main navigation",
+      "メインナビゲーション"
+    ],
+    "拖动等级条查看各等级数值；Lv.10、20…80 的突破加值已自动并入对应等级及之后的数值。": [
+      "Drag the level bar to view stats at each level. Ascension bonuses at Lv.10, 20 … 80 are merged automatically into that level and all following levels.",
+      "レベルバーをドラッグして各レベルの数値を確認できます。Lv.10、20…80 の突破ボーナスはそのレベル以降の数値に自動で加算されています。"
+    ],
+    "截至当前等级已累计突破加值（共 {n} 次）：生命 +{hp} · 攻击 +{atk} · 防御 +{def}": [
+      "Ascension bonuses accumulated up to this level ({n} times): HP +{hp} · ATK +{atk} · DEF +{def}",
+      "このレベルまでに累計した突破ボーナス（{n}回）：HP +{hp}・攻撃 +{atk}・防御 +{def}"
+    ],
+    "当前等级的无突破基础：生命 {hp} · 攻击 {atk} · 防御 {def}，与已累计的突破加值合计即为上方当前等级数值。": [
+      "Base stats at this level without ascension: HP {hp} · ATK {atk} · DEF {def}. Adding the accumulated ascension bonuses above gives the current stats.",
+      "このレベルの突破なし基礎値：HP {hp}・攻撃 {atk}・防御 {def}。上記の累計突破ボーナスを足すと現在レベルの数値になります。"
+    ],
+    "尚未到达突破等级；继续拖动等级条到 Lv.10、20…80 时会自动计入每次突破加值。": [
+      "No ascension reached yet. Drag the level bar to Lv.10, 20 … 80 to include each ascension bonus automatically.",
+      "まだ突破レベルに達していません。レベルバーを Lv.10、20…80 まで動かすと突破ボーナスが自動で加算されます。"
+    ],
+    "仅展示满级最终面板；八次突破的加值已并入 Lv.90 最终数值。": [
+      "Only the final max-level stats are shown; all eight ascension bonuses are included in the Lv.90 values.",
+      "最大レベルの最終ステータスのみ表示します。8回分の突破ボーナスは Lv.90 の数値に含まれています。"
+    ],
+    "突破累计加值": [
+      "Accumulated ascension bonuses",
+      "累計突破ボーナス"
+    ],
+    "突破等级": [
+      "Ascension level",
+      "突破レベル"
+    ],
+    "查看每次突破的具体加值": [
+      "View the bonus from each ascension",
+      "各突破の具体的なボーナスを表示"
+    ],
+    "生命 +": [
+      "HP +",
+      "HP +"
+    ],
+    "· 攻击 +": [
+      " · ATK +",
+      "・攻撃 +"
+    ],
+    "· 防御 +": [
+      " · DEF +",
+      "・防御 +"
+    ],
+    "无突破 Lv.90 基础：生命": [
+      "Base Lv.90 without ascension: HP",
+      "突破なし Lv.90 基礎：HP"
+    ],
+    "· 攻击": [
+      " · ATK",
+      "・攻撃"
+    ],
+    "· 防御": [
+      " · DEF",
+      "・防御"
+    ],
+    "（Lv.10–80，共": [
+      " (Lv.10–80, total",
+      "（Lv.10～80、合計"
+    ],
+    "次）：": [
+      "times): ",
+      "回）："
+    ],
+    "基础": [
+      "Basic",
+      "基本"
+    ],
+    "大基础": [
+      "Major Basic",
+      "大基本"
+    ],
+    "伤害": [
+      "Damage",
+      "ダメージ"
+    ],
+    "特殊": [
+      "Special",
+      "特殊"
+    ],
+    "其他": [
+      "Other",
+      "その他"
+    ],
+    "通用": [
+      "General",
+      "汎用"
+    ],
+    "前排特有": [
+      "Main-exclusive",
+      "主力固有"
+    ],
+    "后排特有": [
+      "Support-exclusive",
+      "支援固有"
+    ],
+    "核心": [
+      "Core",
+      "コア"
+    ],
+    "配置": [
+      "Build",
+      "構成"
+    ],
+    "队": [
+      "Team",
+      "編成"
+    ],
+    "生效": [
+      "Active",
+      "適用"
+    ],
+    "前排核心": [
+      "Main Core",
+      "主力コア"
+    ],
+    "后排核心": [
+      "Support Core",
+      "支援コア"
+    ],
+    "前排特有潜能": [
+      "Main-exclusive Potential",
+      "主力固有潜在能力"
+    ],
+    "后排特有潜能": [
+      "Support-exclusive Potential",
+      "支援固有潜在能力"
+    ],
+    "特有": [
+      "Exclusive",
+      "固有"
+    ],
+    "请求失败": [
+      "Request failed",
+      "リクエスト失敗"
+    ],
+    "{fallback}（HTTP {status}）": [
+      "{fallback} (HTTP {status})",
+      "{fallback}（HTTP {status}）"
+    ],
+    "请求失败（HTTP {status}）": [
+      "Request failed (HTTP {status})",
+      "リクエスト失敗（HTTP {status}）"
+    ],
+    "D1 尚未导入种子数据": [
+      "D1 has not imported seed data yet",
+      "D1にシードデータが未投入です"
+    ],
+    "D1 返回格式错误": [
+      "Invalid D1 response format",
+      "D1の応答形式が不正です"
+    ],
+    "读取 D1 配队失败，静态兜底也失败": [
+      "Failed to read D1 teams and the static fallback also failed",
+      "D1の編成読込と静的フォールバックの両方に失敗しました"
+    ],
+    "数据格式错误": [
+      "Invalid data format",
+      "データ形式が不正です"
+    ],
+    "卡片飞入/飞出失败，执行普通导航": [
+      "Card fly transition failed; using normal navigation",
+      "カードのフライ遷移に失敗したため通常遷移します"
+    ],
+    "模块转场失败，执行普通导航": [
+      "Module transition failed; using normal navigation",
+      "モジュール遷移に失敗したため通常遷移します"
+    ],
+    "转场数据预热失败，不影响普通导航": [
+      "Route prefetch for transition failed; normal navigation is unaffected",
+      "遷移用データの先読みに失敗しましたが通常遷移には影響しません"
+    ],
+    "可选数据加载失败，暂不展示相关内容": [
+      "Optional data failed to load; related content is hidden for now",
+      "任意データの読込に失敗したため関連内容を非表示にしています"
+    ],
+    "后台刷新数据失败，继续使用本地缓存": [
+      "Background refresh failed; continuing with cached data",
+      "バックグラウンド更新に失敗したためキャッシュを引き続き使用します"
+    ],
+    "无法读取本机配队参数，改用默认方案": [
+      "Could not read local team settings; using defaults",
+      "ローカル編成設定を読み込めないため既定値を使用します"
+    ],
+    "本机 DPS 配置格式错误": [
+      "Invalid local DPS settings format",
+      "ローカルDPS設定の形式が不正です"
+    ],
+    "本机配队参数格式错误": [
+      "Invalid local team settings format",
+      "ローカル編成設定の形式が不正です"
+    ],
+    "更新日志存在重复 id：": [
+      "Duplicate update id: ",
+      "更新ログに重複IDがあります："
+    ],
+    "翻译加载失败，相关内容使用中文": [
+      "Translation failed to load; showing Chinese for affected content",
+      "翻訳の読込に失敗したため該当内容は中国語で表示します"
+    ],
+    "翻译词典格式错误": [
+      "Invalid translation dictionary format",
+      "翻訳辞書の形式が不正です"
+    ],
+    "图片「": [
+      "Image “",
+      "画像「"
+    ],
+    "」超过 1.5 MB（当前": [
+      "” exceeds 1.5 MB (currently ",
+      "」は1.5 MBを超えています（現在"
+    ],
+    "KB），请先压缩再上传": [
+      " KB). Compress it before uploading.",
+      " KB）。圧縮してからアップロードしてください。"
+    ],
+    "三个主位各有两套独立协奏。自动：只按三张辅位秘纹的初始音符判定，并只计常驻词条；若实战中能获得更多音符或触发增益，可手动指定 1 级到满级，所选主位秘纹的全部协奏加成（含触发/叠层型词条）都会直接计入 DPS 与下方伤害明细。": [
+      "Each of the three main Discs has two independent Harmony effects. Auto checks only the initial Notes from the three sub Discs and counts always-on effects. If you can gain more Notes or trigger buffs in battle, choose Lv.1 through max manually: all Harmony bonuses of the chosen main Disc — including trigger and stacking effects — are included directly in DPS and the breakdown below.",
+      "メイン3枠にはそれぞれ独立した共鳴効果が2つあります。「自動」はサブ3枠の初期音符だけで判定し、常時効果のみを加算します。実戦でより多くの音符や発動型バフを得られる場合は Lv.1～最大を手動指定できます。選択したメイン秘紋の共鳴ボーナスは、発動・スタック型の効果も含めてすべてDPSと下の内訳に直接加算されます。"
+    ],
+    "{name}：{dps} DPS（{percent}%）": [
+      "{name}: {dps} DPS ({percent}%)",
+      "{name}：{dps} DPS（{percent}%）"
+    ],
+    "{n}星": [
+      "{n} stars",
+      "星{n}"
+    ],
+    "星塔旅人统计_{date}.csv": [
+      "StellaSora_Stats_{date}.csv",
+      "星塔旅人統計_{date}.csv"
+    ],
+    "次访问": [
+      " visits",
+      "回訪問"
+    ],
+    "主旋律效果": [
+      "Main Melody effect",
+      "主旋律効果"
+    ],
+    "召唤物伤害": [
+      "Minion DMG",
+      "従者ダメージ"
+    ],
+    "所有伤害提升": [
+      "All DMG bonus",
+      "全ダメージ増加"
+    ],
+    "普攻暴击伤害": [
+      "Auto Attack Crit DMG",
+      "通常攻撃会心ダメージ"
+    ],
+    "文本模型估算": [
+      "Text-model estimate",
+      "テキストモデル推定"
+    ],
+    "Maygi 覆盖率估算": [
+      "Maygi uptime estimate",
+      "Maygi稼働率推定"
+    ],
+    "Maygi 参考值": [
+      "Maygi reference",
+      "Maygi参考値"
+    ],
+    "潜能文本触发估算": [
+      "Potential text trigger estimate",
+      "潜在能力テキスト発動推定"
+    ],
+    "低置信度": [
+      "Low confidence",
+      "信頼度：低"
+    ],
+    "中等置信度": [
+      "Medium confidence",
+      "信頼度：中"
+    ],
+    "高置信度": [
+      "High confidence",
+      "信頼度：高"
+    ],
+    "印记触发参考（Maygi markProcRate）": [
+      "Mark trigger reference (Maygi markProcRate)",
+      "印痕発動参考（Maygi markProcRate）"
+    ],
+    "镜影流锋（普攻镜影）": [
+      "Mirrorblade Flurry (Basic Attack Mirror)",
+      "鏡影流鋒（通常攻撃鏡影）"
+    ],
+    "印记触发（潜能明确来源）": [
+      "Mark trigger (explicit Potential source)",
+      "印痕発動（潜在能力の明示ソース）"
+    ],
+    "暗夜行路": [
+      "Night Journey",
+      "闇夜の道行き"
+    ],
+    "{element}系穿透": [
+      "{element} Penetration",
+      "{element}貫通"
+    ],
+    "{element}系伤害": [
+      "{element} DMG",
+      "{element}与ダメージ"
+    ],
+    "默认口径：90 级 · 天赋 0 档不计 · 命座 0 不计 · 整套纹章 9 件全部计入 · 纪录 31 级（+3136 攻 / +29270 血）· 破韧默认关闭。秘纹主属性与音符自动读取六张秘纹，队友拐按作用对象分别结算。": [
+      "Defaults: Lv.90 · Talent Tier 0 excluded · Dupe 0 excluded · Full 9-piece Emblem set included · Record Lv.31 (+3136 ATK / +29270 HP) · Break disabled. Main stats and Notes are read from all six Discs; teammate buffs are attributed by their target scope.",
+      "既定条件：Lv.90・天賦グレード0は不算・命座0は不算・徽章9点セットすべて加算・記録Lv.31（攻撃+3136／HP+29270）・破靭は既定で無効。秘紋のメインステータスと音符は6枚から自動読込し、味方バフは適用対象ごとに計算します。"
+    ],
+    "{n} 档": [
+      "Tier {n}",
+      "グレード{n}"
+    ],
+    "天赋 {n} 档": [
+      "Talent Tier {n}",
+      "天賦グレード{n}"
+    ],
+    "天赋按旅人独立选择 0–5 档，默认 0 档不计任何天赋效果。每提升 1 档，按顺序完整点亮 1 项天赋：立即获得该项的主动效果及 10 个被动节点（基础攻防血、攻击%、属性伤、技能/绝招伤害等）。": [
+      "Talent tier is chosen independently for each traveler from 0 to 5; Tier 0 is the default and includes no talent effects. Each tier fully unlocks one talent in order: its active effect and all 10 passive nodes (base ATK/DEF/HP, ATK%, elemental DMG, Skill/Ultimate DMG and more) take effect immediately.",
+      "天賦グレードは巡遊者ごとに0～5から独立して選択し、既定のグレード0では天賦効果を一切加算しません。1グレード上げるごとに天賦1つが順番に完全解放され、アクティブ効果と10個のパッシブノード（基礎攻撃・防御・HP、攻撃%、属性ダメージ、スキル／奥義ダメージなど）が即座に適用されます。"
+    ],
+    "三个主位各有两套独立协奏，且只计入该主位对应旅人自己的伤害，不共享给队友。自动：只按三张辅位秘纹的初始音符判定并只计常驻词条；若实战中能获得更多音符或触发增益，可手动指定 1 级到满级，该主位对应旅人的全部协奏加成（含触发/叠层型词条）都会直接计入其个人 DPS。": [
+      "Each main Disc has two independent Harmony effects, applied only to that slot's own traveler and never shared with teammates. Auto checks only the initial Notes from the three sub Discs and counts always-on effects. If more Notes or triggered buffs are available in battle, set Lv.1 through max manually: every Harmony bonus for that Disc's traveler, including trigger and stacking effects, is added directly to that traveler's DPS.",
+      "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあり、その枠に対応する巡遊者自身のダメージにのみ適用され、味方には共有されません。自動ではサブ3枠の初期音符だけを判定し、常時効果のみを加算します。実戦でより多くの音符や発動型バフを得られる場合はLv.1～最大を手動指定でき、その枠の巡遊者の共鳴ボーナスは発動・スタック型も含めて本人のDPSに直接加算されます。"
+    ],
+    "已点亮": [
+      "Unlocked",
+      "解放済み"
+    ],
+    "未点亮": [
+      "Locked",
+      "未解放"
+    ],
+    "天赋 0 档（未计天赋）": [
+      "Talent Tier 0 (no talents counted)",
+      "天賦グレード0（天賦不算）"
+    ],
+    "该类型暴击率": [
+      "Crit rate for this type",
+      "この種別の会心率"
+    ],
+    "该类型额外暴伤": [
+      "Extra Crit DMG for this type",
+      "この種別の追加会心ダメージ"
+    ],
+    "加强状态": [
+      "Strengthened status",
+      "強化状態"
+    ],
+    "已设为已加强，公开图鉴与详情立即生效": [
+      "Marked as buffed. The public codex and character details update immediately.",
+      "強化済みに設定しました。公開図鑑と詳細に即時反映されます。"
+    ],
+    "已设为未加强，公开图鉴与详情立即生效": [
+      "Marked as not buffed. The public codex and character details update immediately.",
+      "未強化に設定しました。公開図鑑と詳細に即時反映されます。"
+    ],
+    "点击切换加强状态，保存后公开图鉴与详情立即生效": [
+      "Click to toggle strengthened status; public filters and details update after saving.",
+      "クリックで強化状態を切替。保存後、公開図鑑と詳細に即時反映されます。"
+    ],
+    "三个主位各有两套独立协奏，主旋律与主位协奏在没有特殊说明时都是给全队的效益，按文本描述作用于全队或指定的元素、职业、站位等对象；只有明确写「自身」的词条才仅归该主位对应的旅人。自动：只按三张辅位秘纹的初始音符判定并只计常驻词条；若实战中能获得更多音符或触发增益，可手动指定 1 级到满级，全部已解析的协奏加成（含触发/叠层型词条）都会计入符合对象的面板与 DPS。": [
+      "Each main Disc has two independent Harmony effects. Unless specially stated, both the Main Melody and main-Disc Harmony are team benefits: they apply to all allies, or to only the elements, roles, or positions named in the text. Only clauses explicitly saying “self” belong solely to the traveler owning that main Disc. Auto checks only the initial Notes from the three sub Discs and counts always-on effects. If more Notes or triggered buffs are available in battle, set Lv.1 through max manually: every resolved Harmony bonus, including trigger and stacking effects, is counted in the stats and DPS of all eligible targets.",
+      "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあります。特別な記載がない限り、主旋律とメイン枠の共鳴はチーム全体への効果であり、全員、または文章で指定された元素・職業・配置の対象に適用されます。明確に「自身」と書かれた項目のみ、そのメイン枠に対応する巡遊者だけに適用されます。自動ではサブ3枠の初期音符だけを判定し、常時効果のみを加算します。実戦でより多くの音符や発動型バフを得られる場合はLv.1～最大を手動指定でき、解析済みの共鳴効果は発動・スタック型も含め、対象となる全員のステータスとDPSに加算されます。"
+    ],
+    "三个主位各有两套独立协奏，主旋律与主位协奏在没有特殊说明时都是给全队的效益，按文本描述作用于全队或指定的元素、职业、站位等对象；只有明确写「自身」的词条才仅归该主位对应的旅人。自动档固定为 Lv.0，所有主位协奏默认也是 Lv.0，不计任何协奏加成；需要计入时请手动指定 1 级到满级，全部已解析的协奏加成（含触发/叠层型词条）都会计入符合对象的面板与 DPS。": [
+      "Each main Disc has two independent Harmony effects. Unless specially stated, both the Main Melody and main-Disc Harmony are team benefits: they apply to all allies, or to only the elements, roles, or positions named in the text. Only clauses explicitly saying “self” belong solely to the traveler owning that main Disc. Auto is fixed at Lv.0, and every main-Disc Harmony also defaults to Lv.0, so no Harmony bonuses are counted by default. To include them, manually select Lv.1 through max; every resolved Harmony bonus, including trigger and stacking effects, is then counted in the stats and DPS of all eligible targets.",
+      "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあります。特別な記載がない限り、主旋律とメイン枠の共鳴はチーム全体への効果であり、全員、または文章で指定された元素・職業・配置の対象に適用されます。明確に「自身」と書かれた項目のみ、そのメイン枠に対応する巡遊者だけに適用されます。自動は常にLv.0固定で、すべてのメイン枠共鳴も既定でLv.0のため、初期状態では共鳴ボーナスを一切加算しません。加算したい場合はLv.1～最大を手動指定してください。解析済みの共鳴効果は発動・スタック型も含め、対象となる全員のステータスとDPSに加算されます。"
+    ],
+    "当前计算参数": [
+      "Current calculation settings",
+      "現在の計算設定"
+    ],
+    "普通潜能可选 1–9 档；核心潜能固定为 1 档，不随潜能等级成长。技能成长型核心的数值由对应技能（主控技或援护技）等级决定，技能等级上限为 13。": [
+      "Normal potentials can be set from Tier 1 to Tier 9. Core potentials are fixed at Tier 1 and do not grow with potential tier. For skill-scaling core potentials, values are determined by the corresponding skill level (Main Skill or Support Skill); skill levels go up to 13.",
+      "通常潜在能力はグレード1～9を選択できます。コア潜在能力はグレード1で固定され、潜在能力グレードでは成長しません。スキル成長型コアの数値は対応するスキル（メインスキルまたはサポートスキル）のレベルで決まり、スキルレベルは最大13です。"
+    ],
+    "{name}（核心 · 随技能等级）": [
+      "{name} (Core · scales with skill level)",
+      "{name}（コア・スキルレベル依存）"
+    ],
+    "1 档 · 随技能": [
+      "Tier 1 · Skill-scaled",
+      "グレード1・スキル依存"
+    ],
+    "潜能等级 · {name}": [
+      "Potential Tier · {name}",
+      "潜在能力グレード・{name}"
+    ],
+    "无秘纹预设码": [
+      "No-Disc Preset Code",
+      "秘紋なしプリセットコード"
+    ],
+    "有秘纹预设码": [
+      "With-Disc Preset Code",
+      "秘紋付きプリセットコード"
+    ],
+    "复制无秘纹预设码": [
+      "Copy no-Disc code",
+      "秘紋なしコードをコピー"
+    ],
+    "复制有秘纹预设码": [
+      "Copy with-Disc code",
+      "秘紋付きコードをコピー"
+    ],
+    "暂无可生成的有秘纹预设码": [
+      "With-Disc preset code unavailable",
+      "秘紋付きプリセットコードは未生成です"
+    ],
+    "生成有秘纹预设码": [
+      "Generate with-Disc code",
+      "秘紋付きコードを生成"
+    ],
+    "已生成有秘纹预设码": [
+      "With-Disc preset code generated",
+      "秘紋付きプリセットコードを生成しました"
+    ],
+    "生成有秘纹预设码需要完整的六张主位/辅位秘纹": [
+      "Generating a with-Disc code requires all three main and three sub Discs",
+      "生成にはメイン3枚・サブ3枚の計6枚の秘紋が必要です"
+    ],
+    "请先选好三名旅人与六张秘纹": [
+      "Select three travelers and six Discs first",
+      "先に巡遊者3名と秘紋6枚を選んでください"
+    ],
+    "秘纹协奏效果 · 有秘纹预设码": [
+      "Disc Harmony levels · With-Disc preset code",
+      "秘紋共鳴レベル・秘紋付きプリセットコード"
+    ],
+    "管理员可编辑六个协奏等级（1–5），有秘纹预设码会立即更新。顺序固定为：主位1的第一个协奏、主位2的第一个协奏、主位3的第一个协奏、主位1的第二个协奏、主位2的第二个协奏、主位3的第二个协奏。默认 333222。": [
+      "Admins can edit all six Harmony levels (1–5); the with-Disc preset code updates immediately. Fixed order: Main 1 first Harmony, Main 2 first Harmony, Main 3 first Harmony, Main 1 second Harmony, Main 2 second Harmony, Main 3 second Harmony. Default: 333222.",
+      "管理者は共鳴レベル6つ（1～5）を編集できます。秘紋付きコードは即時更新されます。固定順序：メイン1の共鳴1、メイン2の共鳴1、メイン3の共鳴1、メイン1の共鳴2、メイン2の共鳴2、メイン3の共鳴2。既定は333222。"
+    ],
+    "编码顺序：原有无秘纹码 27 字节 + 秘纹扩展段 + 六位协奏等级。主位秘纹或协奏等级改变后会自动刷新，也可点击生成按钮重新生成。": [
+      "Layout: original 27-byte no-Disc code + Disc extension section + six Harmony levels. The code refreshes automatically when main/sub Discs or Harmony levels change, or use the Generate button.",
+      "構成：元の秘紋なしコード27バイト + 秘紋拡張セクション + 共鳴レベル6桁。メイン/サブ秘紋や共鳴レベルを変えると自動更新され、生成ボタンでも再生成できます。"
+    ],
+    "协奏 {n}": [
+      "Harmony {n}",
+      "共鳴 {n}"
+    ],
+    "当前协奏等级序列：": [
+      "Current Harmony level sequence:",
+      "現在の共鳴レベル列："
+    ],
+    "官方布局：原有无秘纹码 27 字节 + 秘纹扩展段（六张秘纹 SID）+ 音符目标段。六个目标协奏等级会换算成最小目标音符数量，由官方规则反算得到；不写入自定义等级字节。": [
+      "Official layout: the original 27-byte no-Disc code + Disc section (six Disc SIDs) + note-target section. The six target Harmony levels are converted into the minimum note targets that produce them under the official rules; no custom level bytes are written.",
+      "公式レイアウト：元の秘紋なしコード27バイト＋秘紋拡張セクション（秘紋SID6枚）＋音符目標セクション。6つの目標共鳴レベルは、公式ルールで逆算してその値になる最小の音符目標数へ変換されます。独自のレベルバイトは書き込みません。"
+    ],
+    "当前目标协奏等级序列：": [
+      "Current target Harmony level sequence:",
+      "現在の目標共鳴レベル列："
+    ],
+    "所选主位秘纹缺少协奏效果数据（三星秘纹没有协奏），无法达到指定等级": [
+      "The selected main Disc is missing Harmony data (3-star Discs have no Harmony), so the requested levels cannot be reached.",
+      "選択したメイン秘紋には共鳴効果データがありません（3つ星秘紋には共鳴なし）。指定レベルには到達できません。"
+    ],
+    "管理员可设定六个目标协奏等级（1–5），有秘纹预设码会立即更新。顺序固定为：主位1的第一个协奏、主位2的第一个协奏、主位3的第一个协奏、主位1的第二个协奏、主位2的第二个协奏、主位3的第二个协奏。默认 333222；生成时换算为能达到目标的最低音符数量。": [
+      "Admins can set six target Harmony levels (1–5); the with-Disc preset code updates immediately. Fixed order: Main 1 first Harmony, Main 2 first Harmony, Main 3 first Harmony, Main 1 second Harmony, Main 2 second Harmony, Main 3 second Harmony. Default: 333222. They are converted to the minimum note targets that reach those levels.",
+      "管理者は6つの目標共鳴レベル（1～5）を設定できます。秘紋付きコードは即時更新されます。固定順序：メイン1の共鳴1、メイン2の共鳴1、メイン3の共鳴1、メイン1の共鳴2、メイン2の共鳴2、メイン3の共鳴2。既定は333222。生成時、その値に到達する最小の音符目標数へ変換されます。"
+    ],
+    "这六位协奏目标无法同时达到：按所需音符反算实际为 {actual}，请调整等级组合": [
+      "These six Harmony targets cannot all be reached simultaneously: the required notes actually evaluate to {actual}. Adjust the level combination.",
+      "この6つの共鳴目標は同時に達成できません。必要音符から逆算した実際の値は {actual} です。レベルの組み合わせを調整してください。"
+    ],
+    "放大查看：{name}": [
+      "Enlarge image: {name}",
+      "画像を拡大表示：{name}"
+    ],
+    "放大图片": [
+      "Enlarge image",
+      "画像を拡大表示"
+    ],
+    "查看大图": [
+      "Enlarged image preview",
+      "拡大画像プレビュー"
+    ],
+    "关闭大图": [
+      "Close enlarged image",
+      "拡大画像を閉じる"
+    ]
+  },
+  "statNames": {
+    "Auto Attack DMG": "通常攻撃ダメージ",
+    "Skill DMG": "スキルダメージ",
+    "Ultimate DMG": "必殺技ダメージ",
+    "Minion DMG": "従者ダメージ",
+    "Mark DMG": "印ダメージ",
+    "Auto Attack Crit Rate": "通常攻撃の会心率",
+    "Skill Crit Rate": "スキル会心率",
+    "Ultimate Crit Rate": "必殺技会心率",
+    "Minion Crit Rate": "従者会心率",
+    "Skill Crit DMG": "スキル会心ダメージ",
+    "Ultimate Crit DMG": "必殺技会心ダメージ",
+    "Crit Rate": "会心率",
+    "Crit DMG": "会心ダメージ",
+    "Attack Speed": "攻撃速度",
+    "Movement Speed": "移動速度",
+    "DEF PEN": "防御貫通",
+    "DMG multiplier": "ダメージ倍率",
+    "DMG Taken": "被ダメージ",
+    "Ignis DMG": "火属性ダメージ",
+    "Aqua DMG": "水属性ダメージ",
+    "Ventus DMG": "風属性ダメージ",
+    "Terra DMG": "地属性ダメージ",
+    "Lux DMG": "光属性ダメージ",
+    "Umbra DMG": "闇属性ダメージ",
+    "ATK": "攻撃力",
+    "DEF": "防御力",
+    "HP": "HP",
+    "DMG": "ダメージ"
+  }
+}

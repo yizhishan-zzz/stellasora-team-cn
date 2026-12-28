@@ -1,0 +1,6 @@
+{
+  "三个主位各有两套独立协奏，主旋律与主位协奏在没有特殊说明时都是给全队的效益，按文本描述作用于全队或指定的元素、职业、站位等对象；只有明确写「自身」的词条才仅归该主位对应的旅人。自动档固定为 Lv.0，所有主位协奏默认也是 Lv.0，不计任何协奏加成；需要计入时请手动指定 1 级到满级，全部已解析的协奏加成（含触发/叠层型词条）都会计入符合对象的面板与 DPS。": [
+    "Each main Disc has two independent Harmony effects. Unless specially stated, both the Main Melody and main-Disc Harmony are team benefits: they apply to all allies, or to only the elements, roles, or positions named in the text. Only clauses explicitly saying “self” belong solely to the traveler owning that main Disc. Auto is fixed at Lv.0, and every main-Disc Harmony also defaults to Lv.0, so no Harmony bonuses are counted by default. To include them, manually select Lv.1 through max; every resolved Harmony bonus, including trigger and stacking effects, is then counted in the stats and DPS of all eligible targets.",
+    "メイン秘紋3枠にはそれぞれ独立した共鳴効果が2つあります。特別な記載がない限り、主旋律とメイン枠の共鳴はチーム全体への効果であり、全員、または文章で指定された元素・職業・配置の対象に適用されます。明確に「自身」と書かれた項目のみ、そのメイン枠に対応する旅人だけに適用されます。自動は常にLv.0固定で、すべてのメイン枠共鳴も既定でLv.0のため、初期状態では共鳴ボーナスを一切加算しません。加算したい場合はLv.1～最大を手動指定してください。解析済みの共鳴効果は発動・スタック型も含め、対象となる全員のステータスとDPSに加算されます。"
+  ]
+}

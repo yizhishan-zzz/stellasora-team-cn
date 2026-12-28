@@ -1,0 +1,23 @@
+# SPA 路由由同一个 index.html 接管；只枚举真实页面，缺失的静态资源仍返回 404。
+/characters /index.html 200
+/character /index.html 200
+/patterns /index.html 200
+/pattern /index.html 200
+/teams /index.html 200
+/dps-report /index.html 200
+/team /index.html 200
+/updates /index.html 200
+/stats /index.html 200
+/thanks /index.html 200
+
+# 旧原生站的 .html 链接永久跳到新前端对应路由
+/index.html / 301
+/characters.html /characters 301
+/character.html /character 301
+/patterns.html /patterns 301
+/pattern.html /pattern 301
+/teams.html /teams 301
+/team.html /team 301
+/updates.html /updates 301
+/stats.html /stats 301
+/dps-report.html /dps-report 301

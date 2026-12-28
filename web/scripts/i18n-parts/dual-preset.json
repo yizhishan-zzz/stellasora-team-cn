@@ -1,0 +1,58 @@
+{
+  "无秘纹预设码": [
+    "No-Disc Preset Code",
+    "秘紋なしプリセットコード"
+  ],
+  "有秘纹预设码": [
+    "With-Disc Preset Code",
+    "秘紋付きプリセットコード"
+  ],
+  "复制无秘纹预设码": [
+    "Copy no-Disc code",
+    "秘紋なしコードをコピー"
+  ],
+  "复制有秘纹预设码": [
+    "Copy with-Disc code",
+    "秘紋付きコードをコピー"
+  ],
+  "暂无可生成的有秘纹预设码": [
+    "With-Disc preset code unavailable",
+    "秘紋付きプリセットコードは未生成です"
+  ],
+  "生成有秘纹预设码": [
+    "Generate with-Disc code",
+    "秘紋付きコードを生成"
+  ],
+  "已生成有秘纹预设码": [
+    "With-Disc preset code generated",
+    "秘紋付きプリセットコードを生成しました"
+  ],
+  "生成有秘纹预设码需要完整的六张主位/辅位秘纹": [
+    "Generating a with-Disc code requires all three main and three sub Discs",
+    "生成にはメイン3枚・サブ3枚の計6枚の秘紋が必要です"
+  ],
+  "请先选好三名旅人与六张秘纹": [
+    "Select three travelers and six Discs first",
+    "先に旅人3名と秘紋6枚を選んでください"
+  ],
+  "秘纹协奏效果 · 有秘纹预设码": [
+    "Disc Harmony levels · With-Disc preset code",
+    "秘紋共鳴レベル・秘紋付きプリセットコード"
+  ],
+  "管理员可编辑六个协奏等级（1–5），有秘纹预设码会立即更新。顺序固定为：主位1的第一个协奏、主位2的第一个协奏、主位3的第一个协奏、主位1的第二个协奏、主位2的第二个协奏、主位3的第二个协奏。默认 333222。": [
+    "Admins can edit all six Harmony levels (1–5); the with-Disc preset code updates immediately. Fixed order: Main 1 first Harmony, Main 2 first Harmony, Main 3 first Harmony, Main 1 second Harmony, Main 2 second Harmony, Main 3 second Harmony. Default: 333222.",
+    "管理者は共鳴レベル6つ（1～5）を編集できます。秘紋付きコードは即時更新されます。固定順序：メイン1の共鳴1、メイン2の共鳴1、メイン3の共鳴1、メイン1の共鳴2、メイン2の共鳴2、メイン3の共鳴2。既定は333222。"
+  ],
+  "编码顺序：原有无秘纹码 27 字节 + 秘纹扩展段 + 六位协奏等级。主位秘纹或协奏等级改变后会自动刷新，也可点击生成按钮重新生成。": [
+    "Layout: original 27-byte no-Disc code + Disc extension section + six Harmony levels. The code refreshes automatically when main/sub Discs or Harmony levels change, or use the Generate button.",
+    "構成：元の秘紋なしコード27バイト + 秘紋拡張セクション + 共鳴レベル6桁。メイン/サブ秘紋や共鳴レベルを変えると自動更新され、生成ボタンでも再生成できます。"
+  ],
+  "协奏 {n}": [
+    "Harmony {n}",
+    "共鳴 {n}"
+  ],
+  "当前协奏等级序列：": [
+    "Current Harmony level sequence:",
+    "現在の共鳴レベル列："
+  ]
+}

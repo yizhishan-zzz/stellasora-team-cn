@@ -1,0 +1,14 @@
+{
+  "普通潜能可选 1–9 档；核心潜能固定为 1 档，不随潜能等级成长。技能成长型核心的数值由对应技能（主控技或援护技）等级决定，技能等级上限为 13。": [
+    "Normal potentials can be set from Tier 1 to Tier 9. Core potentials are fixed at Tier 1 and do not grow with potential tier. For skill-scaling core potentials, values are determined by the corresponding skill level (Main Skill or Support Skill); skill levels go up to 13.",
+    "通常潜在能力はグレード1～9を選択できます。コア潜在能力はグレード1で固定され、潜在能力グレードでは成長しません。スキル成長型コアの数値は対応するスキル（メインスキルまたはサポートスキル）のレベルで決まり、スキルレベルは最大13です。"
+  ],
+  "{name}（核心 · 随技能等级）": [
+    "{name} (Core · scales with skill level)",
+    "{name}（コア・スキルレベル依存）"
+  ],
+  "1 档 · 随技能": [
+    "Tier 1 · Skill-scaled",
+    "グレード1・スキル依存"
+  ]
+}

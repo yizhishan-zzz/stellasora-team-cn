@@ -1,0 +1,386 @@
+{
+  "站内编辑台": [
+    "Site Editor",
+    "サイト内編集台"
+  ],
+  "保存即写入数据源：配队走 D1，图鉴 / 日志走站内数据 API，公开页面即时更新。": [
+    "Saving writes to the data source immediately: teams go to D1; codex and logs go through the site data API; public pages update instantly.",
+    "保存するとデータソースへ即時書き込みます。配隊はD1、図鑑・ログはサイト内データAPIへ送信し、公開ページもすぐ更新されます。"
+  ],
+  "管理 API 令牌": [
+    "Admin API token",
+    "管理APIトークン"
+  ],
+  "已配置本机令牌": [
+    "Local token configured",
+    "ローカルトークン設定済み"
+  ],
+  "生产环境 ADMIN_API_TOKEN（仅存本机）": [
+    "Production ADMIN_API_TOKEN (stored locally only)",
+    "本番環境のADMIN_API_TOKEN（この端末のみ保存）"
+  ],
+  "本地 mock 可留空": [
+    "Leave blank for local mock",
+    "ローカルモックでは空欄可"
+  ],
+  "保存令牌": [
+    "Save token",
+    "トークンを保存"
+  ],
+  "已保存至本机": [
+    "Saved on this device",
+    "この端末に保存しました"
+  ],
+  "Cloudflare Pages 绑定 ADMIN_API_TOKEN 后，写接口要求请求头 X-Admin-Token；此令牌只保存在当前浏览器 localStorage。": [
+    "After binding ADMIN_API_TOKEN in Cloudflare Pages, write APIs require the X-Admin-Token header. This token is stored only in this browser's localStorage.",
+    "Cloudflare Pages に ADMIN_API_TOKEN を設定すると、書き込みAPIは X-Admin-Token ヘッダーを要求します。このトークンは現在のブラウザの localStorage にのみ保存されます。"
+  ],
+  "以下修改保存后立即显示在公开旅人页": [
+    "Saved changes appear immediately on the public character page",
+    "保存した変更は公開キャラクターページにすぐ反映されます"
+  ],
+  "全部旅人": [
+    "All characters",
+    "すべての旅人"
+  ],
+  "尚未配置": [
+    "Not configured",
+    "未設定"
+  ],
+  "已有技能加点": [
+    "Has skill builds",
+    "スキル振りあり"
+  ],
+  "已有纹章配置": [
+    "Has Emblem builds",
+    "紋章構成あり"
+  ],
+  "当前": [
+    "Current",
+    "現在"
+  ],
+  "搜索旅人名称 / 属性 / ID": [
+    "Search character name / element / ID",
+    "キャラクター名・属性・IDを検索"
+  ],
+  "筛选旅人图鉴": [
+    "Filter character codex",
+    "旅人図鑑を絞り込み"
+  ],
+  "请选择一名旅人开始编辑。": [
+    "Select a character to start editing.",
+    "編集する旅人を選択してください。"
+  ],
+  "放弃当前旅人未保存的修改？": [
+    "Discard unsaved changes to this character?",
+    "この旅人の未保存の変更を破棄しますか？"
+  ],
+  "编辑内容": [
+    "Edit content",
+    "編集内容"
+  ],
+  "这个词条已经选过了": [
+    "This affix is already selected",
+    "この効果はすでに選択されています"
+  ],
+  "该潜能已经选过了，换个潜能": [
+    "That Potential is already selected; choose another",
+    "その潜在能力はすでに選択済みです。別のものを選んでください"
+  ],
+  "最多 8 套纹章配置": [
+    "Up to 8 Emblem builds",
+    "紋章構成は最大8セット"
+  ],
+  "已把该等级的纹章应用到其它等级": [
+    "Applied this level's Emblems to the other levels",
+    "このレベルの紋章を他のレベルにも適用しました"
+  ],
+  "已应用到其它等级（{n} 个词条在该等级不可用，已跳过）": [
+    "Applied to other levels ({n} affixes unavailable at those levels were skipped)",
+    "他のレベルにも適用しました（そのレベルで利用できない効果 {n} 件はスキップ）"
+  ],
+  "配置 {n} {level}：请补全潜能及 +1/+2/+3 等级": [
+    "Build {n} {level}: complete the Potential and +1/+2/+3 tier",
+    "構成 {n} {level}：潜在能力と +1/+2/+3 レベルを入力してください"
+  ],
+  "配置 {n} {level}：包含未知词条 {id}": [
+    "Build {n} {level}: unknown affix {id}",
+    "構成 {n} {level}：不明な効果 {id} が含まれています"
+  ],
+  "纹章配置已保存，旅人页即时生效": [
+    "Emblem builds saved; applied immediately on the character page",
+    "紋章構成を保存しました。キャラクターページにすぐ反映されます"
+  ],
+  "纹章配置编辑": [
+    "Emblem build editor",
+    "紋章構成編集"
+  ],
+  "＋ 新建配置": [
+    "＋ New build",
+    "＋ 新規構成"
+  ],
+  "复制配置": [
+    "Duplicate build",
+    "構成を複製"
+  ],
+  "应用到其它等级": [
+    "Apply to other levels",
+    "他のレベルに適用"
+  ],
+  "把这一级的词条复制到其它等级（其它等级不可用的词条会跳过）": [
+    "Copy this level's affixes to the other levels (affixes unavailable there are skipped)",
+    "このレベルの効果を他のレベルへコピーします（そのレベルで使えない効果はスキップ）"
+  ],
+  "这一级还没有词条，无法复制到其它等级": [
+    "This level has no affixes to copy",
+    "このレベルにはコピーできる効果がありません"
+  ],
+  "每套含 Lv70 / Lv80 / Lv90，每级最多 4 个词条；同一级普通词条不可重复，潜能可多个但不可同名。": [
+    "Each build has Lv70 / Lv80 / Lv90 with up to 4 affixes per level. Normal affixes cannot repeat within a level; multiple Potentials are allowed if their names differ.",
+    "各構成は Lv70 / Lv80 / Lv90 で、各レベル最大4効果。同じレベルの通常効果は重複不可、潜在能力は複数可ですが同名不可です。"
+  ],
+  "配置名": [
+    "Build name",
+    "構成名"
+  ],
+  "配置名（如：攻流）": [
+    "Build name (e.g. ATK build)",
+    "構成名（例：攻撃型）"
+  ],
+  "配置名（如：普攻流）": [
+    "Build name (e.g. Auto Attack)",
+    "構成名（例：通常攻撃型）"
+  ],
+  "配置说明": [
+    "Build description",
+    "構成の説明"
+  ],
+  "这套纹章的说明（100 字以内）": [
+    "Notes for this Emblem build (up to 100 characters)",
+    "この紋章構成の説明（100文字以内）"
+  ],
+  "选择潜能": [
+    "Select Potential",
+    "潜在能力を選択"
+  ],
+  "潜能加成等级": [
+    "Potential bonus tier",
+    "潜在能力加算レベル"
+  ],
+  "（副本）": [
+    " (copy)",
+    "（コピー）"
+  ],
+  "（已选）": [
+    " (selected)",
+    "（選択済み）"
+  ],
+  "词条": [
+    "Affix",
+    "効果"
+  ],
+  "档位": [
+    "Tier",
+    "段階"
+  ],
+  "保存纹章配置": [
+    "Save Emblem builds",
+    "紋章構成を保存"
+  ],
+  "保存中…": [
+    "Saving…",
+    "保存中…"
+  ],
+  "技能加点编辑": [
+    "Skill build editor",
+    "スキル振り編集"
+  ],
+  "技能加点已保存，旅人页即时生效": [
+    "Skill builds saved; applied immediately on the character page",
+    "スキル振りを保存しました。キャラクターページにすぐ反映されます"
+  ],
+  "＋ 添加流派": [
+    "＋ Add build",
+    "＋ 型を追加"
+  ],
+  "流派名最多 12 字，简介最多 100 字；四个技能等级均为 1–10。": [
+    "Build names up to 12 characters, descriptions up to 100; all four skill levels are 1–10.",
+    "型名は12文字以内、説明は100文字以内。4スキルのレベルはすべて1～10です。"
+  ],
+  "一键设置": [
+    "Quick fill",
+    "一括設定"
+  ],
+  "全部": [
+    "All",
+    "すべて"
+  ],
+  "流派名": [
+    "Build name",
+    "型名"
+  ],
+  "流派名（如：普攻流）": [
+    "Build name (e.g. Auto Attack)",
+    "型名（例：通常攻撃型）"
+  ],
+  "流派简介": [
+    "Build notes",
+    "型の説明"
+  ],
+  "这个流派的简介（100 字以内）": [
+    "Notes for this build (up to 100 characters)",
+    "この型の説明（100文字以内）"
+  ],
+  "＋ 复制流派": [
+    "＋ Duplicate build",
+    "＋ 型を複製"
+  ],
+  "还没有技能加点。点「添加流派」新建，保存后才会写入。": [
+    "No skill builds yet. Click “Add build” and save to write one.",
+    "スキル振りがありません。「型を追加」を押して作成し、保存してください。"
+  ],
+  "保存技能加点": [
+    "Save skill builds",
+    "スキル振りを保存"
+  ],
+  "加点": [
+    "Build",
+    "型"
+  ],
+  "前排": [
+    "Front",
+    "前衛"
+  ],
+  "后排": [
+    "Back",
+    "後衛"
+  ],
+  "数据源：": [
+    "Source:",
+    "データ元："
+  ],
+  "静态 JSON 兜底（只读）": [
+    "Static JSON fallback (read-only)",
+    "静的JSONフォールバック（読み取り専用）"
+  ],
+  "当前显示静态兜底数据。写入前请确认 Pages Function 与 D1 绑定可用；本地 Vite 使用 SQLite mock。": [
+    "Showing static fallback data. Before writing, make sure the Pages Function and D1 binding are available; local Vite uses the SQLite mock.",
+    "静的フォールバックデータを表示中です。保存前に Pages Function と D1 バインディングが利用可能か確認してください。ローカルViteはSQLiteモックを使用します。"
+  ],
+  "＋ 新建配队": [
+    "＋ New team",
+    "＋ 新規配隊"
+  ],
+  "导入 preset JSON 到 D1": [
+    "Import preset JSON into D1",
+    "preset JSONをD1へインポート"
+  ],
+  "导出 JSON": [
+    "Export JSON",
+    "JSONをエクスポート"
+  ],
+  "搜索配队": [
+    "Search teams",
+    "配隊を検索"
+  ],
+  "搜索配队名 / 旅人 / 标签": [
+    "Search team name / character / tags",
+    "配隊名・旅人・タグを検索"
+  ],
+  "筛选配队": [
+    "Filter teams",
+    "配隊を絞り込み"
+  ],
+  "全部配队": [
+    "All teams",
+    "すべての配隊"
+  ],
+  "已有预设码": [
+    "Has preset code",
+    "プリセットコードあり"
+  ],
+  "缺少预设码": [
+    "Missing preset code",
+    "プリセットコードなし"
+  ],
+  "已保存到 D1（SQLite）": [
+    "Saved to D1 (SQLite)",
+    "D1（SQLite）に保存しました"
+  ],
+  "已从 D1 删除": [
+    "Deleted from D1",
+    "D1から削除しました"
+  ],
+  "保存到 D1": [
+    "Save to D1",
+    "D1へ保存"
+  ],
+  "删除配队": [
+    "Delete team",
+    "配隊を削除"
+  ],
+  "保存失败：": [
+    "Save failed: ",
+    "保存に失敗しました："
+  ],
+  "删除失败：": [
+    "Delete failed: ",
+    "削除に失敗しました："
+  ],
+  "导入失败：": [
+    "Import failed: ",
+    "インポートに失敗しました："
+  ],
+  "保存失败": [
+    "Save failed",
+    "保存に失敗しました"
+  ],
+  "导入配队失败": [
+    "Failed to import teams",
+    "配隊のインポートに失敗しました"
+  ],
+  "新建配队失败": [
+    "Failed to create team",
+    "配隊の作成に失敗しました"
+  ],
+  "保存配队失败": [
+    "Failed to save team",
+    "配隊の保存に失敗しました"
+  ],
+  "删除配队失败": [
+    "Failed to delete team",
+    "配隊の削除に失敗しました"
+  ],
+  "请选择三名不同的旅人（主控 + 两名援护）": [
+    "Select three different characters (one main + two supports)",
+    "異なる3人の旅人を選択してください（メイン1＋援護2）"
+  ],
+  "确定删除配队「{name}」？此操作会立即写入 D1。": [
+    "Delete team “{name}”? This is written to D1 immediately.",
+    "配隊「{name}」を削除しますか？この操作はすぐD1へ書き込まれます。"
+  ],
+  "导入 {n} 支配队到 D1（按 id 合并/覆盖）？": [
+    "Import {n} teams into D1 (merge/overwrite by id)?",
+    "{n}件の配隊をD1へインポートしますか？（ID単位で統合／上書き）"
+  ],
+  "已导入 {n} 支配队到 D1": [
+    "Imported {n} teams into D1",
+    "{n}件の配隊をD1へインポートしました"
+  ],
+  "JSON 中没有 teams 数组": [
+    "The JSON contains no teams array",
+    "JSONにteams配列がありません"
+  ],
+  "保存直接调用 /api/teams（Cloudflare D1 / 本地 SQLite）。": [
+    "Saving calls /api/teams directly (Cloudflare D1 / local SQLite).",
+    "保存は /api/teams を直接呼び出します（Cloudflare D1／ローカルSQLite）。"
+  ],
+  "选择左侧配队开始编辑，或新建一支队伍。": [
+    "Select a team on the left to edit, or create a new one.",
+    "左の配隊を選んで編集するか、新しい配隊を作成してください。"
+  ],
+  "取消修改": [
+    "Cancel changes",
+    "変更を取消"
+  ]
+}

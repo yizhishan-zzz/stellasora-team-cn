@@ -1,0 +1,77 @@
+/* ==========================================================================
+   线上原生站同款转场动效（显式 CSS 类 + WAAPI FLIP，真实 DOM 动画）
+   - 卡片离场：.vt-leave 让文字淡出、图片轻微放大浮起
+   - 卡片到达详情：JS 对 [data-vt-detail-media] 做 FLIP 飞入，信息文字延迟上浮
+   - 返回列表：详情媒体 .vt-leave-img / 信息 .vt-leave-text 缩小下移；目标卡 .vt-target.vt-back-in 媒体飞回、文字淡入
+   - 页头与模块：.vt-header-leave/enter、.vt-module-leave/enter 下浮淡出 → 上浮淡入
+   vtClearLeaveState 在开始/到达/异常/pageshow 清理全部类，文字不会残留隐藏。
+   ========================================================================== */
+@keyframes vtFadeOut { to { opacity: 0; } }
+@keyframes vtFadeIn { from { opacity: 0; transform: scale(.992); } }
+@keyframes vtInfoIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes vtCopyIn { from { opacity: 0; transform: translateY(6px); } }
+@keyframes vtTextIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes vtSectionIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes vtHeaderOut { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vtHeaderIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes vtModuleOut {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(18px) scale(.994); }
+}
+@keyframes vtModuleIn {
+  0% { opacity: 0; transform: translateY(20px) scale(.994); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes vtImageLift { from { transform: scale(1) translateY(0); filter: brightness(1); } to { transform: scale(1.12) translateY(-3px); filter: brightness(1.1); } }
+
+/* ---- 卡片媒体与正文的过渡准备 ---- */
+[data-vt-media] { transition: transform .18s cubic-bezier(.2,.8,.2,1), filter .18s ease, opacity .16s ease; will-change: transform; }
+[data-vt-copy] { transition: opacity .16s ease, transform .16s ease; }
+[data-vt-detail-media], [data-vt-detail-copy] { transition: opacity .17s ease, transform .17s ease; }
+
+/* ---- 卡片 → 详情：离场 ---- */
+.vt-leave { pointer-events: none !important; }
+.vt-leave [data-vt-copy] { opacity: 0; transform: translateY(6px); }
+.vt-leave [data-vt-media] { animation: vtImageLift .18s cubic-bezier(.2,.8,.2,1) both; }
+
+/* ---- 详情 → 列表：详情文字/图片先缩退 ---- */
+.vt-leave-text { opacity: 0 !important; transform: translateY(10px) !important; }
+.vt-leave-img { opacity: .82 !important; transform: scale(.92) !important; }
+
+/* ---- 到达详情：信息与下方分区依次浮现，主图由 JS FLIP 到目标位置 ---- */
+.vt-detail-enter [data-vt-detail-copy] { animation: vtInfoIn .32s cubic-bezier(.2,.8,.2,1) .13s both; }
+.station-main.vt-detail-enter > section { animation: vtSectionIn .36s cubic-bezier(.2,.8,.2,1) .08s both; }
+.station-main.vt-detail-enter > .grid { animation: vtSectionIn .36s cubic-bezier(.2,.8,.2,1) .08s both; }
+
+/* ---- 返回列表：目标卡片正文淡入，图片由 JS 从详情坐标飞回 ---- */
+.vt-back-in [data-vt-copy] { animation: vtTextIn .3s cubic-bezier(.2,.8,.2,1) .12s both; }
+.vt-target { position: relative; z-index: 3; }
+
+/* ---- 页头渐隐 / 渐显（顶部固定导航随路由切换） ---- */
+header.station-head.vt-header-leave { animation: vtHeaderOut .28s ease both; pointer-events: none; will-change: transform, opacity; }
+header.station-head.vt-header-enter { animation: vtHeaderIn .46s cubic-bezier(.2,.8,.2,1) both; will-change: transform, opacity; }
+
+/* ---- 模块切换：旧 main 向下淡出，新 main 从下方上浮淡入 ---- */
+.station-main.vt-module-leave { animation: vtModuleOut .36s cubic-bezier(.4, 0, .2, 1) both; pointer-events: none; will-change: transform, opacity; }
+.station-main.vt-module-enter { animation: vtModuleIn .58s cubic-bezier(.22, .61, .36, 1) both; will-change: transform, opacity; }
+
+/* 触摸/窄屏保留全部动效，缩短飞行距离由 JS 时长统一控制；避免移动端过慢 */
+@media (max-width: 760px) {
+  header.station-head.vt-header-leave { animation-duration: .22s; }
+  header.station-head.vt-header-enter { animation-duration: .36s; }
+  .station-main.vt-module-leave { animation-duration: .26s; }
+  .station-main.vt-module-enter { animation-duration: .44s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-leave, .vt-leave * , .vt-leave-text, .vt-leave-img, .vt-target, .vt-back-in, .vt-back-in *, .vt-module-leave, .vt-module-enter, .vt-header-leave, .vt-header-enter, .vt-detail-enter, .vt-detail-enter * {
+    animation: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
