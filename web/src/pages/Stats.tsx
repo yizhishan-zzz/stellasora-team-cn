@@ -17,6 +17,7 @@ const PAGES: Record<string, { name: string; href?: string }> = {
   home: { name: '首页', href: '/' }, characters: { name: '旅人图鉴', href: '/characters' }, patterns: { name: '秘纹图鉴', href: '/patterns' },
   teams: { name: '配队方案', href: '/teams' }, updates: { name: '更新日志', href: '/updates' }, stats: { name: '数据统计', href: '/stats' },
   character: { name: '旅人详情' }, pattern: { name: '秘纹详情' }, team: { name: '配队详情' },
+  'dps-report': { name: 'DPS 总览', href: '/dps-report' }, thanks: { name: '维护人员致谢', href: '/thanks' },
 }
 const CATS: Record<string, string> = { character: '旅人', pattern: '秘纹', team: '配队', section: '板块', nav: '导航', page: '页面' }
 const beijingDay = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10)
@@ -54,16 +55,19 @@ function csvEscape(v: unknown) {
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s
 }
 
-export function buildStatsCsv(st: StatsData) {
+export function buildStatsCsv(st: StatsData, resolveName?: (cat: string, id: string) => string) {
+  const nameOf = (cat: string, id: string) => resolveName ? resolveName(cat, id) : (PAGES[id]?.name ? t(PAGES[id].name!) : id)
   const lines: unknown[][] = [[t('星塔旅人配队站 · 数据统计')], [t('导出时间'), new Date().toISOString()], [], [t('每日访问（日期为北京时间，格式 YYYY-MM-DD）')], [t('日期'), t('访问次数'), t('点击次数')]]
   const series = [...st.series].sort((a, b) => a.date.localeCompare(b.date))
-  for (const r of series) lines.push([r.date, r.pv, r.clk])
+  // 表格软件会把纯 YYYY-MM-DD 自动转成日期数值，默认列宽不足时显示 ######。
+  // 写成 ="YYYY-MM-DD" 让 Excel / WPS 按文本显示，避免被日期格式挤压；仅对严格日期格式启用。
+  for (const r of series) lines.push([/^\d{4}-\d{2}-\d{2}$/.test(r.date) ? '="' + r.date + '"' : r.date, r.pv, r.clk])
   lines.push([], [t('页面访问排行')], [t('类别'), 'ID', t('名称'), t('次数')])
-  for (const [id, n] of Object.entries(st.totals.page).sort((a, b) => b[1] - a[1])) lines.push([t('页面访问'), id, PAGES[id]?.name ? t(PAGES[id].name!) : id, n])
+  for (const [id, n] of Object.entries(st.totals.page).sort((a, b) => b[1] - a[1])) lines.push([t('页面访问'), id, nameOf('page', id), n])
   lines.push([], [t('点击排行')], [t('类别'), 'ID', t('名称'), t('次数')])
   for (const [key, n] of Object.entries(st.totals.items).sort((a, b) => b[1] - a[1])) {
     const i = key.indexOf(':'); const cat = i > 0 ? key.slice(0, i) : 'other'; const id = i > 0 ? key.slice(i + 1) : key
-    lines.push([CATS[cat] ? t(CATS[cat]) : cat, id, id, n])
+    lines.push([CATS[cat] ? t(CATS[cat]) : cat, id, nameOf(cat, id), n])
   }
   return lines.map(row => row.map(csvEscape).join(',')).join('\r\n') + '\r\n'
 }
@@ -134,7 +138,8 @@ function StatsPanel() {
   const max = heatCells.reduce((m, c) => Math.max(m, c.n), 0)
 
   function exportCsv() {
-    const csv = '\ufeff' + buildStatsCsv(st)
+    // 与页面排行共用名称解析：旅人/秘纹用图鉴名，配队用当前阵容名，导航用页面名；ID 保留在独立列。
+    const csv = '\ufeff' + buildStatsCsv(st, nameFor)
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob); const a = document.createElement('a')
     const d = st.today.replaceAll('-', '')
