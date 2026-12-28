@@ -17,18 +17,25 @@ function decodeBase64(b64) {
 }
 export async function onRequest(context) {
   const { request, env } = context
-  if (!env.DB) return json({ ok: false, error: 'D1 绑定 DB 未配置' }, 503)
   const url = new URL(request.url)
   try {
     if (request.method === 'GET') {
       const id = url.searchParams.get('id') || ''
       if (!/^[A-Za-z0-9_.-]{1,120}$/.test(id)) return json({ ok: false, error: '图片 id 无效' }, 400)
-      const row = await env.DB.prepare('SELECT mime, data FROM media WHERE id = ?').bind(id).first()
-      if (!row) return json({ ok: false, error: '图片不存在' }, 404)
-      const raw = row.data
-      const bytes = raw instanceof Uint8Array ? raw : raw instanceof ArrayBuffer ? new Uint8Array(raw) : new Uint8Array(raw || [])
-      return new Response(bytes, { status: 200, headers: { 'Content-Type': row.mime || 'application/octet-stream', 'Cache-Control': 'public, max-age=31536000, immutable' } })
+      if (env.DB) {
+        try {
+          const row = await env.DB.prepare('SELECT mime, data FROM media WHERE id = ?').bind(id).first()
+          if (row) {
+            const raw = row.data
+            const bytes = raw instanceof Uint8Array ? raw : raw instanceof ArrayBuffer ? new Uint8Array(raw) : new Uint8Array(raw || [])
+            return new Response(bytes, { status: 200, headers: { 'Content-Type': row.mime || 'application/octet-stream', 'Cache-Control': 'public, max-age=31536000, immutable' } })
+          }
+        } catch { /* D1 尚未绑定或暂不可用：旧图仍可由只读静态兜底提供 */ }
+      }
+      // 首次上线前在本机编辑并上传的图片随站点只读发布，D1 暂无绑定或尚未导入 media 时也能显示。
+      return new Response(null, { status: 302, headers: { Location: '/assets/uploads/' + encodeURIComponent(id), 'Cache-Control': 'public, max-age=300' } })
     }
+    if (!env.DB) return json({ ok: false, error: 'D1 绑定 DB 未配置' }, 503)
     if (request.method !== 'POST') return json({ ok: false, error: '不支持的方法' }, 405)
     if (!canWrite(env, request)) return json({ ok: false, error: '缺少或错误的管理 API 令牌' }, 401)
     const body = await request.json()

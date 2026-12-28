@@ -31,6 +31,12 @@ for (const name of fs.readdirSync(path.join(DIST, 'assets/i18n'))) {
   fs.copyFileSync(path.join(DIST, 'assets/i18n', name), path.join(i18nTarget, name))
   i18nFiles.push(name)
 }
+// 本机已编辑好的截图/头像同时随站点只读发布：/api/image 在 D1 未就绪时回退到这里。
+const uploadDir = path.join(ROOT, 'assets/uploads')
+fs.rmSync(uploadDir, { recursive: true, force: true })
+fs.mkdirSync(uploadDir, { recursive: true })
+const seedUploads = path.join(WEB, 'seed/uploads')
+if (fs.existsSync(seedUploads)) for (const name of fs.readdirSync(seedUploads)) fs.copyFileSync(path.join(seedUploads, name), path.join(uploadDir, name))
 const manifest = {
   schema: 1,
   builtAt: new Date().toISOString(),

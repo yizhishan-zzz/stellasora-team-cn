@@ -50,6 +50,16 @@ test('D1 media: screenshots upload to database and are served with immutable cac
   assert.equal(e.db.prepare('SELECT COUNT(*) n FROM media').get().n, 1)
 })
 
+test('Existing local screenshots stay visible through static fallback when D1 is not bound', async () => {
+  const e = { ADMIN_API_TOKEN: TOKEN }
+  let r = await image({ request: req('/api/image?id=xtlr_20261228162128_aad53c.png'), env: e })
+  assert.equal(r.status, 302); assert.equal(r.headers.get('location'), '/assets/uploads/xtlr_20261228162128_aad53c.png')
+  r = await image({ request: req('/api/image', 'POST', { name: 'new.png', dataUrl: 'data:image/png;base64,AA==' }, TOKEN), env: e })
+  assert.equal(r.status, 503, 'new uploads still require D1')
+  const shipped = new URL('../seed/uploads/xtlr_20261228162128_aad53c.png', import.meta.url)
+  assert.ok(fs.existsSync(shipped), 'fallback file is present in release seed')
+})
+
 test('Production backend has no GitHub write path and original KV analytics functions stay compatible', () => {
   for (const f of ['teams.js','data/[name].js','image.js']) { const s = fs.readFileSync(new URL('../functions/api/' + f, import.meta.url), 'utf8'); assert.ok(s.includes('Boolean(env.ADMIN_API_TOKEN)')); assert.ok(!/api\.github\.com|github\.com\/repos/.test(s)) }
   const stats = fs.readFileSync(new URL('../functions/api/stats.js', import.meta.url), 'utf8'), track = fs.readFileSync(new URL('../functions/api/track.js', import.meta.url), 'utf8')
