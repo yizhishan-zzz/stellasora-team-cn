@@ -39,3 +39,6 @@ _*.log
 
 # 旧网站图标：仅在本机保留作纪念，不发布，新站使用 web/src/station-logo.svg
 /favicon.ico
+
+# Local Wrangler login/config state must never be committed
+/.wrangler/
